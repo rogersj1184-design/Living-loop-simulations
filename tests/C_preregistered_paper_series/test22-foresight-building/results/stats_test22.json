@@ -1,0 +1,1559 @@
+{
+ "conditions": {
+  "FULL": {
+   "survival": {
+    "k": 17,
+    "n": 180,
+    "pct": 9.4,
+    "ci": [
+     6.0,
+     14.6
+    ]
+   },
+   "thriving": {
+    "k": 42,
+    "n": 180,
+    "pct": 23.3,
+    "ci": [
+     17.8,
+     30.0
+    ]
+   },
+   "comfort_mean": 0.29877944444444443,
+   "life_mean": 482.8277777777778,
+   "shelters": 14.683333333333334,
+   "paths": 15.15,
+   "deposits": 12.988888888888889,
+   "withdrawals": 3.4277777777777776,
+   "invest_acts": 42.82222222222222,
+   "mean_banked": 0.8688788888888891,
+   "end_banked": 1.6083244444444444,
+   "withdrawn_over_deposited": 0.20329620344853924,
+   "frac_life_on_shelter": 0.03611166666666667,
+   "frac_moves_on_path": 0.040072222222222224,
+   "energy_deposited": 2.5893088888888887,
+   "energy_withdrawn": 0.5263966666666666,
+   "by_profile": {
+    "Scout": {
+     "survival": {
+      "k": 6,
+      "n": 60,
+      "pct": 10.0,
+      "ci": [
+       4.7,
+       20.1
+      ]
+     },
+     "thriving": {
+      "k": 13,
+      "n": 60,
+      "pct": 21.7,
+      "ci": [
+       13.1,
+       33.6
+      ]
+     }
+    },
+    "Guardian": {
+     "survival": {
+      "k": 8,
+      "n": 60,
+      "pct": 13.3,
+      "ci": [
+       6.9,
+       24.2
+      ]
+     },
+     "thriving": {
+      "k": 20,
+      "n": 60,
+      "pct": 33.3,
+      "ci": [
+       22.7,
+       45.9
+      ]
+     }
+    },
+    "Buddy": {
+     "survival": {
+      "k": 3,
+      "n": 60,
+      "pct": 5.0,
+      "ci": [
+       1.7,
+       13.7
+      ]
+     },
+     "thriving": {
+      "k": 9,
+      "n": 60,
+      "pct": 15.0,
+      "ci": [
+       8.1,
+       26.1
+      ]
+     }
+    }
+   }
+  },
+  "NO_PLANNER": {
+   "survival": {
+    "k": 24,
+    "n": 180,
+    "pct": 13.3,
+    "ci": [
+     9.1,
+     19.1
+    ]
+   },
+   "thriving": {
+    "k": 41,
+    "n": 180,
+    "pct": 22.8,
+    "ci": [
+     17.3,
+     29.4
+    ]
+   },
+   "comfort_mean": 0.31785500000000005,
+   "life_mean": 520.05,
+   "shelters": 16.08888888888889,
+   "paths": 16.144444444444446,
+   "deposits": 16.1,
+   "withdrawals": 4.55,
+   "invest_acts": 48.333333333333336,
+   "mean_banked": 1.0601538888888888,
+   "end_banked": 1.913762777777778,
+   "withdrawn_over_deposited": 0.22161110446100596,
+   "frac_life_on_shelter": 0.03392833333333333,
+   "frac_moves_on_path": 0.04076944444444444,
+   "energy_deposited": 3.2116822222222217,
+   "energy_withdrawn": 0.7117444444444445,
+   "by_profile": {
+    "Scout": {
+     "survival": {
+      "k": 5,
+      "n": 60,
+      "pct": 8.3,
+      "ci": [
+       3.6,
+       18.1
+      ]
+     },
+     "thriving": {
+      "k": 11,
+      "n": 60,
+      "pct": 18.3,
+      "ci": [
+       10.6,
+       29.9
+      ]
+     }
+    },
+    "Guardian": {
+     "survival": {
+      "k": 13,
+      "n": 60,
+      "pct": 21.7,
+      "ci": [
+       13.1,
+       33.6
+      ]
+     },
+     "thriving": {
+      "k": 19,
+      "n": 60,
+      "pct": 31.7,
+      "ci": [
+       21.3,
+       44.2
+      ]
+     }
+    },
+    "Buddy": {
+     "survival": {
+      "k": 6,
+      "n": 60,
+      "pct": 10.0,
+      "ci": [
+       4.7,
+       20.1
+      ]
+     },
+     "thriving": {
+      "k": 11,
+      "n": 60,
+      "pct": 18.3,
+      "ci": [
+       10.6,
+       29.9
+      ]
+     }
+    }
+   }
+  },
+  "NO_SELF": {
+   "survival": {
+    "k": 21,
+    "n": 180,
+    "pct": 11.7,
+    "ci": [
+     7.8,
+     17.2
+    ]
+   },
+   "thriving": {
+    "k": 29,
+    "n": 180,
+    "pct": 16.1,
+    "ci": [
+     11.5,
+     22.2
+    ]
+   },
+   "comfort_mean": 0.2636488888888889,
+   "life_mean": 420.5388888888889,
+   "shelters": 15.616666666666667,
+   "paths": 16.094444444444445,
+   "deposits": 13.205555555555556,
+   "withdrawals": 4.316666666666666,
+   "invest_acts": 44.916666666666664,
+   "mean_banked": 0.7935777777777777,
+   "end_banked": 1.5335316666666667,
+   "withdrawn_over_deposited": 0.25750441604251084,
+   "frac_life_on_shelter": 0.038838333333333336,
+   "frac_moves_on_path": 0.04844777777777777,
+   "energy_deposited": 2.6258427777777773,
+   "energy_withdrawn": 0.6761661111111111,
+   "by_profile": {
+    "Scout": {
+     "survival": {
+      "k": 6,
+      "n": 60,
+      "pct": 10.0,
+      "ci": [
+       4.7,
+       20.1
+      ]
+     },
+     "thriving": {
+      "k": 9,
+      "n": 60,
+      "pct": 15.0,
+      "ci": [
+       8.1,
+       26.1
+      ]
+     }
+    },
+    "Guardian": {
+     "survival": {
+      "k": 7,
+      "n": 60,
+      "pct": 11.7,
+      "ci": [
+       5.8,
+       22.2
+      ]
+     },
+     "thriving": {
+      "k": 10,
+      "n": 60,
+      "pct": 16.7,
+      "ci": [
+       9.3,
+       28.0
+      ]
+     }
+    },
+    "Buddy": {
+     "survival": {
+      "k": 8,
+      "n": 60,
+      "pct": 13.3,
+      "ci": [
+       6.9,
+       24.2
+      ]
+     },
+     "thriving": {
+      "k": 10,
+      "n": 60,
+      "pct": 16.7,
+      "ci": [
+       9.3,
+       28.0
+      ]
+     }
+    }
+   }
+  },
+  "NO_FEEL": {
+   "survival": {
+    "k": 20,
+    "n": 180,
+    "pct": 11.1,
+    "ci": [
+     7.3,
+     16.5
+    ]
+   },
+   "thriving": {
+    "k": 40,
+    "n": 180,
+    "pct": 22.2,
+    "ci": [
+     16.8,
+     28.8
+    ]
+   },
+   "comfort_mean": 0.2873438888888889,
+   "life_mean": 444.3,
+   "shelters": 12.872222222222222,
+   "paths": 12.744444444444444,
+   "deposits": 12.183333333333334,
+   "withdrawals": 3.3944444444444444,
+   "invest_acts": 37.8,
+   "mean_banked": 0.8061083333333333,
+   "end_banked": 1.4774294444444445,
+   "withdrawn_over_deposited": 0.21702608524966685,
+   "frac_life_on_shelter": 0.02873111111111111,
+   "frac_moves_on_path": 0.03825222222222223,
+   "energy_deposited": 2.4227399999999997,
+   "energy_withdrawn": 0.5257977777777777,
+   "by_profile": {
+    "Scout": {
+     "survival": {
+      "k": 5,
+      "n": 60,
+      "pct": 8.3,
+      "ci": [
+       3.6,
+       18.1
+      ]
+     },
+     "thriving": {
+      "k": 10,
+      "n": 60,
+      "pct": 16.7,
+      "ci": [
+       9.3,
+       28.0
+      ]
+     }
+    },
+    "Guardian": {
+     "survival": {
+      "k": 9,
+      "n": 60,
+      "pct": 15.0,
+      "ci": [
+       8.1,
+       26.1
+      ]
+     },
+     "thriving": {
+      "k": 18,
+      "n": 60,
+      "pct": 30.0,
+      "ci": [
+       19.9,
+       42.5
+      ]
+     }
+    },
+    "Buddy": {
+     "survival": {
+      "k": 6,
+      "n": 60,
+      "pct": 10.0,
+      "ci": [
+       4.7,
+       20.1
+      ]
+     },
+     "thriving": {
+      "k": 12,
+      "n": 60,
+      "pct": 20.0,
+      "ci": [
+       11.8,
+       31.8
+      ]
+     }
+    }
+   }
+  },
+  "NO_DAMAGE_SENSE": {
+   "survival": {
+    "k": 17,
+    "n": 180,
+    "pct": 9.4,
+    "ci": [
+     6.0,
+     14.6
+    ]
+   },
+   "thriving": {
+    "k": 33,
+    "n": 180,
+    "pct": 18.3,
+    "ci": [
+     13.4,
+     24.6
+    ]
+   },
+   "comfort_mean": 0.28170055555555557,
+   "life_mean": 450.18333333333334,
+   "shelters": 13.277777777777779,
+   "paths": 13.916666666666666,
+   "deposits": 12.3,
+   "withdrawals": 3.338888888888889,
+   "invest_acts": 39.49444444444445,
+   "mean_banked": 0.8319672222222222,
+   "end_banked": 1.5265144444444445,
+   "withdrawn_over_deposited": 0.20355917568906187,
+   "frac_life_on_shelter": 0.03371333333333334,
+   "frac_moves_on_path": 0.03746000000000001,
+   "energy_deposited": 2.446946111111111,
+   "energy_withdrawn": 0.49809833333333337,
+   "by_profile": {
+    "Scout": {
+     "survival": {
+      "k": 3,
+      "n": 60,
+      "pct": 5.0,
+      "ci": [
+       1.7,
+       13.7
+      ]
+     },
+     "thriving": {
+      "k": 9,
+      "n": 60,
+      "pct": 15.0,
+      "ci": [
+       8.1,
+       26.1
+      ]
+     }
+    },
+    "Guardian": {
+     "survival": {
+      "k": 12,
+      "n": 60,
+      "pct": 20.0,
+      "ci": [
+       11.8,
+       31.8
+      ]
+     },
+     "thriving": {
+      "k": 19,
+      "n": 60,
+      "pct": 31.7,
+      "ci": [
+       21.3,
+       44.2
+      ]
+     }
+    },
+    "Buddy": {
+     "survival": {
+      "k": 2,
+      "n": 60,
+      "pct": 3.3,
+      "ci": [
+       0.9,
+       11.4
+      ]
+     },
+     "thriving": {
+      "k": 5,
+      "n": 60,
+      "pct": 8.3,
+      "ci": [
+       3.6,
+       18.1
+      ]
+     }
+    }
+   }
+  },
+  "FULL_NOBUILD": {
+   "survival": {
+    "k": 34,
+    "n": 180,
+    "pct": 18.9,
+    "ci": [
+     13.8,
+     25.2
+    ]
+   },
+   "thriving": {
+    "k": 55,
+    "n": 180,
+    "pct": 30.6,
+    "ci": [
+     24.3,
+     37.6
+    ]
+   },
+   "comfort_mean": 0.3792716666666667,
+   "life_mean": 600.5111111111111,
+   "shelters": 0.0,
+   "paths": 0.0,
+   "deposits": 0.0,
+   "withdrawals": 0.0,
+   "invest_acts": 0.0,
+   "mean_banked": 0.0,
+   "end_banked": 0.0,
+   "withdrawn_over_deposited": null,
+   "frac_life_on_shelter": 0.0,
+   "frac_moves_on_path": 0.0,
+   "energy_deposited": 0.0,
+   "energy_withdrawn": 0.0,
+   "by_profile": {
+    "Scout": {
+     "survival": {
+      "k": 12,
+      "n": 60,
+      "pct": 20.0,
+      "ci": [
+       11.8,
+       31.8
+      ]
+     },
+     "thriving": {
+      "k": 17,
+      "n": 60,
+      "pct": 28.3,
+      "ci": [
+       18.5,
+       40.8
+      ]
+     }
+    },
+    "Guardian": {
+     "survival": {
+      "k": 15,
+      "n": 60,
+      "pct": 25.0,
+      "ci": [
+       15.8,
+       37.2
+      ]
+     },
+     "thriving": {
+      "k": 27,
+      "n": 60,
+      "pct": 45.0,
+      "ci": [
+       33.1,
+       57.5
+      ]
+     }
+    },
+    "Buddy": {
+     "survival": {
+      "k": 7,
+      "n": 60,
+      "pct": 11.7,
+      "ci": [
+       5.8,
+       22.2
+      ]
+     },
+     "thriving": {
+      "k": 11,
+      "n": 60,
+      "pct": 18.3,
+      "ci": [
+       10.6,
+       29.9
+      ]
+     }
+    }
+   }
+  },
+  "REACTIVE": {
+   "survival": {
+    "k": 5,
+    "n": 60,
+    "pct": 8.3,
+    "ci": [
+     3.6,
+     18.1
+    ]
+   },
+   "thriving": {
+    "k": 18,
+    "n": 60,
+    "pct": 30.0,
+    "ci": [
+     19.9,
+     42.5
+    ]
+   },
+   "comfort_mean": 0.37441500000000005,
+   "life_mean": 480.65,
+   "shelters": 0.0,
+   "paths": 0.0,
+   "deposits": 0.0,
+   "withdrawals": 0.0,
+   "invest_acts": 0.0,
+   "mean_banked": 0.0,
+   "end_banked": 0.0,
+   "withdrawn_over_deposited": null,
+   "frac_life_on_shelter": 0.0,
+   "frac_moves_on_path": 0.0,
+   "energy_deposited": 0.0,
+   "energy_withdrawn": 0.0,
+   "by_profile": {}
+  },
+  "OPEN": {
+   "survival": {
+    "k": 0,
+    "n": 180,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     2.1
+    ]
+   },
+   "thriving": {
+    "k": 0,
+    "n": 180,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     2.1
+    ]
+   },
+   "comfort_mean": 0.07508444444444444,
+   "life_mean": 130.55555555555554,
+   "shelters": 3.0277777777777777,
+   "paths": 3.0,
+   "deposits": 2.1944444444444446,
+   "withdrawals": 0.38333333333333336,
+   "invest_acts": 8.222222222222221,
+   "mean_banked": 0.18120055555555556,
+   "end_banked": 0.3320355555555556,
+   "withdrawn_over_deposited": 0.1441139873432216,
+   "frac_life_on_shelter": 0.02225833333333334,
+   "frac_moves_on_path": 0.020722222222222222,
+   "energy_deposited": 0.43665666666666664,
+   "energy_withdrawn": 0.06292833333333332,
+   "by_profile": {
+    "Scout": {
+     "survival": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     },
+     "thriving": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     }
+    },
+    "Guardian": {
+     "survival": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     },
+     "thriving": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     }
+    },
+    "Buddy": {
+     "survival": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     },
+     "thriving": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     }
+    }
+   }
+  },
+  "NO_MEMORY": {
+   "survival": {
+    "k": 0,
+    "n": 180,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     2.1
+    ]
+   },
+   "thriving": {
+    "k": 0,
+    "n": 180,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     2.1
+    ]
+   },
+   "comfort_mean": 0.06026166666666667,
+   "life_mean": 116.67777777777778,
+   "shelters": 2.361111111111111,
+   "paths": 2.15,
+   "deposits": 2.35,
+   "withdrawals": 0.2722222222222222,
+   "invest_acts": 6.861111111111111,
+   "mean_banked": 0.2124527777777778,
+   "end_banked": 0.3854394444444445,
+   "withdrawn_over_deposited": 0.08129248788099351,
+   "frac_life_on_shelter": 0.014054444444444444,
+   "frac_moves_on_path": 0.010469444444444446,
+   "energy_deposited": 0.46712666666666663,
+   "energy_withdrawn": 0.03797388888888889,
+   "by_profile": {
+    "Scout": {
+     "survival": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     },
+     "thriving": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     }
+    },
+    "Guardian": {
+     "survival": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     },
+     "thriving": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     }
+    },
+    "Buddy": {
+     "survival": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     },
+     "thriving": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     }
+    }
+   }
+  },
+  "NO_ENERGY_SENSE": {
+   "survival": {
+    "k": 0,
+    "n": 180,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     2.1
+    ]
+   },
+   "thriving": {
+    "k": 0,
+    "n": 180,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     2.1
+    ]
+   },
+   "comfort_mean": 0.030568888888888892,
+   "life_mean": 64.34444444444445,
+   "shelters": 2.533333333333333,
+   "paths": 2.2222222222222223,
+   "deposits": 1.8555555555555556,
+   "withdrawals": 0.3111111111111111,
+   "invest_acts": 6.611111111111111,
+   "mean_banked": 0.120505,
+   "end_banked": 0.2585033333333333,
+   "withdrawn_over_deposited": 0.15090986063139217,
+   "frac_life_on_shelter": 0.02108166666666667,
+   "frac_moves_on_path": 0.005688333333333333,
+   "energy_deposited": 0.3306977777777778,
+   "energy_withdrawn": 0.04990555555555555,
+   "by_profile": {
+    "Scout": {
+     "survival": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     },
+     "thriving": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     }
+    },
+    "Guardian": {
+     "survival": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     },
+     "thriving": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     }
+    },
+    "Buddy": {
+     "survival": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     },
+     "thriving": {
+      "k": 0,
+      "n": 60,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       6.0
+      ]
+     }
+    }
+   }
+  },
+  "H1": {
+   "survival": {
+    "k": 20,
+    "n": 180,
+    "pct": 11.1,
+    "ci": [
+     7.3,
+     16.5
+    ]
+   },
+   "thriving": {
+    "k": 40,
+    "n": 180,
+    "pct": 22.2,
+    "ci": [
+     16.8,
+     28.8
+    ]
+   },
+   "comfort_mean": 0.307295,
+   "life_mean": 494.22777777777776,
+   "shelters": 14.916666666666666,
+   "paths": 15.444444444444445,
+   "deposits": 12.572222222222223,
+   "withdrawals": 3.7111111111111112,
+   "invest_acts": 42.93333333333333,
+   "mean_banked": 0.7962755555555555,
+   "end_banked": 1.5108594444444445,
+   "withdrawn_over_deposited": 0.22733710608353755,
+   "frac_life_on_shelter": 0.03304111111111111,
+   "frac_moves_on_path": 0.04034055555555556,
+   "energy_deposited": 2.504902222222222,
+   "energy_withdrawn": 0.5694572222222223,
+   "by_profile": {
+    "Scout": {
+     "survival": {
+      "k": 5,
+      "n": 60,
+      "pct": 8.3,
+      "ci": [
+       3.6,
+       18.1
+      ]
+     },
+     "thriving": {
+      "k": 12,
+      "n": 60,
+      "pct": 20.0,
+      "ci": [
+       11.8,
+       31.8
+      ]
+     }
+    },
+    "Guardian": {
+     "survival": {
+      "k": 12,
+      "n": 60,
+      "pct": 20.0,
+      "ci": [
+       11.8,
+       31.8
+      ]
+     },
+     "thriving": {
+      "k": 20,
+      "n": 60,
+      "pct": 33.3,
+      "ci": [
+       22.7,
+       45.9
+      ]
+     }
+    },
+    "Buddy": {
+     "survival": {
+      "k": 3,
+      "n": 60,
+      "pct": 5.0,
+      "ci": [
+       1.7,
+       13.7
+      ]
+     },
+     "thriving": {
+      "k": 8,
+      "n": 60,
+      "pct": 13.3,
+      "ci": [
+       6.9,
+       24.2
+      ]
+     }
+    }
+   }
+  },
+  "H10": {
+   "survival": {
+    "k": 18,
+    "n": 180,
+    "pct": 10.0,
+    "ci": [
+     6.4,
+     15.3
+    ]
+   },
+   "thriving": {
+    "k": 38,
+    "n": 180,
+    "pct": 21.1,
+    "ci": [
+     15.8,
+     27.6
+    ]
+   },
+   "comfort_mean": 0.29164111111111113,
+   "life_mean": 468.25,
+   "shelters": 14.044444444444444,
+   "paths": 14.777777777777779,
+   "deposits": 11.55,
+   "withdrawals": 3.6222222222222222,
+   "invest_acts": 40.37222222222222,
+   "mean_banked": 0.7251611111111111,
+   "end_banked": 1.3332466666666667,
+   "withdrawn_over_deposited": 0.2558801416513017,
+   "frac_life_on_shelter": 0.031272777777777774,
+   "frac_moves_on_path": 0.042292222222222224,
+   "energy_deposited": 2.3047205555555554,
+   "energy_withdrawn": 0.5897322222222222,
+   "by_profile": {
+    "Scout": {
+     "survival": {
+      "k": 5,
+      "n": 60,
+      "pct": 8.3,
+      "ci": [
+       3.6,
+       18.1
+      ]
+     },
+     "thriving": {
+      "k": 7,
+      "n": 60,
+      "pct": 11.7,
+      "ci": [
+       5.8,
+       22.2
+      ]
+     }
+    },
+    "Guardian": {
+     "survival": {
+      "k": 5,
+      "n": 60,
+      "pct": 8.3,
+      "ci": [
+       3.6,
+       18.1
+      ]
+     },
+     "thriving": {
+      "k": 16,
+      "n": 60,
+      "pct": 26.7,
+      "ci": [
+       17.1,
+       39.0
+      ]
+     }
+    },
+    "Buddy": {
+     "survival": {
+      "k": 8,
+      "n": 60,
+      "pct": 13.3,
+      "ci": [
+       6.9,
+       24.2
+      ]
+     },
+     "thriving": {
+      "k": 15,
+      "n": 60,
+      "pct": 25.0,
+      "ci": [
+       15.8,
+       37.2
+      ]
+     }
+    }
+   }
+  },
+  "H50": {
+   "survival": {
+    "k": 18,
+    "n": 180,
+    "pct": 10.0,
+    "ci": [
+     6.4,
+     15.3
+    ]
+   },
+   "thriving": {
+    "k": 34,
+    "n": 180,
+    "pct": 18.9,
+    "ci": [
+     13.8,
+     25.2
+    ]
+   },
+   "comfort_mean": 0.29719277777777775,
+   "life_mean": 471.15,
+   "shelters": 14.377777777777778,
+   "paths": 15.072222222222223,
+   "deposits": 12.155555555555555,
+   "withdrawals": 3.4722222222222223,
+   "invest_acts": 41.605555555555554,
+   "mean_banked": 0.7850461111111111,
+   "end_banked": 1.4989299999999999,
+   "withdrawn_over_deposited": 0.2100474202755504,
+   "frac_life_on_shelter": 0.03503277777777778,
+   "frac_moves_on_path": 0.042221111111111105,
+   "energy_deposited": 2.4225455555555553,
+   "energy_withdrawn": 0.5088494444444445,
+   "by_profile": {
+    "Scout": {
+     "survival": {
+      "k": 3,
+      "n": 60,
+      "pct": 5.0,
+      "ci": [
+       1.7,
+       13.7
+      ]
+     },
+     "thriving": {
+      "k": 5,
+      "n": 60,
+      "pct": 8.3,
+      "ci": [
+       3.6,
+       18.1
+      ]
+     }
+    },
+    "Guardian": {
+     "survival": {
+      "k": 9,
+      "n": 60,
+      "pct": 15.0,
+      "ci": [
+       8.1,
+       26.1
+      ]
+     },
+     "thriving": {
+      "k": 19,
+      "n": 60,
+      "pct": 31.7,
+      "ci": [
+       21.3,
+       44.2
+      ]
+     }
+    },
+    "Buddy": {
+     "survival": {
+      "k": 6,
+      "n": 60,
+      "pct": 10.0,
+      "ci": [
+       4.7,
+       20.1
+      ]
+     },
+     "thriving": {
+      "k": 10,
+      "n": 60,
+      "pct": 16.7,
+      "ci": [
+       9.3,
+       28.0
+      ]
+     }
+    }
+   }
+  },
+  "H200": {
+   "survival": {
+    "k": 21,
+    "n": 180,
+    "pct": 11.7,
+    "ci": [
+     7.8,
+     17.2
+    ]
+   },
+   "thriving": {
+    "k": 39,
+    "n": 180,
+    "pct": 21.7,
+    "ci": [
+     16.3,
+     28.2
+    ]
+   },
+   "comfort_mean": 0.30013666666666666,
+   "life_mean": 478.90555555555557,
+   "shelters": 13.838888888888889,
+   "paths": 14.916666666666666,
+   "deposits": 13.366666666666667,
+   "withdrawals": 3.661111111111111,
+   "invest_acts": 42.12222222222222,
+   "mean_banked": 0.8741338888888889,
+   "end_banked": 1.6159377777777775,
+   "withdrawn_over_deposited": 0.22188706478142348,
+   "frac_life_on_shelter": 0.033359444444444455,
+   "frac_moves_on_path": 0.042393333333333325,
+   "energy_deposited": 2.6635722222222222,
+   "energy_withdrawn": 0.5910122222222223,
+   "by_profile": {
+    "Scout": {
+     "survival": {
+      "k": 7,
+      "n": 60,
+      "pct": 11.7,
+      "ci": [
+       5.8,
+       22.2
+      ]
+     },
+     "thriving": {
+      "k": 11,
+      "n": 60,
+      "pct": 18.3,
+      "ci": [
+       10.6,
+       29.9
+      ]
+     }
+    },
+    "Guardian": {
+     "survival": {
+      "k": 7,
+      "n": 60,
+      "pct": 11.7,
+      "ci": [
+       5.8,
+       22.2
+      ]
+     },
+     "thriving": {
+      "k": 17,
+      "n": 60,
+      "pct": 28.3,
+      "ci": [
+       18.5,
+       40.8
+      ]
+     }
+    },
+    "Buddy": {
+     "survival": {
+      "k": 7,
+      "n": 60,
+      "pct": 11.7,
+      "ci": [
+       5.8,
+       22.2
+      ]
+     },
+     "thriving": {
+      "k": 11,
+      "n": 60,
+      "pct": 18.3,
+      "ci": [
+       10.6,
+       29.9
+      ]
+     }
+    }
+   }
+  }
+ },
+ "PRIMARY": [
+  {
+   "test": "survived: FULL vs NO_PLANNER (Fisher)",
+   "p": 0.31955962385107733,
+   "p_holm": 1.0,
+   "direction": "NO_PLANNER higher than FULL"
+  },
+  {
+   "test": "thriving: FULL vs NO_PLANNER (Fisher)",
+   "p": 1.0,
+   "p_holm": 1.0,
+   "direction": "NO_PLANNER lower than FULL"
+  },
+  {
+   "test": "survived: FULL vs NO_SELF (Fisher)",
+   "p": 0.6073395628808421,
+   "p_holm": 1.0,
+   "direction": "NO_SELF higher than FULL"
+  },
+  {
+   "test": "thriving: FULL vs NO_SELF (Fisher)",
+   "p": 0.11153561441522142,
+   "p_holm": 1.0,
+   "direction": "NO_SELF lower than FULL"
+  },
+  {
+   "test": "survived: FULL vs NO_FEEL (Fisher)",
+   "p": 0.728939257983569,
+   "p_holm": 1.0,
+   "direction": "NO_FEEL higher than FULL"
+  },
+  {
+   "test": "thriving: FULL vs NO_FEEL (Fisher)",
+   "p": 0.9000577797430294,
+   "p_holm": 1.0,
+   "direction": "NO_FEEL lower than FULL"
+  },
+  {
+   "test": "survived: FULL vs NO_DAMAGE_SENSE (Fisher)",
+   "p": 1.0,
+   "p_holm": 1.0,
+   "direction": "NO_DAMAGE_SENSE same than FULL"
+  },
+  {
+   "test": "thriving: FULL vs NO_DAMAGE_SENSE (Fisher)",
+   "p": 0.29915095049774154,
+   "p_holm": 1.0,
+   "direction": "NO_DAMAGE_SENSE lower than FULL"
+  },
+  {
+   "test": "survived: FULL vs FULL_NOBUILD (Fisher)",
+   "p": 0.014977918481362481,
+   "p_holm": 0.14977918481362482,
+   "direction": "FULL_NOBUILD higher than FULL"
+  },
+  {
+   "test": "thriving: FULL vs FULL_NOBUILD (Fisher)",
+   "p": 0.15380997666758203,
+   "p_holm": 1.0,
+   "direction": "FULL_NOBUILD higher than FULL"
+  }
+ ],
+ "SECONDARY": [
+  {
+   "test": "comfort: FULL vs NO_PLANNER (MWU)",
+   "p": 0.5161494353898036,
+   "p_holm": 1.0,
+   "direction": "NO_PLANNER higher than FULL"
+  },
+  {
+   "test": "comfort: FULL vs NO_SELF (MWU)",
+   "p": 0.11615996689131215,
+   "p_holm": 0.8131197682391851,
+   "direction": "NO_SELF lower than FULL"
+  },
+  {
+   "test": "comfort: FULL vs NO_FEEL (MWU)",
+   "p": 0.4707666806067303,
+   "p_holm": 1.0,
+   "direction": "NO_FEEL lower than FULL"
+  },
+  {
+   "test": "comfort: FULL vs NO_DAMAGE_SENSE (MWU)",
+   "p": 0.3967887119082857,
+   "p_holm": 1.0,
+   "direction": "NO_DAMAGE_SENSE lower than FULL"
+  },
+  {
+   "test": "comfort: FULL vs FULL_NOBUILD (MWU)",
+   "p": 0.0027422988701327803,
+   "p_holm": 0.02468068983119502,
+   "direction": "FULL_NOBUILD higher than FULL"
+  },
+  {
+   "test": "invest_acts: FULL vs NO_PLANNER (MWU)",
+   "p": 0.37619809066747056,
+   "p_holm": 1.0,
+   "direction": "NO_PLANNER higher than FULL"
+  },
+  {
+   "test": "invest_acts: FULL vs NO_SELF (MWU)",
+   "p": 0.7450244619270728,
+   "p_holm": 1.0,
+   "direction": "NO_SELF higher than FULL"
+  },
+  {
+   "test": "mean_banked: FULL vs NO_PLANNER (MWU)",
+   "p": 0.06276187432690825,
+   "p_holm": 0.502094994615266,
+   "direction": "NO_PLANNER higher than FULL"
+  },
+  {
+   "test": "mean_banked: FULL vs NO_SELF (MWU)",
+   "p": 0.2464682132594247,
+   "p_holm": 1.0,
+   "direction": "NO_SELF lower than FULL"
+  }
+ ],
+ "HORIZON SWEEP": [
+  {
+   "test": "survived: Cochran-Armitage trend over H (log10)",
+   "p": 0.9264069986925857,
+   "p_holm": 1.0,
+   "direction": "z=-0.09 (falls with H)"
+  },
+  {
+   "test": "thriving: Cochran-Armitage trend over H (log10)",
+   "p": 0.9452895355110347,
+   "p_holm": 1.0,
+   "direction": "z=-0.07 (falls with H)"
+  }
+ ],
+ "sweep": {
+  "H1": {
+   "survival": {
+    "k": 20,
+    "n": 180,
+    "pct": 11.1,
+    "ci": [
+     7.3,
+     16.5
+    ]
+   },
+   "thriving": {
+    "k": 40,
+    "n": 180,
+    "pct": 22.2,
+    "ci": [
+     16.8,
+     28.8
+    ]
+   },
+   "invest": 42.93333333333333
+  },
+  "H10": {
+   "survival": {
+    "k": 18,
+    "n": 180,
+    "pct": 10.0,
+    "ci": [
+     6.4,
+     15.3
+    ]
+   },
+   "thriving": {
+    "k": 38,
+    "n": 180,
+    "pct": 21.1,
+    "ci": [
+     15.8,
+     27.6
+    ]
+   },
+   "invest": 40.37222222222222
+  },
+  "H50": {
+   "survival": {
+    "k": 18,
+    "n": 180,
+    "pct": 10.0,
+    "ci": [
+     6.4,
+     15.3
+    ]
+   },
+   "thriving": {
+    "k": 34,
+    "n": 180,
+    "pct": 18.9,
+    "ci": [
+     13.8,
+     25.2
+    ]
+   },
+   "invest": 41.605555555555554
+  },
+  "H100": {
+   "survival": {
+    "k": 17,
+    "n": 180,
+    "pct": 9.4,
+    "ci": [
+     6.0,
+     14.6
+    ]
+   },
+   "thriving": {
+    "k": 42,
+    "n": 180,
+    "pct": 23.3,
+    "ci": [
+     17.8,
+     30.0
+    ]
+   },
+   "invest": 42.82222222222222
+  },
+  "H200": {
+   "survival": {
+    "k": 21,
+    "n": 180,
+    "pct": 11.7,
+    "ci": [
+     7.8,
+     17.2
+    ]
+   },
+   "thriving": {
+    "k": 39,
+    "n": 180,
+    "pct": 21.7,
+    "ci": [
+     16.3,
+     28.2
+    ]
+   },
+   "invest": 42.12222222222222
+  }
+ },
+ "REFERENCE": [
+  {
+   "test": "survived: FULL vs OPEN (Fisher)",
+   "p": 1.0268489605622586e-05,
+   "p_holm": 4.107395842249034e-05,
+   "direction": "OPEN lower than FULL"
+  },
+  {
+   "test": "survived: FULL vs NO_MEMORY (Fisher)",
+   "p": 1.0268489605622586e-05,
+   "p_holm": 4.107395842249034e-05,
+   "direction": "NO_MEMORY lower than FULL"
+  },
+  {
+   "test": "survived: FULL vs NO_ENERGY_SENSE (Fisher)",
+   "p": 1.0268489605622586e-05,
+   "p_holm": 4.107395842249034e-05,
+   "direction": "NO_ENERGY_SENSE lower than FULL"
+  },
+  {
+   "test": "survived: FULL vs REACTIVE (Fisher)",
+   "p": 1.0,
+   "p_holm": 1.0,
+   "direction": "REACTIVE lower than FULL"
+  }
+ ],
+ "verdicts": {
+  "NO_PLANNER": "no detectable effect",
+  "NO_SELF": "no detectable effect",
+  "NO_FEEL": "no detectable effect",
+  "NO_DAMAGE_SENSE": "no detectable effect",
+  "FULL_NOBUILD": "hint only (comfort: FULL_NOBUILD higher than FULL)"
+ }
+}

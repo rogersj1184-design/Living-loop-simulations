@@ -1,0 +1,5 @@
+# Derived from the imports in the simulation and analysis scripts.
+# Versions are the ones the later (pre-registered) tests were run with.
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2

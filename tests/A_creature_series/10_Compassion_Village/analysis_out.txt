@@ -1,0 +1,121 @@
+## Type shares (pooled over villages; counts of living creatures)
+SOC-LOOP
+  t=500 n=99 Anti-social:0.00, Punisher:0.02, Other:0.15, Free-rider:0.00, Reciprocator:0.79, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.00, Loner:0.04
+  t=750 n=93 Anti-social:0.00, Punisher:0.00, Other:0.13, Free-rider:0.00, Reciprocator:0.82, Kin-only:0.01, Stranger-giv:0.01, Unconditiona:0.00, Loner:0.03
+  t=1000 n=102 Anti-social:0.00, Punisher:0.00, Other:0.19, Free-rider:0.00, Reciprocator:0.76, Kin-only:0.00, Stranger-giv:0.01, Unconditiona:0.01, Loner:0.03
+  t=1250 n=105 Anti-social:0.00, Punisher:0.00, Other:0.13, Free-rider:0.00, Reciprocator:0.82, Kin-only:0.03, Stranger-giv:0.00, Unconditiona:0.00, Loner:0.02
+  t=1500 n=112 Anti-social:0.00, Punisher:0.00, Other:0.11, Free-rider:0.01, Reciprocator:0.83, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.01, Loner:0.04
+  t=1750 n=115 Anti-social:0.01, Punisher:0.00, Other:0.17, Free-rider:0.00, Reciprocator:0.78, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.03, Loner:0.02
+  t=2000 n=114 Anti-social:0.00, Punisher:0.00, Other:0.18, Free-rider:0.00, Reciprocator:0.80, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.01, Loner:0.02
+  t=2250 n=116 Anti-social:0.00, Punisher:0.00, Other:0.16, Free-rider:0.01, Reciprocator:0.78, Kin-only:0.01, Stranger-giv:0.02, Unconditiona:0.01, Loner:0.01
+  t=2500 n=120 Anti-social:0.00, Punisher:0.00, Other:0.19, Free-rider:0.00, Reciprocator:0.78, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.00, Loner:0.03
+  t=2750 n=123 Anti-social:0.00, Punisher:0.01, Other:0.21, Free-rider:0.00, Reciprocator:0.72, Kin-only:0.01, Stranger-giv:0.01, Unconditiona:0.00, Loner:0.04
+  t=3000 n=116 Anti-social:0.00, Punisher:0.00, Other:0.26, Free-rider:0.01, Reciprocator:0.63, Kin-only:0.02, Stranger-giv:0.02, Unconditiona:0.02, Loner:0.05
+SOC-OPEN
+  t=500 n=27 Anti-social:0.04, Punisher:0.00, Other:0.41, Free-rider:0.00, Reciprocator:0.00, Kin-only:0.11, Stranger-giv:0.33, Unconditiona:0.07, Loner:0.04
+  t=750 n=23 Anti-social:0.00, Punisher:0.00, Other:0.22, Free-rider:0.04, Reciprocator:0.00, Kin-only:0.39, Stranger-giv:0.13, Unconditiona:0.22, Loner:0.00
+  t=1000 n=16 Anti-social:0.00, Punisher:0.00, Other:0.19, Free-rider:0.00, Reciprocator:0.00, Kin-only:0.44, Stranger-giv:0.06, Unconditiona:0.12, Loner:0.19
+  t=1250 n=12 Anti-social:0.00, Punisher:0.00, Other:0.17, Free-rider:0.00, Reciprocator:0.00, Kin-only:0.50, Stranger-giv:0.08, Unconditiona:0.08, Loner:0.17
+  t=1500 n=8 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.00, Kin-only:0.38, Stranger-giv:0.12, Unconditiona:0.12, Loner:0.38
+  t=1750 n=6 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.00, Kin-only:0.33, Stranger-giv:0.00, Unconditiona:0.17, Loner:0.50
+  t=2000 n=3 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.00, Kin-only:0.33, Stranger-giv:0.00, Unconditiona:0.00, Loner:0.67
+  t=2250 n=2 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.00, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.00, Loner:1.00
+  t=2500 n=2 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.00, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.00, Loner:1.00
+  t=2750 n=1 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.00, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.00, Loner:1.00
+  t=3000 n=1 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.00, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.00, Loner:1.00
+GIVE-LOOP
+  t=500 n=103 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.98, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.00, Loner:0.02
+  t=750 n=111 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.97, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.00, Loner:0.03
+  t=1000 n=105 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.94, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.03, Loner:0.03
+  t=1250 n=108 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.97, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.00, Loner:0.03
+  t=1500 n=107 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.96, Kin-only:0.02, Stranger-giv:0.00, Unconditiona:0.00, Loner:0.02
+  t=1750 n=121 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.98, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.01, Loner:0.02
+  t=2000 n=138 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.01, Reciprocator:0.93, Kin-only:0.01, Stranger-giv:0.01, Unconditiona:0.01, Loner:0.03
+  t=2250 n=140 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.96, Kin-only:0.00, Stranger-giv:0.01, Unconditiona:0.00, Loner:0.03
+  t=2500 n=139 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.99, Kin-only:0.00, Stranger-giv:0.00, Unconditiona:0.00, Loner:0.01
+  t=2750 n=135 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.97, Kin-only:0.01, Stranger-giv:0.01, Unconditiona:0.00, Loner:0.01
+  t=3000 n=131 Anti-social:0.00, Punisher:0.00, Other:0.00, Free-rider:0.00, Reciprocator:0.95, Kin-only:0.00, Stranger-giv:0.01, Unconditiona:0.01, Loner:0.03
+SOC-LOOP villages with any anti-social punisher at a snapshot: 1 of 15 first ticks: [1750]
+villages with any ASP by condition: {'SOC-LOOP': 1, 'SOC-OPEN': 1, 'GIVE-LOOP': 0}
+D: {'n_pun': 1934, 'n_give': 27354, 'pun_on_generous': 0.8841778697001034, 'baseline_generous': 0.8900206825232678, 'pun_on_cheater': 0.01499482936918304, 'baseline_cheater': 0.014968976215098241} per period: [(0, 237, -0.00914205344585095, 0.002812939521800282), (500, 212, -0.004166666666666652, -0.0031446540880503103), (1000, 229, 0.00909752547307141, 0.002911208151382824), (1500, 392, 0.004549319727891299, -0.0025510204081632647), (2000, 349, -0.011365807067812872, -0.0016714422158548205), (2500, 515, -0.015825242718446653, 0.0018770226537216834)] retaliation 0.29472595656670114 {'pos': 0.546535677352637, 'neg': 0.2450879007238883, 'zero': 0.20837642192347472}
+pairs {'n_pairs': 310, 'one_sided': 121, 'share': 0.3903225806451613, 'recv_partner_creatures': 350, 'free_riding_creatures': 42} family {'parent_to_child': 242.21030000000022, 'child_to_parent': 245.74580000000006, 'sibling': 283.10269999999815, 'all_gives': 2089.8357000000274, 'kin_share_of_gives': 0.36895666008576095, 'partner_share': 0.07651531768662719}
+{'SOC-LOOP': {'gives': 27354, 'punishes': 1934, 'gives_per_village': 1823.6, 'to_pos_standing': 0.8479564231922205, 'kin_or_partner': 0.4309424581414053, 'mean_amount': 0.076399638078526}, 'SOC-OPEN': {'gives': 2779, 'punishes': 348, 'gives_per_village': 185.26666666666668, 'to_pos_standing': 0.0, 'kin_or_partner': 0.2979489024829075, 'mean_amount': 0.09378485066570709}, 'GIVE-LOOP': {'gives': 33433, 'punishes': 0, 'gives_per_village': 2228.866666666667, 'to_pos_standing': 0.8957616725989292, 'kin_or_partner': 0.4072323751981575, 'mean_amount': 0.07852238207758802}}
+TABLE {
+ "SOC-LOOP": {
+  "mean_pop": 8.214444444444446,
+  "extinct": 0,
+  "median_ext": null,
+  "newborn": 0.8884254442183052,
+  "thirds": 1.0526014069258351,
+  "recovery": 1.041926517926518,
+  "end_pop": 8.466666666666667,
+  "births": 35.4
+ },
+ "SOC-OPEN": {
+  "mean_pop": 1.4022222222222223,
+  "extinct": 14,
+  "median_ext": 755.5,
+  "newborn": 0.5976190476190476,
+  "thirds": 0.02578130504973685,
+  "recovery": 0.7216203703703702,
+  "end_pop": 0.06666666666666667,
+  "births": 3.6
+ },
+ "OFF-LOOP": {
+  "mean_pop": 8.842222222222222,
+  "extinct": 0,
+  "median_ext": null,
+  "newborn": 0.834423123182609,
+  "thirds": 1.069978369117527,
+  "recovery": 1.0384683094683094,
+  "end_pop": 9.4,
+  "births": 39.93333333333333
+ },
+ "OFF-OPEN": {
+  "mean_pop": 2.216666666666667,
+  "extinct": 9,
+  "median_ext": 1466.0,
+  "newborn": 0.530952380952381,
+  "thirds": 0.21446478607110017,
+  "recovery": 0.8234126984126983,
+  "end_pop": 0.8666666666666667,
+  "births": 5.533333333333333
+ },
+ "GIVE-LOOP": {
+  "mean_pop": 8.891666666666664,
+  "extinct": 0,
+  "median_ext": null,
+  "newborn": 0.8817542777383685,
+  "thirds": 1.1465014273776921,
+  "recovery": 1.0636808050337463,
+  "end_pop": 9.466666666666667,
+  "births": 34.13333333333333
+ }
+}
+A: SOC-LOOP vs OFF-LOOP, mean population: a=8.214, b=8.842, n=15, p=0.3028, holm=1
+A: GIVE-LOOP vs OFF-LOOP, mean population: a=8.892, b=8.842, n=15, p=0.6387, holm=1
+A: SOC-LOOP vs OFF-LOOP, newborn survival to 100: a=0.8884, b=0.8344, n=15, p=0.05536, holm=0.3875
+A: GIVE-LOOP vs OFF-LOOP, newborn survival to 100: a=0.8818, b=0.8344, n=15, p=0.107, holm=0.642
+A: SOC-LOOP vs OFF-LOOP, pop last third / first third: a=1.053, b=1.07, n=15, p=0.7615, holm=1
+A: GIVE-LOOP vs OFF-LOOP, pop last third / first third: a=1.147, b=1.07, n=15, p=0.4887, holm=1
+A: SOC-LOOP vs GIVE-LOOP, mean population: a=8.214, b=8.892, n=15, p=0.4887, holm=1
+B: SOC-LOOP vs SOC-OPEN, mean population: a=8.214, b=1.402, n=15, p=6.104e-05, holm=0.0003662
+B: OFF-LOOP vs OFF-OPEN, mean population: a=8.842, b=2.217, n=15, p=6.104e-05, holm=0.0003662
+B: SOC-LOOP vs SOC-OPEN, newborn survival to 100: a=0.8885, b=0.5976, n=14, p=0.007132, holm=0.02853
+B: OFF-LOOP vs OFF-OPEN, newborn survival to 100: a=0.8344, b=0.531, n=15, p=0.03534, holm=0.05371
+B: SOC-LOOP vs SOC-OPEN, recovery +200/at change: a=1.054, b=0.7216, n=12, p=0.02686, holm=0.05371
+B: OFF-LOOP vs OFF-OPEN, recovery +200/at change: a=1.038, b=0.8234, n=15, p=0.01315, holm=0.03945
+C: SOC-LOOP generosity at end vs 0.5: m=-0.1781, n=15, p=0.0006104, mean=0.3219, holm=0.005493
+C: SOC-LOOP trust at end vs 0.5: m=-0.01376, n=15, p=0.6387, mean=0.4862, holm=1
+C: SOC-LOOP kin_bias at end vs 0.5: m=-0.03035, n=15, p=0.5995, mean=0.4696, holm=1
+C: SOC-LOOP punitiveness at end vs 0.5: m=-0.005789, n=15, p=0.978, mean=0.4942, holm=1
+C: SOC-LOOP conformity at end vs 0.5: m=-0.07641, n=15, p=0.1514, mean=0.4236, holm=1
+C: GIVE-LOOP generosity at end vs 0.5: m=-0.1239, n=15, p=0.01245, mean=0.3761, holm=0.09961
+C: GIVE-LOOP trust at end vs 0.5: m=0.05804, n=15, p=0.1876, mean=0.558, holm=1
+C: GIVE-LOOP kin_bias at end vs 0.5: m=-0.03986, n=15, p=0.3967, mean=0.4601, holm=1
+C: GIVE-LOOP conformity at end vs 0.5: m=0.04511, n=15, p=0.3303, mean=0.5451, holm=1
+D: SOC-LOOP share of punishes on generous minus neighbour baseline: m=-0.0214, n=15, p=0.1005, holm=0.2011
+D: SOC-LOOP share of punishes on cheaters minus neighbour baseline: m=0.003775, n=15, p=0.4413, holm=0.4413
+E: SOC-LOOP exposure (gives seen early) -> own giving [conformity route]: m=1.12, n=13, p=0.1909, holm=0.3818
+E: SOC-LOOP received early -> own giving [reciprocity route]: m=-0.304, n=13, p=0.09424, holm=0.2827
+E: SOC-LOOP exposure x conformity dial: m=-0.1702, n=13, p=0.6848, holm=0.6848

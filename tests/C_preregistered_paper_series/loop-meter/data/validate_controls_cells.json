@@ -1,0 +1,92 @@
+[
+{
+"world_seed": 27001,
+"d": 0.03,
+"g": 0,
+"p": 1,
+"tau": 0,
+"ncov": 20,
+"mode": "none",
+"tag": "ctrl_none"
+},
+{
+"world_seed": 27001,
+"d": 0.03,
+"g": 0,
+"p": 1,
+"tau": 0,
+"ncov": 20,
+"mode": "yoked",
+"tag": "ctrl_yoked"
+},
+{
+"world_seed": 27001,
+"d": 0.03,
+"g": 0,
+"p": 1,
+"tau": 0,
+"ncov": 20,
+"mode": "random",
+"tag": "ctrl_random"
+},
+{
+"world_seed": 27001,
+"d": 0.06,
+"g": 0,
+"p": 1,
+"tau": 0,
+"ncov": 20,
+"mode": "none",
+"tag": "ctrl_none"
+},
+{
+"world_seed": 27001,
+"d": 0.06,
+"g": 0,
+"p": 1,
+"tau": 0,
+"ncov": 20,
+"mode": "yoked",
+"tag": "ctrl_yoked"
+},
+{
+"world_seed": 27001,
+"d": 0.06,
+"g": 0,
+"p": 1,
+"tau": 0,
+"ncov": 20,
+"mode": "random",
+"tag": "ctrl_random"
+},
+{
+"world_seed": 27001,
+"d": 0.045,
+"g": 0,
+"p": 1,
+"tau": 0,
+"ncov": 20,
+"mode": "none",
+"tag": "ctrl_none"
+},
+{
+"world_seed": 27001,
+"d": 0.045,
+"g": 0,
+"p": 1,
+"tau": 0,
+"ncov": 20,
+"mode": "yoked",
+"tag": "ctrl_yoked"
+},
+{
+"world_seed": 27001,
+"d": 0.045,
+"g": 0,
+"p": 1,
+"tau": 0,
+"ncov": 20,
+"mode": "random",
+"tag": "ctrl_random"
+}
+]

@@ -1,0 +1,1220 @@
+{
+ "descriptive": [
+  {
+   "world": "survivable",
+   "cond": "FULL",
+   "profile": "Scout",
+   "n": 60,
+   "survived": 22,
+   "mean": 500.43333333333334,
+   "sd": 277.50948131950776,
+   "median": 444.5,
+   "deaths": {
+    "battery": 38,
+    "survived": 22
+   },
+   "womb": 60,
+   "cells": 69.53333333333333
+  },
+  {
+   "world": "survivable",
+   "cond": "FULL",
+   "profile": "Guardian",
+   "n": 60,
+   "survived": 21,
+   "mean": 521.0166666666667,
+   "sd": 271.7938245353554,
+   "median": 632.5,
+   "deaths": {
+    "battery": 39,
+    "survived": 21
+   },
+   "womb": 59,
+   "cells": 56.61666666666667
+  },
+  {
+   "world": "survivable",
+   "cond": "FULL",
+   "profile": "Buddy",
+   "n": 60,
+   "survived": 19,
+   "mean": 487.1,
+   "sd": 270.43894566673146,
+   "median": 443.5,
+   "deaths": {
+    "battery": 41,
+    "survived": 19
+   },
+   "womb": 60,
+   "cells": 42.1
+  },
+  {
+   "world": "survivable",
+   "cond": "FULL",
+   "profile": "pooled",
+   "n": 180,
+   "survived": 62,
+   "mean": 502.85,
+   "sd": 273.6205092012577,
+   "median": 532.5,
+   "deaths": {
+    "battery": 118,
+    "survived": 62
+   },
+   "womb": 179,
+   "cells": 56.083333333333336
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_FEEL",
+   "profile": "Scout",
+   "n": 60,
+   "survived": 16,
+   "mean": 450.46666666666664,
+   "sd": 267.5106519166833,
+   "median": 425.5,
+   "deaths": {
+    "battery": 44,
+    "survived": 16
+   },
+   "womb": 60,
+   "cells": 63.13333333333333
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_FEEL",
+   "profile": "Guardian",
+   "n": 60,
+   "survived": 22,
+   "mean": 474.35,
+   "sd": 286.8448375574037,
+   "median": 444.0,
+   "deaths": {
+    "battery": 38,
+    "survived": 22
+   },
+   "womb": 59,
+   "cells": 50.733333333333334
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_FEEL",
+   "profile": "Buddy",
+   "n": 60,
+   "survived": 19,
+   "mean": 508.3,
+   "sd": 272.2502708905907,
+   "median": 622.5,
+   "deaths": {
+    "survived": 19,
+    "battery": 41
+   },
+   "womb": 59,
+   "cells": 42.35
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_FEEL",
+   "profile": "pooled",
+   "n": 180,
+   "survived": 57,
+   "mean": 477.7055555555556,
+   "sd": 276.6775238275745,
+   "median": 444.5,
+   "deaths": {
+    "battery": 123,
+    "survived": 57
+   },
+   "womb": 178,
+   "cells": 52.07222222222222
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_HUNGER",
+   "profile": "Scout",
+   "n": 60,
+   "survived": 17,
+   "mean": 443.1166666666667,
+   "sd": 283.7534781969886,
+   "median": 419.0,
+   "deaths": {
+    "survived": 17,
+    "battery": 43
+   },
+   "womb": 60,
+   "cells": 64.98333333333333
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_HUNGER",
+   "profile": "Guardian",
+   "n": 60,
+   "survived": 7,
+   "mean": 372.53333333333336,
+   "sd": 258.5919866421919,
+   "median": 260.0,
+   "deaths": {
+    "battery": 53,
+    "survived": 7
+   },
+   "womb": 57,
+   "cells": 47.96666666666667
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_HUNGER",
+   "profile": "Buddy",
+   "n": 60,
+   "survived": 6,
+   "mean": 321.0833333333333,
+   "sd": 243.40037603823777,
+   "median": 253.0,
+   "deaths": {
+    "battery": 54,
+    "survived": 6
+   },
+   "womb": 59,
+   "cells": 37.516666666666666
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_HUNGER",
+   "profile": "pooled",
+   "n": 180,
+   "survived": 30,
+   "mean": 378.9111111111111,
+   "sd": 267.16828423068,
+   "median": 293.5,
+   "deaths": {
+    "survived": 30,
+    "battery": 150
+   },
+   "womb": 176,
+   "cells": 50.15555555555556
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_LEARN",
+   "profile": "Scout",
+   "n": 60,
+   "survived": 12,
+   "mean": 377.01666666666665,
+   "sd": 286.1020500722698,
+   "median": 253.0,
+   "deaths": {
+    "battery": 48,
+    "survived": 12
+   },
+   "womb": 56,
+   "cells": 36.9
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_LEARN",
+   "profile": "Guardian",
+   "n": 60,
+   "survived": 9,
+   "mean": 347.8333333333333,
+   "sd": 270.73302757924125,
+   "median": 259.0,
+   "deaths": {
+    "battery": 51,
+    "survived": 9
+   },
+   "womb": 58,
+   "cells": 31.65
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_LEARN",
+   "profile": "Buddy",
+   "n": 60,
+   "survived": 11,
+   "mean": 337.25,
+   "sd": 269.12330662108525,
+   "median": 239.0,
+   "deaths": {
+    "battery": 49,
+    "survived": 11
+   },
+   "womb": 57,
+   "cells": 30.116666666666667
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_LEARN",
+   "profile": "pooled",
+   "n": 180,
+   "survived": 32,
+   "mean": 354.03333333333336,
+   "sd": 275.93867877563747,
+   "median": 252.5,
+   "deaths": {
+    "battery": 148,
+    "survived": 32
+   },
+   "womb": 171,
+   "cells": 32.888888888888886
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_MEMORY",
+   "profile": "Scout",
+   "n": 60,
+   "survived": 0,
+   "mean": 118.21666666666667,
+   "sd": 94.29105501348235,
+   "median": 72.5,
+   "deaths": {
+    "battery": 59,
+    "temperature": 1
+   },
+   "womb": 42,
+   "cells": 32.233333333333334
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_MEMORY",
+   "profile": "Guardian",
+   "n": 60,
+   "survived": 0,
+   "mean": 187.13333333333333,
+   "sd": 157.28715423990892,
+   "median": 123.5,
+   "deaths": {
+    "battery": 60
+   },
+   "womb": 50,
+   "cells": 33.9
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_MEMORY",
+   "profile": "Buddy",
+   "n": 60,
+   "survived": 0,
+   "mean": 106.96666666666667,
+   "sd": 82.44755235232208,
+   "median": 61.0,
+   "deaths": {
+    "battery": 60
+   },
+   "womb": 43,
+   "cells": 25.133333333333333
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_MEMORY",
+   "profile": "pooled",
+   "n": 180,
+   "survived": 0,
+   "mean": 137.4388888888889,
+   "sd": 121.37440531443232,
+   "median": 90.0,
+   "deaths": {
+    "battery": 179,
+    "temperature": 1
+   },
+   "womb": 135,
+   "cells": 30.42222222222222
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_PRUNE",
+   "profile": "Scout",
+   "n": 60,
+   "survived": 23,
+   "mean": 526.95,
+   "sd": 283.77440717349174,
+   "median": 631.5,
+   "deaths": {
+    "survived": 23,
+    "battery": 37
+   },
+   "womb": 60,
+   "cells": 68.7
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_PRUNE",
+   "profile": "Guardian",
+   "n": 60,
+   "survived": 24,
+   "mean": 510.9,
+   "sd": 283.4436275522877,
+   "median": 533.0,
+   "deaths": {
+    "survived": 24,
+    "battery": 36
+   },
+   "womb": 59,
+   "cells": 53.88333333333333
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_PRUNE",
+   "profile": "Buddy",
+   "n": 60,
+   "survived": 22,
+   "mean": 524.55,
+   "sd": 266.3205728065333,
+   "median": 623.5,
+   "deaths": {
+    "battery": 38,
+    "survived": 22
+   },
+   "womb": 60,
+   "cells": 42.3
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_PRUNE",
+   "profile": "pooled",
+   "n": 180,
+   "survived": 69,
+   "mean": 520.8,
+   "sd": 278.0555979575947,
+   "median": 624.5,
+   "deaths": {
+    "survived": 69,
+    "battery": 111
+   },
+   "womb": 179,
+   "cells": 54.96111111111111
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_REPLAY",
+   "profile": "Scout",
+   "n": 60,
+   "survived": 21,
+   "mean": 507.0,
+   "sd": 265.9774426525678,
+   "median": 444.0,
+   "deaths": {
+    "battery": 39,
+    "survived": 21
+   },
+   "womb": 60,
+   "cells": 69.15
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_REPLAY",
+   "profile": "Guardian",
+   "n": 60,
+   "survived": 23,
+   "mean": 538.1166666666667,
+   "sd": 268.96524506998213,
+   "median": 640.5,
+   "deaths": {
+    "battery": 37,
+    "survived": 23
+   },
+   "womb": 59,
+   "cells": 58.75
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_REPLAY",
+   "profile": "Buddy",
+   "n": 60,
+   "survived": 21,
+   "mean": 458.1333333333333,
+   "sd": 300.5602805132811,
+   "median": 418.5,
+   "deaths": {
+    "battery": 39,
+    "survived": 21
+   },
+   "womb": 60,
+   "cells": 43.516666666666666
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_REPLAY",
+   "profile": "pooled",
+   "n": 180,
+   "survived": 65,
+   "mean": 501.0833333333333,
+   "sd": 280.87598835310456,
+   "median": 614.0,
+   "deaths": {
+    "battery": 115,
+    "survived": 65
+   },
+   "womb": 179,
+   "cells": 57.138888888888886
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_SELF",
+   "profile": "Scout",
+   "n": 60,
+   "survived": 16,
+   "mean": 441.28333333333336,
+   "sd": 276.94566805703164,
+   "median": 429.0,
+   "deaths": {
+    "battery": 44,
+    "survived": 16
+   },
+   "womb": 59,
+   "cells": 63.166666666666664
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_SELF",
+   "profile": "Guardian",
+   "n": 60,
+   "survived": 23,
+   "mean": 530.55,
+   "sd": 270.1203080727796,
+   "median": 635.0,
+   "deaths": {
+    "battery": 37,
+    "survived": 23
+   },
+   "womb": 59,
+   "cells": 54.46666666666667
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_SELF",
+   "profile": "Buddy",
+   "n": 60,
+   "survived": 14,
+   "mean": 440.5833333333333,
+   "sd": 270.27937963439894,
+   "median": 425.0,
+   "deaths": {
+    "battery": 46,
+    "survived": 14
+   },
+   "womb": 59,
+   "cells": 40.233333333333334
+  },
+  {
+   "world": "survivable",
+   "cond": "NO_SELF",
+   "profile": "pooled",
+   "n": 180,
+   "survived": 53,
+   "mean": 470.80555555555554,
+   "sd": 275.72278947486814,
+   "median": 445.5,
+   "deaths": {
+    "battery": 127,
+    "survived": 53
+   },
+   "womb": 177,
+   "cells": 52.62222222222222
+  },
+  {
+   "world": "survivable",
+   "cond": "OPEN",
+   "profile": "Scout",
+   "n": 60,
+   "survived": 0,
+   "mean": 162.16666666666666,
+   "sd": 140.93617546803077,
+   "median": 97.0,
+   "deaths": {
+    "battery": 60
+   },
+   "womb": 42,
+   "cells": 26.783333333333335
+  },
+  {
+   "world": "survivable",
+   "cond": "OPEN",
+   "profile": "Guardian",
+   "n": 60,
+   "survived": 0,
+   "mean": 208.61666666666667,
+   "sd": 180.8810927715283,
+   "median": 173.5,
+   "deaths": {
+    "battery": 60
+   },
+   "womb": 52,
+   "cells": 24.65
+  },
+  {
+   "world": "survivable",
+   "cond": "OPEN",
+   "profile": "Buddy",
+   "n": 60,
+   "survived": 0,
+   "mean": 155.33333333333334,
+   "sd": 123.83344549120089,
+   "median": 103.0,
+   "deaths": {
+    "battery": 60
+   },
+   "womb": 41,
+   "cells": 26.65
+  },
+  {
+   "world": "survivable",
+   "cond": "OPEN",
+   "profile": "pooled",
+   "n": 180,
+   "survived": 0,
+   "mean": 175.37222222222223,
+   "sd": 152.311998161506,
+   "median": 108.5,
+   "deaths": {
+    "battery": 180
+   },
+   "womb": 135,
+   "cells": 26.02777777777778
+  },
+  {
+   "world": "survivable",
+   "cond": "QLEARN",
+   "profile": "-",
+   "n": 60,
+   "survived": 0,
+   "mean": 67.05,
+   "sd": 11.354037461038548,
+   "median": 65.0,
+   "deaths": {
+    "battery": 59,
+    "damage": 1
+   },
+   "womb": 1,
+   "cells": 15.183333333333334
+  },
+  {
+   "world": "survivable",
+   "cond": "RANDOM",
+   "profile": "-",
+   "n": 60,
+   "survived": 0,
+   "mean": 65.55,
+   "sd": 17.989279214761957,
+   "median": 60.0,
+   "deaths": {
+    "battery": 58,
+    "temperature": 1,
+    "damage": 1
+   },
+   "womb": 0,
+   "cells": 18.266666666666666
+  },
+  {
+   "world": "survivable",
+   "cond": "REACTIVE",
+   "profile": "-",
+   "n": 60,
+   "survived": 8,
+   "mean": 332.6,
+   "sd": 261.39977046661687,
+   "median": 248.0,
+   "deaths": {
+    "battery": 52,
+    "survived": 8
+   },
+   "womb": 57,
+   "cells": 28.033333333333335
+  },
+  {
+   "world": "hard",
+   "cond": "FULL",
+   "profile": "Scout",
+   "n": 60,
+   "survived": 55,
+   "mean": 737.1666666666666,
+   "sd": 208.39467097046628,
+   "median": 800.0,
+   "deaths": {
+    "survived": 55,
+    "battery": 5
+   },
+   "womb": 60,
+   "cells": 77.76666666666667
+  },
+  {
+   "world": "hard",
+   "cond": "FULL",
+   "profile": "Guardian",
+   "n": 60,
+   "survived": 57,
+   "mean": 762.25,
+   "sd": 164.54843511866042,
+   "median": 800.0,
+   "deaths": {
+    "survived": 57,
+    "battery": 3
+   },
+   "womb": 59,
+   "cells": 54.516666666666666
+  },
+  {
+   "world": "hard",
+   "cond": "FULL",
+   "profile": "Buddy",
+   "n": 60,
+   "survived": 52,
+   "mean": 699.4333333333333,
+   "sd": 256.39581163159085,
+   "median": 800.0,
+   "deaths": {
+    "survived": 52,
+    "battery": 8
+   },
+   "womb": 60,
+   "cells": 40.68333333333333
+  },
+  {
+   "world": "hard",
+   "cond": "FULL",
+   "profile": "pooled",
+   "n": 180,
+   "survived": 164,
+   "mean": 732.95,
+   "sd": 214.66483630172044,
+   "median": 800.0,
+   "deaths": {
+    "survived": 164,
+    "battery": 16
+   },
+   "womb": 179,
+   "cells": 57.65555555555556
+  },
+  {
+   "world": "hard",
+   "cond": "OPEN",
+   "profile": "Scout",
+   "n": 60,
+   "survived": 4,
+   "mean": 211.46666666666667,
+   "sd": 231.64055968005448,
+   "median": 100.0,
+   "deaths": {
+    "battery": 56,
+    "survived": 4
+   },
+   "womb": 42,
+   "cells": 29.583333333333332
+  },
+  {
+   "world": "hard",
+   "cond": "OPEN",
+   "profile": "Guardian",
+   "n": 60,
+   "survived": 8,
+   "mean": 247.45,
+   "sd": 276.02786242213546,
+   "median": 95.0,
+   "deaths": {
+    "battery": 52,
+    "survived": 8
+   },
+   "womb": 52,
+   "cells": 21.016666666666666
+  },
+  {
+   "world": "hard",
+   "cond": "OPEN",
+   "profile": "Buddy",
+   "n": 60,
+   "survived": 9,
+   "mean": 247.21666666666667,
+   "sd": 272.5178337691356,
+   "median": 125.0,
+   "deaths": {
+    "battery": 51,
+    "survived": 9
+   },
+   "womb": 41,
+   "cells": 27.683333333333334
+  },
+  {
+   "world": "hard",
+   "cond": "OPEN",
+   "profile": "pooled",
+   "n": 180,
+   "survived": 21,
+   "mean": 235.37777777777777,
+   "sd": 261.3888154445522,
+   "median": 104.0,
+   "deaths": {
+    "battery": 159,
+    "survived": 21
+   },
+   "womb": 135,
+   "cells": 26.094444444444445
+  }
+ ],
+ "confirmatory": [
+  {
+   "world": "survivable",
+   "comparison": "FULL vs NO_LEARN",
+   "full": "62/180",
+   "other": "32/180",
+   "full_rate": 0.34444444444444444,
+   "other_rate": 0.17777777777777778,
+   "p": 0.0004654003034330755,
+   "full_mean": 502.85,
+   "other_mean": 354.03333333333336,
+   "p_holm": 0.0027924018205984532,
+   "holds": true,
+   "contradiction": false
+  },
+  {
+   "world": "survivable",
+   "comparison": "FULL vs NO_MEMORY",
+   "full": "62/180",
+   "other": "0/180",
+   "full_rate": 0.34444444444444444,
+   "other_rate": 0.0,
+   "p": 7.347132543969382e-22,
+   "full_mean": 502.85,
+   "other_mean": 137.4388888888889,
+   "p_holm": 8.081845798366321e-21,
+   "holds": true,
+   "contradiction": false
+  },
+  {
+   "world": "survivable",
+   "comparison": "FULL vs NO_REPLAY",
+   "full": "62/180",
+   "other": "65/180",
+   "full_rate": 0.34444444444444444,
+   "other_rate": 0.3611111111111111,
+   "p": 0.8254588730177201,
+   "full_mean": 502.85,
+   "other_mean": 501.0833333333333,
+   "p_holm": 1,
+   "holds": false,
+   "contradiction": false
+  },
+  {
+   "world": "survivable",
+   "comparison": "FULL vs NO_PRUNE",
+   "full": "62/180",
+   "other": "69/180",
+   "full_rate": 0.34444444444444444,
+   "other_rate": 0.38333333333333336,
+   "p": 0.5110782540845598,
+   "full_mean": 502.85,
+   "other_mean": 520.8,
+   "p_holm": 1,
+   "holds": false,
+   "contradiction": false
+  },
+  {
+   "world": "survivable",
+   "comparison": "FULL vs NO_FEEL",
+   "full": "62/180",
+   "other": "57/180",
+   "full_rate": 0.34444444444444444,
+   "other_rate": 0.31666666666666665,
+   "p": 0.6541339440399646,
+   "full_mean": 502.85,
+   "other_mean": 477.7055555555556,
+   "p_holm": 1,
+   "holds": false,
+   "contradiction": false
+  },
+  {
+   "world": "survivable",
+   "comparison": "FULL vs NO_SELF",
+   "full": "62/180",
+   "other": "53/180",
+   "full_rate": 0.34444444444444444,
+   "other_rate": 0.29444444444444445,
+   "p": 0.36587613477871617,
+   "full_mean": 502.85,
+   "other_mean": 470.80555555555554,
+   "p_holm": 1,
+   "holds": false,
+   "contradiction": false
+  },
+  {
+   "world": "survivable",
+   "comparison": "FULL vs NO_HUNGER",
+   "full": "62/180",
+   "other": "30/180",
+   "full_rate": 0.34444444444444444,
+   "other_rate": 0.16666666666666666,
+   "p": 0.00016167393438370196,
+   "full_mean": 502.85,
+   "other_mean": 378.9111111111111,
+   "p_holm": 0.0011317175406859138,
+   "holds": true,
+   "contradiction": false
+  },
+  {
+   "world": "survivable",
+   "comparison": "FULL vs OPEN",
+   "full": "62/180",
+   "other": "0/180",
+   "full_rate": 0.34444444444444444,
+   "other_rate": 0.0,
+   "p": 7.347132543969382e-22,
+   "full_mean": 502.85,
+   "other_mean": 175.37222222222223,
+   "p_holm": 8.081845798366321e-21,
+   "holds": true,
+   "contradiction": false
+  },
+  {
+   "world": "hard",
+   "comparison": "FULL vs OPEN",
+   "full": "164/180",
+   "other": "21/180",
+   "full_rate": 0.9111111111111111,
+   "other_rate": 0.11666666666666667,
+   "p": 9.18908664446083e-58,
+   "full_mean": 732.95,
+   "other_mean": 235.37777777777777,
+   "p_holm": 1.1026903973352996e-56,
+   "holds": true,
+   "contradiction": false
+  },
+  {
+   "world": "survivable",
+   "comparison": "FULL vs RANDOM",
+   "full": "62/180",
+   "other": "0/60",
+   "full_rate": 0.34444444444444444,
+   "other_rate": 0.0,
+   "p": 9.190189913302643e-10,
+   "full_mean": 502.85,
+   "other_mean": 65.55,
+   "p_holm": 8.271170921972379e-09,
+   "holds": true,
+   "contradiction": false
+  },
+  {
+   "world": "survivable",
+   "comparison": "FULL vs REACTIVE",
+   "full": "62/180",
+   "other": "8/60",
+   "full_rate": 0.34444444444444444,
+   "other_rate": 0.13333333333333333,
+   "p": 0.0016910159167217486,
+   "full_mean": 502.85,
+   "other_mean": 332.6,
+   "p_holm": 0.008455079583608742,
+   "holds": true,
+   "contradiction": false
+  },
+  {
+   "world": "survivable",
+   "comparison": "FULL vs QLEARN",
+   "full": "62/180",
+   "other": "0/60",
+   "full_rate": 0.34444444444444444,
+   "other_rate": 0.0,
+   "p": 9.190189913302643e-10,
+   "full_mean": 502.85,
+   "other_mean": 67.05,
+   "p_holm": 8.271170921972379e-09,
+   "holds": true,
+   "contradiction": false
+  }
+ ],
+ "secondary": [
+  {
+   "world": "survivable",
+   "profile": "Scout",
+   "comparison": "FULL vs OPEN",
+   "diff": 338.26666666666665,
+   "cliff": 0.5891666666666666,
+   "p": 2.3740603404138262e-08,
+   "surv": "22 vs 0",
+   "p_fisher": 4.483931694056917e-08,
+   "p_holm": 4.748120680827652e-07
+  },
+  {
+   "world": "survivable",
+   "profile": "Scout",
+   "comparison": "FULL vs NO_LEARN",
+   "diff": 123.41666666666669,
+   "cliff": 0.2411111111111111,
+   "p": 0.021330632301854335,
+   "surv": "22 vs 12",
+   "p_fisher": 0.06741587460346397,
+   "p_holm": 0.2986288522259607
+  },
+  {
+   "world": "survivable",
+   "profile": "Scout",
+   "comparison": "FULL vs NO_MEMORY",
+   "diff": 382.2166666666667,
+   "cliff": 0.7288888888888889,
+   "p": 4.722913471548778e-12,
+   "surv": "22 vs 0",
+   "p_fisher": 4.483931694056917e-08,
+   "p_holm": 1.1334992331717067e-10
+  },
+  {
+   "world": "survivable",
+   "profile": "Scout",
+   "comparison": "FULL vs NO_REPLAY",
+   "diff": -6.566666666666663,
+   "cliff": -0.005833333333333334,
+   "p": 0.9571404361386984,
+   "surv": "22 vs 21",
+   "p_fisher": 1.0,
+   "p_holm": 1
+  },
+  {
+   "world": "survivable",
+   "profile": "Scout",
+   "comparison": "FULL vs NO_PRUNE",
+   "diff": -26.51666666666671,
+   "cliff": -0.035277777777777776,
+   "p": 0.7339479670224385,
+   "surv": "22 vs 23",
+   "p_fisher": 1.0,
+   "p_holm": 1
+  },
+  {
+   "world": "survivable",
+   "profile": "Scout",
+   "comparison": "FULL vs NO_FEEL",
+   "diff": 49.9666666666667,
+   "cliff": 0.11138888888888888,
+   "p": 0.2859666368503432,
+   "surv": "22 vs 16",
+   "p_fisher": 0.3265446033872932,
+   "p_holm": 1
+  },
+  {
+   "world": "survivable",
+   "profile": "Scout",
+   "comparison": "FULL vs NO_SELF",
+   "diff": 59.14999999999998,
+   "cliff": 0.10944444444444444,
+   "p": 0.2944452871485407,
+   "surv": "22 vs 16",
+   "p_fisher": 0.3265446033872932,
+   "p_holm": 1
+  },
+  {
+   "world": "survivable",
+   "profile": "Scout",
+   "comparison": "FULL vs NO_HUNGER",
+   "diff": 57.31666666666666,
+   "cliff": 0.12638888888888888,
+   "p": 0.22519468672915066,
+   "surv": "22 vs 17",
+   "p_fisher": 0.4358494680820448,
+   "p_holm": 1
+  },
+  {
+   "world": "hard",
+   "profile": "Scout",
+   "comparison": "FULL vs OPEN",
+   "diff": 525.6999999999999,
+   "cliff": 0.7777777777777778,
+   "p": 5.023549467642322e-15,
+   "surv": "55 vs 4",
+   "p_fisher": 5.640202286253597e-23,
+   "p_holm": 1.3061228615870038e-13
+  },
+  {
+   "world": "survivable",
+   "profile": "Guardian",
+   "comparison": "FULL vs OPEN",
+   "diff": 312.4,
+   "cliff": 0.5658333333333333,
+   "p": 8.393034466475282e-08,
+   "surv": "21 vs 0",
+   "p_fisher": 1.1382288146452175e-07,
+   "p_holm": 1.5946765486303037e-06
+  },
+  {
+   "world": "survivable",
+   "profile": "Guardian",
+   "comparison": "FULL vs NO_LEARN",
+   "diff": 173.18333333333334,
+   "cliff": 0.31583333333333335,
+   "p": 0.002646723373810472,
+   "surv": "21 vs 9",
+   "p_fisher": 0.01948898301840569,
+   "p_holm": 0.04499429735477802
+  },
+  {
+   "world": "survivable",
+   "profile": "Guardian",
+   "comparison": "FULL vs NO_MEMORY",
+   "diff": 333.8833333333333,
+   "cliff": 0.6547222222222222,
+   "p": 5.580134072752485e-10,
+   "surv": "21 vs 0",
+   "p_fisher": 1.1382288146452175e-07,
+   "p_holm": 1.2276294960055466e-08
+  },
+  {
+   "world": "survivable",
+   "profile": "Guardian",
+   "comparison": "FULL vs NO_REPLAY",
+   "diff": -17.100000000000023,
+   "cliff": -0.036944444444444446,
+   "p": 0.7223539711962994,
+   "surv": "21 vs 23",
+   "p_fisher": 0.8498911178584924,
+   "p_holm": 1
+  },
+  {
+   "world": "survivable",
+   "profile": "Guardian",
+   "comparison": "FULL vs NO_PRUNE",
+   "diff": 10.116666666666674,
+   "cliff": 0.012777777777777779,
+   "p": 0.9034106130241255,
+   "surv": "21 vs 24",
+   "p_fisher": 0.7063087088535727,
+   "p_holm": 1
+  },
+  {
+   "world": "survivable",
+   "profile": "Guardian",
+   "comparison": "FULL vs NO_FEEL",
+   "diff": 46.66666666666663,
+   "cliff": 0.06638888888888889,
+   "p": 0.5224248451367705,
+   "surv": "21 vs 22",
+   "p_fisher": 1.0,
+   "p_holm": 1
+  },
+  {
+   "world": "survivable",
+   "profile": "Guardian",
+   "comparison": "FULL vs NO_SELF",
+   "diff": -9.533333333333303,
+   "cliff": -0.044444444444444446,
+   "p": 0.6686525947399988,
+   "surv": "21 vs 23",
+   "p_fisher": 0.8498911178584924,
+   "p_holm": 1
+  },
+  {
+   "world": "survivable",
+   "profile": "Guardian",
+   "comparison": "FULL vs NO_HUNGER",
+   "diff": 148.4833333333333,
+   "cliff": 0.31166666666666665,
+   "p": 0.003064065508352553,
+   "surv": "21 vs 7",
+   "p_fisher": 0.004466638282395304,
+   "p_holm": 0.04902504813364085
+  },
+  {
+   "world": "hard",
+   "profile": "Guardian",
+   "comparison": "FULL vs OPEN",
+   "diff": 514.8,
+   "cliff": 0.7741666666666667,
+   "p": 1.5435942319095368e-15,
+   "surv": "57 vs 8",
+   "p_fisher": 2.762647111265155e-21,
+   "p_holm": 4.167704426155749e-14
+  },
+  {
+   "world": "survivable",
+   "profile": "Buddy",
+   "comparison": "FULL vs OPEN",
+   "diff": 331.76666666666665,
+   "cliff": 0.6380555555555556,
+   "p": 1.5580310930070755e-09,
+   "surv": "19 vs 0",
+   "p_fisher": 7.009823797510181e-07,
+   "p_holm": 3.2718652953148585e-08
+  },
+  {
+   "world": "survivable",
+   "profile": "Buddy",
+   "comparison": "FULL vs NO_LEARN",
+   "diff": 149.85000000000002,
+   "cliff": 0.31055555555555553,
+   "p": 0.0031202126895527875,
+   "surv": "19 vs 11",
+   "p_fisher": 0.13929123791370587,
+   "p_holm": 0.04902504813364085
+  },
+  {
+   "world": "survivable",
+   "profile": "Buddy",
+   "comparison": "FULL vs NO_MEMORY",
+   "diff": 380.1333333333333,
+   "cliff": 0.7780555555555555,
+   "p": 1.723888567229222e-13,
+   "surv": "19 vs 0",
+   "p_fisher": 7.009823797510181e-07,
+   "p_holm": 4.309721418073055e-12
+  },
+  {
+   "world": "survivable",
+   "profile": "Buddy",
+   "comparison": "FULL vs NO_REPLAY",
+   "diff": 28.966666666666697,
+   "cliff": 0.05694444444444444,
+   "p": 0.5852774351439707,
+   "surv": "19 vs 21",
+   "p_fisher": 0.8466127461600796,
+   "p_holm": 1
+  },
+  {
+   "world": "survivable",
+   "profile": "Buddy",
+   "comparison": "FULL vs NO_PRUNE",
+   "diff": -37.44999999999993,
+   "cliff": -0.07527777777777778,
+   "p": 0.4695558025499442,
+   "surv": "19 vs 22",
+   "p_fisher": 0.7005296472649173,
+   "p_holm": 1
+  },
+  {
+   "world": "survivable",
+   "profile": "Buddy",
+   "comparison": "FULL vs NO_FEEL",
+   "diff": -21.19999999999999,
+   "cliff": -0.04583333333333333,
+   "p": 0.6617830368273996,
+   "surv": "19 vs 19",
+   "p_fisher": 1.0,
+   "p_holm": 1
+  },
+  {
+   "world": "survivable",
+   "profile": "Buddy",
+   "comparison": "FULL vs NO_SELF",
+   "diff": 46.51666666666671,
+   "cliff": 0.09055555555555556,
+   "p": 0.3886266950002668,
+   "surv": "19 vs 14",
+   "p_fisher": 0.41374737095925296,
+   "p_holm": 1
+  },
+  {
+   "world": "survivable",
+   "profile": "Buddy",
+   "comparison": "FULL vs NO_HUNGER",
+   "diff": 166.0166666666667,
+   "cliff": 0.3363888888888889,
+   "p": 0.0014167995327979573,
+   "surv": "19 vs 6",
+   "p_fisher": 0.006212612187391426,
+   "p_holm": 0.02550239159036323
+  },
+  {
+   "world": "hard",
+   "profile": "Buddy",
+   "comparison": "FULL vs OPEN",
+   "diff": 452.2166666666666,
+   "cliff": 0.6266666666666667,
+   "p": 2.1126454531613867e-10,
+   "surv": "52 vs 9",
+   "p_fisher": 8.172533490001311e-16,
+   "p_holm": 4.8590845422711895e-09
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "A_SOLO": {
+  "pair": 12,
+  "indiv": 46,
+  "gives": 0,
+  "n": 40
+ },
+ "A_TWO_WAY": {
+  "pair": 16,
+  "indiv": 50,
+  "gives": 0,
+  "n": 40
+ },
+ "B_SOLO": {
+  "pair": 6,
+  "indiv": 29,
+  "gives": 0,
+  "n": 40
+ },
+ "B_TWO_WAY": {
+  "pair": 15,
+  "indiv": 40,
+  "gives": 0,
+  "n": 40
+ },
+ "secs": 309.22853779792786
+}

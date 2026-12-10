@@ -1,0 +1,68 @@
+{
+ "grid": [
+  {
+   "WINTER_LEN": 30,
+   "AGE_SCALE": 0.25,
+   "n": 60,
+   "survived": 3,
+   "pct": 5.0,
+   "mean_life": 211.0,
+   "mean_gauge_err": 0.033
+  },
+  {
+   "WINTER_LEN": 30,
+   "AGE_SCALE": 0.5,
+   "n": 60,
+   "survived": 0,
+   "pct": 0.0,
+   "mean_life": 201.3,
+   "mean_gauge_err": 0.0343
+  },
+  {
+   "WINTER_LEN": 45,
+   "AGE_SCALE": 0.25,
+   "n": 60,
+   "survived": 3,
+   "pct": 5.0,
+   "mean_life": 281.9,
+   "mean_gauge_err": 0.0336
+  },
+  {
+   "WINTER_LEN": 45,
+   "AGE_SCALE": 0.5,
+   "n": 60,
+   "survived": 5,
+   "pct": 8.3,
+   "mean_life": 273.2,
+   "mean_gauge_err": 0.0343
+  },
+  {
+   "WINTER_LEN": 60,
+   "AGE_SCALE": 0.25,
+   "n": 60,
+   "survived": 4,
+   "pct": 6.7,
+   "mean_life": 259.1,
+   "mean_gauge_err": 0.0334
+  },
+  {
+   "WINTER_LEN": 60,
+   "AGE_SCALE": 0.5,
+   "n": 60,
+   "survived": 2,
+   "pct": 3.3,
+   "mean_life": 244.7,
+   "mean_gauge_err": 0.0343
+  }
+ ],
+ "pick": {
+  "WINTER_LEN": 45,
+  "AGE_SCALE": 0.5,
+  "n": 60,
+  "survived": 5,
+  "pct": 8.3,
+  "mean_life": 273.2,
+  "mean_gauge_err": 0.0343
+ },
+ "seeds": "9321-9340 x3 temperaments, FULL only, LAG=8"
+}

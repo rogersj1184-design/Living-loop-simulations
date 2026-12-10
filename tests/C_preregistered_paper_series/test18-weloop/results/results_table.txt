@@ -1,0 +1,53 @@
+TEST 18 WE-LOOP (seeds 3001-3060 x 3 temperaments; pairs of same temperament)
+
+== PRIMARY: pair survival, changing world (n=180 pairs)
+TWO_WAY             56/180  31.1% [24.8, 38.2]   vs SOLO                36/180  20.0% [14.8, 26.4]   p=0.0214 Holm=0.128
+ONE_WAY             50/180  27.8% [21.8, 34.7]   vs SOLO                36/180  20.0% [14.8, 26.4]   p=0.108 Holm=0.539
+TWO_WAY             56/180  31.1% [24.8, 38.2]   vs TWO_WAY_NOSELF      57/180  31.7% [25.3, 38.8]   p=1 Holm=1
+TWO_WAY             56/180  31.1% [24.8, 38.2]   vs TWO_WAY_SCRAMBLED   61/180  33.9% [27.4, 41.1]   p=0.653 Holm=1
+TWO_WAY             56/180  31.1% [24.8, 38.2]   vs TWO_WAY_DELAYED     59/180  32.8% [26.3, 39.9]   p=0.821 Holm=1
+SOLO                36/180  20.0% [14.8, 26.4]   vs SOLO_NOSELF         42/180  23.3% [17.8, 30.0]   p=0.523 Holm=1
+
+== SECONDARY: individual survival, changing world (n=360; approx., pairs not independent)
+TWO_WAY            156/360  43.3% [38.3, 48.5]   vs SOLO               135/360  37.5% [32.7, 42.6]   p=0.129 Holm=0.772
+ONE_WAY            146/360  40.6% [35.6, 45.7]   vs SOLO               135/360  37.5% [32.7, 42.6]   p=0.445 Holm=1
+TWO_WAY            156/360  43.3% [38.3, 48.5]   vs TWO_WAY_NOSELF     157/360  43.6% [38.6, 48.8]   p=1 Holm=1
+TWO_WAY            156/360  43.3% [38.3, 48.5]   vs TWO_WAY_SCRAMBLED  157/360  43.6% [38.6, 48.8]   p=1 Holm=1
+TWO_WAY            156/360  43.3% [38.3, 48.5]   vs TWO_WAY_DELAYED    163/360  45.3% [40.2, 50.4]   p=0.653 Holm=1
+SOLO               135/360  37.5% [32.7, 42.6]   vs SOLO_NOSELF        137/360  38.1% [33.2, 43.2]   p=0.939 Holm=1
+
+== SECONDARY: pair survival, static world
+TWO_WAY            149/180  82.8% [76.6, 87.6]   vs SOLO               131/180  72.8% [65.9, 78.8]   p=0.0308 Holm=0.185
+ONE_WAY            140/180  77.8% [71.2, 83.2]   vs SOLO               131/180  72.8% [65.9, 78.8]   p=0.328 Holm=1
+TWO_WAY            149/180  82.8% [76.6, 87.6]   vs TWO_WAY_NOSELF     149/180  82.8% [76.6, 87.6]   p=1 Holm=1
+TWO_WAY            149/180  82.8% [76.6, 87.6]   vs TWO_WAY_SCRAMBLED  149/180  82.8% [76.6, 87.6]   p=1 Holm=1
+TWO_WAY            149/180  82.8% [76.6, 87.6]   vs TWO_WAY_DELAYED    149/180  82.8% [76.6, 87.6]   p=1 Holm=1
+SOLO               131/180  72.8% [65.9, 78.8]   vs SOLO_NOSELF        136/180  75.6% [68.8, 81.3]   p=0.63 Holm=1
+
+== SECONDARY: pairs with >=1 successful give, changing world
+TWO_WAY             14/180   7.8% [4.7, 12.6]    vs TWO_WAY_SCRAMBLED   88/180  48.9% [41.7, 56.1]   p=6.69e-19 Holm=2.68e-18
+TWO_WAY             14/180   7.8% [4.7, 12.6]    vs TWO_WAY_DELAYED     10/180   5.6% [3.0, 9.9]     p=0.527 Holm=1
+TWO_WAY             14/180   7.8% [4.7, 12.6]    vs TWO_WAY_NOSELF       4/180   2.2% [0.9, 5.6]     p=0.0269 Holm=0.0806
+ONE_WAY             11/180   6.1% [3.4, 10.6]    vs TWO_WAY             14/180   7.8% [4.7, 12.6]    p=0.679 Holm=1
+
+== Descriptive (per world x condition, pooled; per-profile pair survival S/G/B)
+survivable SOLO               pair  36/180  20.0% [14.8, 26.4]   S/G/B  9/17/10 | indiv 135/360  37.5% [32.7, 42.6]   | life 508.6 | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 0
+survivable SOLO_NOSELF        pair  42/180  23.3% [17.8, 30.0]   S/G/B 14/19/ 9 | indiv 137/360  38.1% [33.2, 43.2]   | life 495.2 | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 0
+survivable ONE_WAY            pair  50/180  27.8% [21.8, 34.7]   S/G/B 16/20/14 | indiv 146/360  40.6% [35.6, 45.7]   | life 535.7 | gives 15 (needy 15, failed 0), pairs w/ give 11, help-moves 40 (closer 40), partner-food eats 294
+survivable TWO_WAY            pair  56/180  31.1% [24.8, 38.2]   S/G/B 14/23/19 | indiv 156/360  43.3% [38.3, 48.5]   | life 554.2 | gives 19 (needy 19, failed 0), pairs w/ give 14, help-moves 53 (closer 51), partner-food eats 594
+survivable TWO_WAY_NOSELF     pair  57/180  31.7% [25.3, 38.8]   S/G/B 16/21/20 | indiv 157/360  43.6% [38.6, 48.8]   | life 545.9 | gives 4 (needy 4, failed 0), pairs w/ give 4, help-moves 39 (closer 37), partner-food eats 551
+survivable TWO_WAY_SCRAMBLED  pair  61/180  33.9% [27.4, 41.1]   S/G/B 19/26/16 | indiv 157/360  43.6% [38.6, 48.8]   | life 540.2 | gives 162 (needy 1, failed 151), pairs w/ give 88, help-moves 5979 (closer 1793), partner-food eats 597
+survivable TWO_WAY_DELAYED    pair  59/180  32.8% [26.3, 39.9]   S/G/B 14/23/22 | indiv 163/360  45.3% [40.2, 50.4]   | life 557.2 | gives 18 (needy 0, failed 13), pairs w/ give 10, help-moves 72 (closer 37), partner-food eats 601
+hard       SOLO               pair 131/180  72.8% [65.9, 78.8]   S/G/B 44/47/40 | indiv 300/360  83.3% [79.1, 86.8]   | life 674.4 | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 0
+hard       SOLO_NOSELF        pair 136/180  75.6% [68.8, 81.3]   S/G/B 49/47/40 | indiv 305/360  84.7% [80.6, 88.1]   | life 685.0 | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 0
+hard       ONE_WAY            pair 140/180  77.8% [71.2, 83.2]   S/G/B 47/50/43 | indiv 309/360  85.8% [81.9, 89.1]   | life 693.2 | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 160
+hard       TWO_WAY            pair 149/180  82.8% [76.6, 87.6]   S/G/B 51/53/45 | indiv 318/360  88.3% [84.6, 91.3]   | life 712.1 | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 2 (closer 2), partner-food eats 318
+hard       TWO_WAY_NOSELF     pair 149/180  82.8% [76.6, 87.6]   S/G/B 52/53/44 | indiv 318/360  88.3% [84.6, 91.3]   | life 712.8 | gives 2 (needy 2, failed 0), pairs w/ give 2, help-moves 0 (closer 0), partner-food eats 303
+hard       TWO_WAY_SCRAMBLED  pair 149/180  82.8% [76.6, 87.6]   S/G/B 51/53/45 | indiv 318/360  88.3% [84.6, 91.3]   | life 712.1 | gives 92 (needy 0, failed 81), pairs w/ give 65, help-moves 3380 (closer 1035), partner-food eats 335
+hard       TWO_WAY_DELAYED    pair 149/180  82.8% [76.6, 87.6]   S/G/B 51/53/45 | indiv 318/360  88.3% [84.6, 91.3]   | life 712.1 | gives 2 (needy 0, failed 0), pairs w/ give 1, help-moves 1 (closer 1), partner-food eats 318
+
+== ONE_WAY: includer A vs non-includer B (individual survival)
+survivable A 77/180 [35.8, 50.1] vs B 69/180 [31.5, 45.6]  Fisher p=0.452; discordant A-only 27 / B-only 19, exact McNemar p=0.302 (exploratory)
+hard       A 158/180 [82.2, 91.8] vs B 151/180 [77.8, 88.5]  Fisher p=0.365; discordant A-only 18 / B-only 11, exact McNemar p=0.265 (exploratory)
+
+== Self-model interaction (pair survival, changing): (TWO_WAY-NOSELF) - (SOLO-SOLO_NOSELF) = +2.8 pts, 95% bootstrap CI [-6.7, +12.2]

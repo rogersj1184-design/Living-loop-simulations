@@ -1,0 +1,99 @@
+BM-LOOP {'mean_pop': 8.734, 'end_pop': 10.0, 'extinct': 0, 'median_extinct': None, 'births': 38.067, 'nb_settled': 0.869, 'nb_fresh': 0.857, 'recovery': 1.05, 'ratio_thirds': 1.178, 'pop_first': 8.535, 'pop_last': 10.033, 'never': (210, 664), 'mix_end': None} {'metab': 0.67, 'reserve': 0.47, 'heart': 0.4, 'speed': 0.36, 'sense': 0.64}
+BM-OPEN {'mean_pop': 1.994, 'end_pop': 0.267, 'extinct': 12, 'median_extinct': 1290.5, 'births': 3.733, 'nb_settled': 0.535, 'nb_fresh': 0.428, 'recovery': 0.685, 'ratio_thirds': 0.113, 'pop_first': 4.298, 'pop_last': 0.555, 'never': (131, 216), 'mix_end': None} {'metab': 0.8, 'reserve': 0.64, 'heart': 0.26, 'speed': 0.47, 'sense': 0.78}
+BO-LOOP {'mean_pop': 7.371, 'end_pop': 7.733, 'extinct': 0, 'median_extinct': None, 'births': 23.333, 'nb_settled': 0.845, 'nb_fresh': 0.812, 'recovery': 0.984, 'ratio_thirds': 0.872, 'pop_first': 8.445, 'pop_last': 7.16, 'never': (187, 465), 'mix_end': None} {'metab': 0.7, 'reserve': 0.49, 'heart': 0.39, 'speed': 0.38, 'sense': 0.62}
+BO-OPEN {'mean_pop': 1.676, 'end_pop': 0.267, 'extinct': 11, 'median_extinct': 826.0, 'births': 3.667, 'nb_settled': 0.621, 'nb_fresh': 0.45, 'recovery': 0.628, 'ratio_thirds': 0.09, 'pop_first': 3.983, 'pop_last': 0.413, 'never': (123, 211), 'mix_end': None} {'metab': 0.7, 'reserve': 0.28, 'heart': 0.54, 'speed': 0.45, 'sense': 0.81}
+MO-LOOP {'mean_pop': 7.37, 'end_pop': 6.2, 'extinct': 0, 'median_extinct': None, 'births': 29.867, 'nb_settled': 0.81, 'nb_fresh': 0.865, 'recovery': 0.998, 'ratio_thirds': 0.895, 'pop_first': 8.113, 'pop_last': 6.898, 'never': (192, 551), 'mix_end': None} {'metab': 0.58, 'reserve': 0.55, 'heart': 0.51, 'speed': 0.38, 'sense': 0.61}
+MO-OPEN {'mean_pop': 1.707, 'end_pop': 0.2, 'extinct': 12, 'median_extinct': 1049.5, 'births': 3.933, 'nb_settled': 0.633, 'nb_fresh': 0.461, 'recovery': 0.775, 'ratio_thirds': 0.046, 'pop_first': 4.357, 'pop_last': 0.235, 'never': (128, 219), 'mix_end': None} {'metab': 0.87, 'reserve': 0.6, 'heart': 0.61, 'speed': 0.24, 'sense': 0.8}
+NO-LOOP {'mean_pop': 6.496, 'end_pop': 5.933, 'extinct': 0, 'median_extinct': None, 'births': 21.733, 'nb_settled': 0.729, 'nb_fresh': 0.737, 'recovery': 1.032, 'ratio_thirds': 0.815, 'pop_first': 7.637, 'pop_last': 6.24, 'never': (181, 428), 'mix_end': None} {'metab': 0.55, 'reserve': 0.54, 'heart': 0.49, 'speed': 0.43, 'sense': 0.62}
+NO-OPEN {'mean_pop': 1.789, 'end_pop': 0.133, 'extinct': 13, 'median_extinct': 1411.0, 'births': 4.133, 'nb_settled': 0.538, 'nb_fresh': 0.494, 'recovery': 0.854, 'ratio_thirds': 0.06, 'pop_first': 4.31, 'pop_last': 0.273, 'never': (129, 219), 'mix_end': None} {'metab': 0.9, 'reserve': 0.14, 'heart': 0.28, 'speed': 0.43, 'sense': 0.79}
+MIX-LOOP {'mean_pop': 6.752, 'end_pop': 6.867, 'extinct': 0, 'median_extinct': None, 'births': 24.333, 'nb_settled': 0.731, 'nb_fresh': 0.828, 'recovery': 0.967, 'ratio_thirds': 0.805, 'pop_first': 8.013, 'pop_last': 6.242, 'never': (184, 477), 'mix_end': {'BM': 0.4014814814814815, 'BO': 0.23492063492063492, 'MO': 0.14804232804232806, 'NO': 0.21555555555555556}} {'metab': 0.6, 'reserve': 0.55, 'heart': 0.51, 'speed': 0.38, 'sense': 0.59}
+MIX-OPEN {'mean_pop': 2.189, 'end_pop': 0.667, 'extinct': 8, 'median_extinct': 1027.5, 'births': 5.4, 'nb_settled': 0.626, 'nb_fresh': 0.431, 'recovery': 0.827, 'ratio_thirds': 0.174, 'pop_first': 4.607, 'pop_last': 0.872, 'never': (129, 231), 'mix_end': {'BM': 0.21428571428571427, 'BO': 0.42857142857142855, 'MO': 0.14285714285714285, 'NO': 0.21428571428571427}} {'metab': 0.75, 'reserve': 0.48, 'heart': 0.42, 'speed': 0.44, 'sense': 0.69}
+Q1 Q1 fresh-period newborn survival: BM vs MO (body effect | full mind)                                 0.857 vs 0.865 n=15/15 p=0.95 holm=0.95
+Q1 Q1 fresh-period newborn survival: BO vs NO (body effect | blank mind)                                0.812 vs 0.737 n=15/14 p=0.141 holm=0.423
+Q1 Q1 fresh-period newborn survival: BM vs BO (mind effect | inherited body)                            0.857 vs 0.812 n=15/15 p=0.428 holm=0.856
+Q1 Q1 fresh-period newborn survival: MO vs NO (mind effect | random body)                               0.865 vs 0.737 n=15/14 p=0.00442 holm=0.0177
+Q2a Q2a BM-LOOP: metab gene, living at end vs founders' mean                                             0.669 vs 0.5 n=15 p=0.000854 holm=0.00769
+Q2a Q2a BM-LOOP: reserve gene, living at end vs founders' mean                                           0.468 vs 0.5 n=15 p=0.277 holm=0.554
+Q2a Q2a BM-LOOP: heart gene, living at end vs founders' mean                                             0.401 vs 0.5 n=15 p=0.121 holm=0.362
+Q2a Q2a BM-LOOP: speed gene, living at end vs founders' mean                                             0.356 vs 0.5 n=15 p=0.00336 holm=0.0235
+Q2a Q2a BM-LOOP: sense gene, living at end vs founders' mean                                             0.643 vs 0.5 n=15 p=0.00201 holm=0.0161
+Q2a Q2a BO-LOOP: metab gene, living at end vs founders' mean                                             0.697 vs 0.5 n=15 p=0.000427 holm=0.00427
+Q2a Q2a BO-LOOP: reserve gene, living at end vs founders' mean                                           0.486 vs 0.5 n=15 p=0.934 holm=0.934
+Q2a Q2a BO-LOOP: heart gene, living at end vs founders' mean                                             0.389 vs 0.5 n=15 p=0.0215 holm=0.0862
+Q2a Q2a BO-LOOP: speed gene, living at end vs founders' mean                                             0.379 vs 0.5 n=15 p=0.0103 holm=0.0513
+Q2a Q2a BO-LOOP: sense gene, living at end vs founders' mean                                             0.623 vs 0.5 n=15 p=0.00671 holm=0.0403
+Q2b Q2b population last third / first third: BM vs MO (body effect | full mind)                          1.18 vs 0.895 n=15/15 p=0.031 holm=0.093
+Q2b Q2b population last third / first third: BO vs NO (body effect | blank mind)                         0.872 vs 0.815 n=15/15 p=0.648 holm=1
+Q2b Q2b population last third / first third: BM vs BO (mind effect | inherited body)                     1.18 vs 0.872 n=15/15 p=0.0114 holm=0.0456
+Q2b Q2b population last third / first third: MO vs NO (mind effect | random body)                        0.895 vs 0.815 n=15/15 p=0.934 holm=1
+Q2c Q2c BM-LOOP newborn survival, births in last third vs first third                                    0.849 vs 0.83 n=15 p=0.53 holm=1
+Q2c Q2c BO-LOOP newborn survival, births in last third vs first third                                    0.84 vs 0.779 n=14 p=0.272 holm=1
+Q2c Q2c MO-LOOP newborn survival, births in last third vs first third                                    0.822 vs 0.827 n=13 p=0.839 holm=1
+Q2c Q2c NO-LOOP newborn survival, births in last third vs first third                                    0.763 vs 0.726 n=13 p=0.576 holm=1
+Q3 Q3 mean population: BM vs BO                                                                         8.73 vs 7.37 n=15/15 p=0.0745 holm=0.408
+Q3 Q3 mean population: BM vs MO                                                                         8.73 vs 7.37 n=15/15 p=0.068 holm=0.408
+Q3 Q3 MIX-LOOP: end share of body-inheriting families (BM+BO) vs 1/2                                    0.636 vs 0.5 n=15 p=0.248 holm=0.994
+Q3 Q3 MIX-LOOP: end share of BODY+MIND vs 1/4                                                           0.401 vs 0.25 n=15 p=0.358 holm=1
+Q3 Q3 MIX-OPEN: end share of body-inheriting families (BM+BO) vs 1/2                                    0.643 vs 0.5 n=7 p=0.688 holm=1
+Q3 Q3 MIX-OPEN: end share of BODY+MIND vs 1/4                                                           0.214 vs 0.25 n=7 p=0.766 holm=1
+Q4 Q4 BM: LOOP vs OPEN mean population                                                                  8.73 vs 1.99 n=15/15 p=3.38e-06 holm=5.06e-05
+Q4 Q4 BM: LOOP vs OPEN newborn survival to 100                                                          0.864 vs 0.437 n=15/15 p=0.000232 holm=0.00163
+Q4 Q4 BM: LOOP vs OPEN recovery ratio (+200/at change)                                                  1.05 vs 0.685 n=15/15 p=0.000306 holm=0.00184
+Q4 Q4 BO: LOOP vs OPEN mean population                                                                  7.37 vs 1.68 n=15/15 p=3.37e-06 holm=5.06e-05
+Q4 Q4 BO: LOOP vs OPEN newborn survival to 100                                                          0.828 vs 0.48 n=15/15 p=9.22e-05 holm=0.000922
+Q4 Q4 BO: LOOP vs OPEN recovery ratio (+200/at change)                                                  0.984 vs 0.628 n=15/14 p=0.00122 holm=0.00488
+Q4 Q4 MO: LOOP vs OPEN mean population                                                                  7.37 vs 1.71 n=15/15 p=3.39e-06 holm=5.06e-05
+Q4 Q4 MO: LOOP vs OPEN newborn survival to 100                                                          0.83 vs 0.494 n=15/15 p=0.000201 holm=0.00161
+Q4 Q4 MO: LOOP vs OPEN recovery ratio (+200/at change)                                                  0.998 vs 0.775 n=15/13 p=0.00649 holm=0.013
+Q4 Q4 NO: LOOP vs OPEN mean population                                                                  6.5 vs 1.79 n=15/15 p=3.38e-06 holm=5.06e-05
+Q4 Q4 NO: LOOP vs OPEN newborn survival to 100                                                          0.74 vs 0.494 n=15/15 p=0.000149 holm=0.00134
+Q4 Q4 NO: LOOP vs OPEN recovery ratio (+200/at change)                                                  1.03 vs 0.854 n=15/13 p=0.00088 holm=0.0044
+Q4 Q4 MIX: LOOP vs OPEN mean population                                                                 6.75 vs 2.19 n=15/15 p=7.48e-06 holm=8.22e-05
+Q4 Q4 MIX: LOOP vs OPEN newborn survival to 100                                                         0.777 vs 0.523 n=15/15 p=0.00224 holm=0.00673
+Q4 Q4 MIX: LOOP vs OPEN recovery ratio (+200/at change)                                                 0.967 vs 0.827 n=15/14 p=0.793 holm=0.793
+EX settled-period newborn survival: BM vs MO (body effect | full mind)                                  0.869 vs 0.81 n=15/15 p=0.101
+EX newborn survival, all births: BM vs MO (body effect | full mind)                                     0.864 vs 0.83 n=15/15 p=0.191
+EX mean population: BM vs MO (body effect | full mind)                                                  8.73 vs 7.37 n=15/15 p=0.068
+EX settled-period newborn survival: BO vs NO (body effect | blank mind)                                 0.845 vs 0.729 n=15/15 p=0.00212
+EX newborn survival, all births: BO vs NO (body effect | blank mind)                                    0.828 vs 0.74 n=15/15 p=0.00301
+EX mean population: BO vs NO (body effect | blank mind)                                                 7.37 vs 6.5 n=15/15 p=0.068
+EX settled-period newborn survival: BM vs BO (mind effect | inherited body)                             0.869 vs 0.845 n=15/15 p=0.253
+EX newborn survival, all births: BM vs BO (mind effect | inherited body)                                0.864 vs 0.828 n=15/15 p=0.0969
+EX mean population: BM vs BO (mind effect | inherited body)                                             8.73 vs 7.37 n=15/15 p=0.0745
+EX settled-period newborn survival: MO vs NO (mind effect | random body)                                0.81 vs 0.729 n=15/15 p=0.0561
+EX newborn survival, all births: MO vs NO (mind effect | random body)                                   0.83 vs 0.74 n=15/15 p=0.00842
+EX mean population: MO vs NO (mind effect | random body)                                                7.37 vs 6.5 n=15/15 p=0.125
+EX MO-LOOP (body NOT inherited): metab gene of the living at end vs 0.5 (survival selection only)       0.576 vs 0.5 n=15 p=0.0215
+EX MO-LOOP (body NOT inherited): reserve gene of the living at end vs 0.5 (survival selection only)     0.553 vs 0.5 n=15 p=0.0554
+EX MO-LOOP (body NOT inherited): heart gene of the living at end vs 0.5 (survival selection only)       0.506 vs 0.5 n=15 p=0.934
+EX MO-LOOP (body NOT inherited): speed gene of the living at end vs 0.5 (survival selection only)       0.382 vs 0.5 n=15 p=0.000854
+EX MO-LOOP (body NOT inherited): sense gene of the living at end vs 0.5 (survival selection only)       0.61 vs 0.5 n=15 p=0.00061
+EX NO-LOOP (body NOT inherited): metab gene of the living at end vs 0.5 (survival selection only)       0.546 vs 0.5 n=15 p=0.0479
+EX NO-LOOP (body NOT inherited): reserve gene of the living at end vs 0.5 (survival selection only)     0.538 vs 0.5 n=15 p=0.229
+EX NO-LOOP (body NOT inherited): heart gene of the living at end vs 0.5 (survival selection only)       0.489 vs 0.5 n=15 p=0.489
+EX NO-LOOP (body NOT inherited): speed gene of the living at end vs 0.5 (survival selection only)       0.429 vs 0.5 n=15 p=0.00671
+EX NO-LOOP (body NOT inherited): sense gene of the living at end vs 0.5 (survival selection only)       0.619 vs 0.5 n=15 p=0.000122
+EX BM-LOOP: metab gene, first-third mean of living vs last-third mean of living (paired)                0.555 vs 0.655 n=15 p=0.000854
+EX BM-LOOP: reserve gene, first-third mean of living vs last-third mean of living (paired)              0.497 vs 0.479 n=15 p=0.679
+EX BM-LOOP: heart gene, first-third mean of living vs last-third mean of living (paired)                0.474 vs 0.406 n=15 p=0.188
+EX BM-LOOP: speed gene, first-third mean of living vs last-third mean of living (paired)                0.431 vs 0.367 n=15 p=0.0554
+EX BM-LOOP: sense gene, first-third mean of living vs last-third mean of living (paired)                0.561 vs 0.64 n=15 p=0.00427
+EX BO-LOOP: metab gene, first-third mean of living vs last-third mean of living (paired)                0.571 vs 0.689 n=15 p=0.00201
+EX BO-LOOP: reserve gene, first-third mean of living vs last-third mean of living (paired)              0.507 vs 0.477 n=15 p=0.389
+EX BO-LOOP: heart gene, first-third mean of living vs last-third mean of living (paired)                0.434 vs 0.381 n=15 p=0.0833
+EX BO-LOOP: speed gene, first-third mean of living vs last-third mean of living (paired)                0.436 vs 0.383 n=15 p=0.0215
+EX BO-LOOP: sense gene, first-third mean of living vs last-third mean of living (paired)                0.546 vs 0.617 n=15 p=0.0215
+EX END GENE inheritance effect: BM-LOOP vs MO-LOOP, metab gene of the living at end (inherited body vs  0.669 vs 0.576 n=15/15 p=0.115
+EX END GENE inheritance effect: BM-LOOP vs MO-LOOP, reserve gene of the living at end (inherited body v 0.468 vs 0.553 n=15/15 p=0.0512
+EX END GENE inheritance effect: BM-LOOP vs MO-LOOP, heart gene of the living at end (inherited body vs  0.401 vs 0.506 n=15/15 p=0.199
+EX END GENE inheritance effect: BM-LOOP vs MO-LOOP, speed gene of the living at end (inherited body vs  0.356 vs 0.382 n=15/15 p=0.3
+EX END GENE inheritance effect: BM-LOOP vs MO-LOOP, sense gene of the living at end (inherited body vs  0.643 vs 0.61 n=15/15 p=0.171
+EX END GENE inheritance effect: BO-LOOP vs NO-LOOP, metab gene of the living at end (inherited body vs  0.697 vs 0.546 n=15/15 p=0.00702
+EX END GENE inheritance effect: BO-LOOP vs NO-LOOP, reserve gene of the living at end (inherited body v 0.486 vs 0.538 n=15/15 p=0.561
+EX END GENE inheritance effect: BO-LOOP vs NO-LOOP, heart gene of the living at end (inherited body vs  0.389 vs 0.489 n=15/15 p=0.0815
+EX END GENE inheritance effect: BO-LOOP vs NO-LOOP, speed gene of the living at end (inherited body vs  0.379 vs 0.429 n=15/15 p=0.213
+EX END GENE inheritance effect: BO-LOOP vs NO-LOOP, sense gene of the living at end (inherited body vs  0.623 vs 0.619 n=15/15 p=0.648
+SEL BM {'metab': 0.13, 'reserve': -0.02, 'heart': -0.1, 'speed': -0.13, 'sense': 0.09}
+SEL BO {'metab': 0.14, 'reserve': 0.04, 'heart': -0.12, 'speed': -0.13, 'sense': 0.12}
+SEL MO {'metab': 0.15, 'reserve': 0.1, 'heart': -0.15, 'speed': -0.19, 'sense': 0.18}
+SEL NO {'metab': 0.19, 'reserve': 0.04, 'heart': -0.04, 'speed': -0.14, 'sense': 0.15}

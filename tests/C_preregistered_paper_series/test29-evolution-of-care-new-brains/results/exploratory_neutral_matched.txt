@@ -1,0 +1,24 @@
+EXPLORATORY (written after seeing the confirmatory results; not pre-registered).
+Why it was written: S1 (healthy newborns, almost no help given) ended with K as high as EVOLVE for Brain B, and above
+DRIFT. In the Test 20 model the child's gene is |K + Normal(0, 0.05)| (reflected at 0), so every surviving newborn
+adds an upward nudge to K, while surviving adults carry no mutation. Conditions with more surviving newborns therefore
+drift K upward faster even with no selection on K at all.
+Check: for every replicate population, simulate a NEUTRAL population that has exactly the same number of surviving
+adults and surviving newborns in every generation as the real one, but picks who survives at random (K has no effect).
+The excess = observed final mean K - mean neutral final K (400 neutral runs per replicate) estimates selection on K
+beyond this mutation-input effect. Tests: excess vs 0 (Wilcoxon signed-rank) and EVOLVE vs each control (MWU).
+EXPLORATORY: final K in excess of a survivor-count-matched neutral population (mutation-input control)
+A EVOLVE  observed mean K 0.147 | matched-neutral mean 0.151 | excess mean -0.004 (median -0.017), Wilcoxon vs 0 p=0.733
+A S1      observed mean K 0.225 | matched-neutral mean 0.155 | excess mean +0.070 (median +0.083), Wilcoxon vs 0 p=0.151
+A NONKIN  observed mean K 0.151 | matched-neutral mean 0.153 | excess mean -0.002 (median -0.016), Wilcoxon vs 0 p=0.569
+A DRIFT   observed mean K 0.155 | matched-neutral mean 0.149 | excess mean +0.006 (median -0.024), Wilcoxon vs 0 p=0.91
+A excess EVOLVE vs DRIFT   MWU p=0.665 Holm(3)=1
+A excess EVOLVE vs S1      MWU p=0.214 Holm(3)=0.643
+A excess EVOLVE vs NONKIN  MWU p=1 Holm(3)=1
+B EVOLVE  observed mean K 0.186 | matched-neutral mean 0.119 | excess mean +0.067 (median +0.069), Wilcoxon vs 0 p=0.00146
+B S1      observed mean K 0.186 | matched-neutral mean 0.157 | excess mean +0.029 (median +0.022), Wilcoxon vs 0 p=0.38
+B NONKIN  observed mean K 0.110 | matched-neutral mean 0.115 | excess mean -0.005 (median -0.016), Wilcoxon vs 0 p=0.452
+B DRIFT   observed mean K 0.099 | matched-neutral mean 0.110 | excess mean -0.011 (median -0.032), Wilcoxon vs 0 p=0.0732
+B excess EVOLVE vs DRIFT   MWU p=0.00275 Holm(3)=0.00826
+B excess EVOLVE vs S1      MWU p=0.296 Holm(3)=0.296
+B excess EVOLVE vs NONKIN  MWU p=0.00557 Holm(3)=0.0111

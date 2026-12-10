@@ -1,0 +1,73 @@
+TEST 22 — foresight building world (seeds 7001-7060 x 3 temperaments; life 1,200 steps)
+
+condition                        survival                 thriving comfort  life  shel  path   dep    wd banked wd/dep %onShel %pathMv
+FULL              17/180   9.4% [ 6.0-14.6]  42/180  23.3% [17.8-30.0]   0.299   483  14.7  15.2  13.0   3.4   0.87   0.20    3.6%    4.0%
+NO_PLANNER        24/180  13.3% [ 9.1-19.1]  41/180  22.8% [17.3-29.4]   0.318   520  16.1  16.1  16.1   4.5   1.06   0.22    3.4%    4.1%
+NO_SELF           21/180  11.7% [ 7.8-17.2]  29/180  16.1% [11.5-22.2]   0.264   421  15.6  16.1  13.2   4.3   0.79   0.26    3.9%    4.8%
+NO_FEEL           20/180  11.1% [ 7.3-16.5]  40/180  22.2% [16.8-28.8]   0.287   444  12.9  12.7  12.2   3.4   0.81   0.22    2.9%    3.8%
+NO_DAMAGE_SENSE   17/180   9.4% [ 6.0-14.6]  33/180  18.3% [13.4-24.6]   0.282   450  13.3  13.9  12.3   3.3   0.83   0.20    3.4%    3.7%
+FULL_NOBUILD      34/180  18.9% [13.8-25.2]  55/180  30.6% [24.3-37.6]   0.379   601   0.0   0.0   0.0   0.0   0.00   0.00    0.0%    0.0%
+REACTIVE           5/60   8.3% [ 3.6-18.1]  18/60  30.0% [19.9-42.5]   0.374   481   0.0   0.0   0.0   0.0   0.00   0.00    0.0%    0.0%
+OPEN               0/180   0.0% [ 0.0- 2.1]   0/180   0.0% [ 0.0- 2.1]   0.075   131   3.0   3.0   2.2   0.4   0.18   0.14    2.2%    2.1%
+NO_MEMORY          0/180   0.0% [ 0.0- 2.1]   0/180   0.0% [ 0.0- 2.1]   0.060   117   2.4   2.1   2.4   0.3   0.21   0.08    1.4%    1.0%
+NO_ENERGY_SENSE    0/180   0.0% [ 0.0- 2.1]   0/180   0.0% [ 0.0- 2.1]   0.031    64   2.5   2.2   1.9   0.3   0.12   0.15    2.1%    0.6%
+H1                20/180  11.1% [ 7.3-16.5]  40/180  22.2% [16.8-28.8]   0.307   494  14.9  15.4  12.6   3.7   0.80   0.23    3.3%    4.0%
+H10               18/180  10.0% [ 6.4-15.3]  38/180  21.1% [15.8-27.6]   0.292   468  14.0  14.8  11.6   3.6   0.73   0.26    3.1%    4.2%
+H50               18/180  10.0% [ 6.4-15.3]  34/180  18.9% [13.8-25.2]   0.297   471  14.4  15.1  12.2   3.5   0.79   0.21    3.5%    4.2%
+H200              21/180  11.7% [ 7.8-17.2]  39/180  21.7% [16.3-28.2]   0.300   479  13.8  14.9  13.4   3.7   0.87   0.22    3.3%    4.2%
+
+Per temperament (survival % / thriving %)
+FULL             Scout: 10.0/21.7  Guardian: 13.3/33.3  Buddy:  5.0/15.0
+NO_PLANNER       Scout:  8.3/18.3  Guardian: 21.7/31.7  Buddy: 10.0/18.3
+NO_SELF          Scout: 10.0/15.0  Guardian: 11.7/16.7  Buddy: 13.3/16.7
+NO_FEEL          Scout:  8.3/16.7  Guardian: 15.0/30.0  Buddy: 10.0/20.0
+NO_DAMAGE_SENSE  Scout:  5.0/15.0  Guardian: 20.0/31.7  Buddy:  3.3/ 8.3
+FULL_NOBUILD     Scout: 20.0/28.3  Guardian: 25.0/45.0  Buddy: 11.7/18.3
+OPEN             Scout:  0.0/ 0.0  Guardian:  0.0/ 0.0  Buddy:  0.0/ 0.0
+NO_MEMORY        Scout:  0.0/ 0.0  Guardian:  0.0/ 0.0  Buddy:  0.0/ 0.0
+NO_ENERGY_SENSE  Scout:  0.0/ 0.0  Guardian:  0.0/ 0.0  Buddy:  0.0/ 0.0
+H1               Scout:  8.3/20.0  Guardian: 20.0/33.3  Buddy:  5.0/13.3
+H10              Scout:  8.3/11.7  Guardian:  8.3/26.7  Buddy: 13.3/25.0
+H50              Scout:  5.0/ 8.3  Guardian: 15.0/31.7  Buddy: 10.0/16.7
+H200             Scout: 11.7/18.3  Guardian: 11.7/28.3  Buddy: 11.7/18.3
+
+== PRIMARY (Holm over 10)
+survived: FULL vs NO_PLANNER (Fisher)              p=0.32  Holm=1  NO_PLANNER higher than FULL
+thriving: FULL vs NO_PLANNER (Fisher)              p=1  Holm=1  NO_PLANNER lower than FULL
+survived: FULL vs NO_SELF (Fisher)                 p=0.607  Holm=1  NO_SELF higher than FULL
+thriving: FULL vs NO_SELF (Fisher)                 p=0.112  Holm=1  NO_SELF lower than FULL
+survived: FULL vs NO_FEEL (Fisher)                 p=0.729  Holm=1  NO_FEEL higher than FULL
+thriving: FULL vs NO_FEEL (Fisher)                 p=0.9  Holm=1  NO_FEEL lower than FULL
+survived: FULL vs NO_DAMAGE_SENSE (Fisher)         p=1  Holm=1  NO_DAMAGE_SENSE same than FULL
+thriving: FULL vs NO_DAMAGE_SENSE (Fisher)         p=0.299  Holm=1  NO_DAMAGE_SENSE lower than FULL
+survived: FULL vs FULL_NOBUILD (Fisher)            p=0.015  Holm=0.15  FULL_NOBUILD higher than FULL
+thriving: FULL vs FULL_NOBUILD (Fisher)            p=0.154  Holm=1  FULL_NOBUILD higher than FULL
+
+== SECONDARY (Holm over 9)
+comfort: FULL vs NO_PLANNER (MWU)                  p=0.516  Holm=1  NO_PLANNER higher than FULL
+comfort: FULL vs NO_SELF (MWU)                     p=0.116  Holm=0.813  NO_SELF lower than FULL
+comfort: FULL vs NO_FEEL (MWU)                     p=0.471  Holm=1  NO_FEEL lower than FULL
+comfort: FULL vs NO_DAMAGE_SENSE (MWU)             p=0.397  Holm=1  NO_DAMAGE_SENSE lower than FULL
+comfort: FULL vs FULL_NOBUILD (MWU)                p=0.00274  Holm=0.0247  FULL_NOBUILD higher than FULL  *
+invest_acts: FULL vs NO_PLANNER (MWU)              p=0.376  Holm=1  NO_PLANNER higher than FULL
+invest_acts: FULL vs NO_SELF (MWU)                 p=0.745  Holm=1  NO_SELF higher than FULL
+mean_banked: FULL vs NO_PLANNER (MWU)              p=0.0628  Holm=0.502  NO_PLANNER higher than FULL
+mean_banked: FULL vs NO_SELF (MWU)                 p=0.246  Holm=1  NO_SELF lower than FULL
+
+== HORIZON SWEEP (Holm over 2)
+survived: Cochran-Armitage trend over H (log10)    p=0.926  Holm=1  z=-0.09 (falls with H)
+thriving: Cochran-Armitage trend over H (log10)    p=0.945  Holm=1  z=-0.07 (falls with H)
+Sweep: H1: surv 11.1% thr 22.2% invest 43 | H10: surv 10.0% thr 21.1% invest 40 | H50: surv 10.0% thr 18.9% invest 42 | H100: surv 9.4% thr 23.3% invest 43 | H200: surv 11.7% thr 21.7% invest 42
+
+== REFERENCE (Holm over 4)
+survived: FULL vs OPEN (Fisher)                    p=1.03e-05  Holm=4.11e-05  OPEN lower than FULL  *
+survived: FULL vs NO_MEMORY (Fisher)               p=1.03e-05  Holm=4.11e-05  NO_MEMORY lower than FULL  *
+survived: FULL vs NO_ENERGY_SENSE (Fisher)         p=1.03e-05  Holm=4.11e-05  NO_ENERGY_SENSE lower than FULL  *
+survived: FULL vs REACTIVE (Fisher)                p=1  Holm=1  REACTIVE lower than FULL
+
+== VERDICTS
+NO_PLANNER       no detectable effect
+NO_SELF          no detectable effect
+NO_FEEL          no detectable effect
+NO_DAMAGE_SENSE  no detectable effect
+FULL_NOBUILD     hint only (comfort: FULL_NOBUILD higher than FULL)

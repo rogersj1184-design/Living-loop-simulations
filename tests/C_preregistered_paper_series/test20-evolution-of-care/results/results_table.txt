@@ -1,0 +1,25 @@
+TEST 20 EVOLUTION OF CARE (12 replicate populations x 4 conditions; N=12, 30 generations)
+Established threshold = max(0.20, DRIFT 95th pct 0.251) = 0.251
+EVOLVE  final mean K: median 0.234, mean 0.218, 10-90% [0.062, 0.353] | established 5/12 (41.7%, Wilson [19.3, 68.0]) | extinct 0
+S1      final mean K: median 0.123, mean 0.163, 10-90% [0.072, 0.263] | established 2/12 (16.7%, Wilson [4.7, 44.8]) | extinct 0
+NONKIN  final mean K: median 0.140, mean 0.169, 10-90% [0.072, 0.277] | established 3/12 (25.0%, Wilson [8.9, 53.2]) | extinct 0
+DRIFT   final mean K: median 0.141, mean 0.144, 10-90% [0.031, 0.250] | established 1/12 (8.3%, Wilson [1.5, 35.4]) | extinct 0
+
+== PRIMARY (Holm over 6)
+established EVOLVE vs DRIFT (Fisher)       p=0.155 Holm=0.93
+established EVOLVE vs S1 (Fisher)          p=0.371 Holm=1
+established EVOLVE vs NONKIN (Fisher)      p=0.667 Holm=1
+final K EVOLVE vs DRIFT (Mann-Whitney)     p=0.175 Holm=0.93
+final K EVOLVE vs S1 (Mann-Whitney)        p=0.312 Holm=1
+final K EVOLVE vs NONKIN (Mann-Whitney)    p=0.544 Holm=1
+
+== SECONDARY (Holm over 3)
+final K S1 vs DRIFT (MWU)                        p=0.931 Holm=1
+final K NONKIN vs DRIFT (MWU)                    p=0.583 Holm=1
+EVOLVE maturation gens 1-5 vs 26-30 (Wilcoxon)   p=0.00439 Holm=0.0132
+
+== Descriptive (pooled over replicates; families are not independent across generations)
+EVOLVE  infant maturation gens 1-5 38.5% [35.0, 42.1] -> gens 26-30 51.8% [48.2, 55.4] | adult survival gens 26-30 66.9% | survivors/gen (late) 14.2 of 24 slots | gives 4505 (to needy infant 4505, 100%), failed 0
+S1      infant maturation gens 1-5 73.3% [70.0, 76.4] -> gens 26-30 74.4% [71.1, 77.5] | adult survival gens 26-30 74.6% | survivors/gen (late) 17.9 of 24 slots | gives 211 (to needy infant 211, 100%), failed 0
+NONKIN  infant maturation gens 1-5 39.4% [35.9, 43.1] -> gens 26-30 51.7% [48.0, 55.3] | adult survival gens 26-30 66.9% | survivors/gen (late) 14.2 of 24 slots | gives 4331 (to needy infant 4331, 100%), failed 0
+DRIFT   infant maturation gens 1-5 38.2% [34.7, 41.8] -> gens 26-30 40.0% [36.5, 43.6] | adult survival gens 26-30 67.9% | survivors/gen (late) 12.9 of 24 slots | gives 1049 (to needy infant 1049, 100%), failed 0

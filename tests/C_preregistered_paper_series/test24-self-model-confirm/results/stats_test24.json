@@ -1,0 +1,178 @@
+{
+ "primary_survival": {
+  "FULL": {
+   "k": 96,
+   "n": 360,
+   "pct": 26.7,
+   "ci": [
+    22.4,
+    31.5
+   ]
+  },
+  "NO_SELF": {
+   "k": 82,
+   "n": 360,
+   "pct": 22.8,
+   "ci": [
+    18.7,
+    27.4
+   ]
+  },
+  "fisher_p": 0.261382538095905,
+  "risk_diff_pts": 3.9,
+  "rd_ci_pts": [
+   -2.4,
+   10.2
+  ]
+ },
+ "verdict": "NOT REPLICATED",
+ "thriving": {
+  "FULL": {
+   "k": 139,
+   "n": 360,
+   "pct": 38.6,
+   "ci": [
+    33.7,
+    43.7
+   ]
+  },
+  "NO_SELF": {
+   "k": 132,
+   "n": 360,
+   "pct": 36.7,
+   "ci": [
+    31.9,
+    41.8
+   ]
+  },
+  "fisher_p": 0.6444494891677419,
+  "risk_diff_pts": 1.9,
+  "rd_ci_pts": [
+   -5.1,
+   9.0
+  ]
+ },
+ "secondary": {
+  "comfort_frac": {
+   "FULL_mean": 0.3895775,
+   "NO_SELF_mean": 0.4005172222222222,
+   "FULL_median": 0.37315,
+   "NO_SELF_median": 0.4031,
+   "p": 0.6250070352713041
+  },
+  "mean_banked": {
+   "FULL_mean": 1.4809316666666663,
+   "NO_SELF_mean": 1.5204847222222222,
+   "FULL_median": 1.63925,
+   "NO_SELF_median": 1.70645,
+   "p": 0.6474065569101594
+  },
+  "frac_life_on_shelter": {
+   "FULL_mean": 0.16527111111111112,
+   "NO_SELF_mean": 0.19268194444444445,
+   "FULL_median": 0.16485,
+   "NO_SELF_median": 0.19774999999999998,
+   "p": 0.024432604499644833
+  },
+  "invest_acts": {
+   "FULL_mean": 75.77777777777777,
+   "NO_SELF_mean": 76.41666666666667,
+   "FULL_median": 78.0,
+   "NO_SELF_median": 78.0,
+   "p": 0.797588005071779
+  },
+  "life_steps": {
+   "FULL_mean": 408.40555555555557,
+   "NO_SELF_mean": 409.15277777777777,
+   "FULL_median": 422.0,
+   "NO_SELF_median": 421.0,
+   "p": 0.8263426655744578
+  }
+ },
+ "secondary_holm": {
+  "thriving (Fisher)": 1.0,
+  "comfort fraction (MWU)": 1.0,
+  "mean energy banked (MWU)": 1.0,
+  "fraction of life on shelter (MWU)": 0.146595626997869,
+  "investment acts (MWU)": 1.0,
+  "life steps (MWU)": 1.0
+ },
+ "pooled_exploratory_survival": {
+  "FULL": {
+   "k": 144,
+   "n": 540,
+   "pct": 26.7,
+   "ci": [
+    23.1,
+    30.6
+   ]
+  },
+  "NO_SELF": {
+   "k": 111,
+   "n": 540,
+   "pct": 20.6,
+   "ci": [
+    17.4,
+    24.2
+   ]
+  },
+  "fisher_p": 0.021749366118328284,
+  "risk_diff_pts": 6.1,
+  "rd_ci_pts": [
+   1.0,
+   11.1
+  ]
+ },
+ "test23_survival_recheck": {
+  "FULL": {
+   "k": 48,
+   "n": 180,
+   "pct": 26.7,
+   "ci": [
+    20.7,
+    33.6
+   ]
+  },
+  "NO_SELF": {
+   "k": 29,
+   "n": 180,
+   "pct": 16.1,
+   "ci": [
+    11.5,
+    22.2
+   ]
+  },
+  "fisher_p": 0.020310687984635326,
+  "risk_diff_pts": 10.6,
+  "rd_ci_pts": [
+   2.1,
+   18.9
+  ]
+ },
+ "pooled_exploratory_thriving": {
+  "FULL": {
+   "k": 205,
+   "n": 540,
+   "pct": 38.0,
+   "ci": [
+    34.0,
+    42.1
+   ]
+  },
+  "NO_SELF": {
+   "k": 195,
+   "n": 540,
+   "pct": 36.1,
+   "ci": [
+    32.2,
+    40.2
+   ]
+  },
+  "fisher_p": 0.5706633670515125,
+  "risk_diff_pts": 1.9,
+  "rd_ci_pts": [
+   -3.9,
+   7.6
+  ]
+ }
+}

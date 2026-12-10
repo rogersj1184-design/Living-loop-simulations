@@ -1,0 +1,2566 @@
+{
+ "original_primary": [
+  {
+   "a": "TWO_WAY",
+   "b": "SOLO",
+   "A": {
+    "k": 56,
+    "n": 180,
+    "pct": 31.1,
+    "ci": [
+     24.8,
+     38.2
+    ]
+   },
+   "B": {
+    "k": 36,
+    "n": 180,
+    "pct": 20.0,
+    "ci": [
+     14.8,
+     26.4
+    ]
+   },
+   "p": 0.02139015821326529,
+   "p_holm": 0.12834094927959175
+  },
+  {
+   "a": "ONE_WAY",
+   "b": "SOLO",
+   "A": {
+    "k": 50,
+    "n": 180,
+    "pct": 27.8,
+    "ci": [
+     21.8,
+     34.7
+    ]
+   },
+   "B": {
+    "k": 36,
+    "n": 180,
+    "pct": 20.0,
+    "ci": [
+     14.8,
+     26.4
+    ]
+   },
+   "p": 0.1077711309080077,
+   "p_holm": 0.5388556545400385
+  },
+  {
+   "a": "TWO_WAY",
+   "b": "TWO_WAY_NOSELF",
+   "A": {
+    "k": 56,
+    "n": 180,
+    "pct": 31.1,
+    "ci": [
+     24.8,
+     38.2
+    ]
+   },
+   "B": {
+    "k": 57,
+    "n": 180,
+    "pct": 31.7,
+    "ci": [
+     25.3,
+     38.8
+    ]
+   },
+   "p": 1.0,
+   "p_holm": 1.0
+  },
+  {
+   "a": "TWO_WAY",
+   "b": "TWO_WAY_SCRAMBLED",
+   "A": {
+    "k": 56,
+    "n": 180,
+    "pct": 31.1,
+    "ci": [
+     24.8,
+     38.2
+    ]
+   },
+   "B": {
+    "k": 61,
+    "n": 180,
+    "pct": 33.9,
+    "ci": [
+     27.4,
+     41.1
+    ]
+   },
+   "p": 0.6527296425357881,
+   "p_holm": 1.0
+  },
+  {
+   "a": "TWO_WAY",
+   "b": "TWO_WAY_DELAYED",
+   "A": {
+    "k": 56,
+    "n": 180,
+    "pct": 31.1,
+    "ci": [
+     24.8,
+     38.2
+    ]
+   },
+   "B": {
+    "k": 59,
+    "n": 180,
+    "pct": 32.8,
+    "ci": [
+     26.3,
+     39.9
+    ]
+   },
+   "p": 0.8212076101329888,
+   "p_holm": 1.0
+  },
+  {
+   "a": "SOLO",
+   "b": "SOLO_NOSELF",
+   "A": {
+    "k": 36,
+    "n": 180,
+    "pct": 20.0,
+    "ci": [
+     14.8,
+     26.4
+    ]
+   },
+   "B": {
+    "k": 42,
+    "n": 180,
+    "pct": 23.3,
+    "ci": [
+     17.8,
+     30.0
+    ]
+   },
+   "p": 0.5225653423322909,
+   "p_holm": 1.0
+  }
+ ],
+ "A": {
+  "PRIMARY: pair survival, changing world": [
+   {
+    "a": "TWO_WAY",
+    "b": "SOLO",
+    "label": "P1",
+    "A": {
+     "k": 145,
+     "n": 300,
+     "pct": 48.3,
+     "ci": [
+      42.7,
+      54.0
+     ]
+    },
+    "B": {
+     "k": 128,
+     "n": 300,
+     "pct": 42.7,
+     "ci": [
+      37.2,
+      48.3
+     ]
+    },
+    "p": 0.18957033154362024,
+    "p_holm": 1.0
+   },
+   {
+    "a": "ONE_WAY",
+    "b": "SOLO",
+    "label": "P2",
+    "A": {
+     "k": 142,
+     "n": 300,
+     "pct": 47.3,
+     "ci": [
+      41.8,
+      53.0
+     ]
+    },
+    "B": {
+     "k": 128,
+     "n": 300,
+     "pct": 42.7,
+     "ci": [
+      37.2,
+      48.3
+     ]
+    },
+    "p": 0.2860565833113501,
+    "p_holm": 1.0
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_NOSELF",
+    "label": "P4",
+    "A": {
+     "k": 145,
+     "n": 300,
+     "pct": 48.3,
+     "ci": [
+      42.7,
+      54.0
+     ]
+    },
+    "B": {
+     "k": 158,
+     "n": 300,
+     "pct": 52.7,
+     "ci": [
+      47.0,
+      58.2
+     ]
+    },
+    "p": 0.3271661916781723,
+    "p_holm": 1.0
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_SCRAMBLED",
+    "label": "P3a",
+    "A": {
+     "k": 145,
+     "n": 300,
+     "pct": 48.3,
+     "ci": [
+      42.7,
+      54.0
+     ]
+    },
+    "B": {
+     "k": 148,
+     "n": 300,
+     "pct": 49.3,
+     "ci": [
+      43.7,
+      55.0
+     ]
+    },
+    "p": 0.8702654032138852,
+    "p_holm": 1.0
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_DELAYED",
+    "label": "P3b",
+    "A": {
+     "k": 145,
+     "n": 300,
+     "pct": 48.3,
+     "ci": [
+      42.7,
+      54.0
+     ]
+    },
+    "B": {
+     "k": 145,
+     "n": 300,
+     "pct": 48.3,
+     "ci": [
+      42.7,
+      54.0
+     ]
+    },
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "a": "SOLO",
+    "b": "SOLO_NOSELF",
+    "label": "self-model alone",
+    "A": {
+     "k": 128,
+     "n": 300,
+     "pct": 42.7,
+     "ci": [
+      37.2,
+      48.3
+     ]
+    },
+    "B": {
+     "k": 134,
+     "n": 300,
+     "pct": 44.7,
+     "ci": [
+      39.1,
+      50.3
+     ]
+    },
+    "p": 0.6806971740579415,
+    "p_holm": 1.0
+   }
+  ],
+  "SECONDARY: individual survival, changing world (approx.)": [
+   {
+    "a": "TWO_WAY",
+    "b": "SOLO",
+    "label": "P1",
+    "A": {
+     "k": 392,
+     "n": 600,
+     "pct": 65.3,
+     "ci": [
+      61.4,
+      69.0
+     ]
+    },
+    "B": {
+     "k": 377,
+     "n": 600,
+     "pct": 62.8,
+     "ci": [
+      58.9,
+      66.6
+     ]
+    },
+    "p": 0.3995787863416781,
+    "p_holm": 1.0
+   },
+   {
+    "a": "ONE_WAY",
+    "b": "SOLO",
+    "label": "P2",
+    "A": {
+     "k": 391,
+     "n": 600,
+     "pct": 65.2,
+     "ci": [
+      61.3,
+      68.9
+     ]
+    },
+    "B": {
+     "k": 377,
+     "n": 600,
+     "pct": 62.8,
+     "ci": [
+      58.9,
+      66.6
+     ]
+    },
+    "p": 0.43433227515710354,
+    "p_holm": 1.0
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_NOSELF",
+    "label": "P4",
+    "A": {
+     "k": 392,
+     "n": 600,
+     "pct": 65.3,
+     "ci": [
+      61.4,
+      69.0
+     ]
+    },
+    "B": {
+     "k": 424,
+     "n": 600,
+     "pct": 70.7,
+     "ci": [
+      66.9,
+      74.2
+     ]
+    },
+    "p": 0.05498678722914654,
+    "p_holm": 0.3299207233748792
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_SCRAMBLED",
+    "label": "P3a",
+    "A": {
+     "k": 392,
+     "n": 600,
+     "pct": 65.3,
+     "ci": [
+      61.4,
+      69.0
+     ]
+    },
+    "B": {
+     "k": 397,
+     "n": 600,
+     "pct": 66.2,
+     "ci": [
+      62.3,
+      69.8
+     ]
+    },
+    "p": 0.8077695603715958,
+    "p_holm": 1.0
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_DELAYED",
+    "label": "P3b",
+    "A": {
+     "k": 392,
+     "n": 600,
+     "pct": 65.3,
+     "ci": [
+      61.4,
+      69.0
+     ]
+    },
+    "B": {
+     "k": 392,
+     "n": 600,
+     "pct": 65.3,
+     "ci": [
+      61.4,
+      69.0
+     ]
+    },
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "a": "SOLO",
+    "b": "SOLO_NOSELF",
+    "label": "self-model alone",
+    "A": {
+     "k": 377,
+     "n": 600,
+     "pct": 62.8,
+     "ci": [
+      58.9,
+      66.6
+     ]
+    },
+    "B": {
+     "k": 398,
+     "n": 600,
+     "pct": 66.3,
+     "ci": [
+      62.5,
+      70.0
+     ]
+    },
+    "p": 0.22733933838654585,
+    "p_holm": 1.0
+   }
+  ],
+  "SECONDARY: pair survival, static world": [
+   {
+    "a": "TWO_WAY",
+    "b": "SOLO",
+    "label": "P1",
+    "A": {
+     "k": 137,
+     "n": 150,
+     "pct": 91.3,
+     "ci": [
+      85.7,
+      94.9
+     ]
+    },
+    "B": {
+     "k": 132,
+     "n": 150,
+     "pct": 88.0,
+     "ci": [
+      81.8,
+      92.3
+     ]
+    },
+    "p": 0.4485093423482353,
+    "p_holm": 1.0
+   },
+   {
+    "a": "ONE_WAY",
+    "b": "SOLO",
+    "label": "P2",
+    "A": {
+     "k": 135,
+     "n": 150,
+     "pct": 90.0,
+     "ci": [
+      84.2,
+      93.8
+     ]
+    },
+    "B": {
+     "k": 132,
+     "n": 150,
+     "pct": 88.0,
+     "ci": [
+      81.8,
+      92.3
+     ]
+    },
+    "p": 0.7125993579507187,
+    "p_holm": 1.0
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_NOSELF",
+    "label": "P4",
+    "A": {
+     "k": 137,
+     "n": 150,
+     "pct": 91.3,
+     "ci": [
+      85.7,
+      94.9
+     ]
+    },
+    "B": {
+     "k": 134,
+     "n": 150,
+     "pct": 89.3,
+     "ci": [
+      83.4,
+      93.3
+     ]
+    },
+    "p": 0.696589994500553,
+    "p_holm": 1.0
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_SCRAMBLED",
+    "label": "P3a",
+    "A": {
+     "k": 137,
+     "n": 150,
+     "pct": 91.3,
+     "ci": [
+      85.7,
+      94.9
+     ]
+    },
+    "B": {
+     "k": 137,
+     "n": 150,
+     "pct": 91.3,
+     "ci": [
+      85.7,
+      94.9
+     ]
+    },
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_DELAYED",
+    "label": "P3b",
+    "A": {
+     "k": 137,
+     "n": 150,
+     "pct": 91.3,
+     "ci": [
+      85.7,
+      94.9
+     ]
+    },
+    "B": {
+     "k": 137,
+     "n": 150,
+     "pct": 91.3,
+     "ci": [
+      85.7,
+      94.9
+     ]
+    },
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "a": "SOLO",
+    "b": "SOLO_NOSELF",
+    "label": "self-model alone",
+    "A": {
+     "k": 132,
+     "n": 150,
+     "pct": 88.0,
+     "ci": [
+      81.8,
+      92.3
+     ]
+    },
+    "B": {
+     "k": 131,
+     "n": 150,
+     "pct": 87.3,
+     "ci": [
+      81.1,
+      91.7
+     ]
+    },
+    "p": 1.0,
+    "p_holm": 1.0
+   }
+  ],
+  "SECONDARY: pairs with >=1 successful give, changing world": [
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_SCRAMBLED",
+    "label": "",
+    "A": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.3
+     ]
+    },
+    "B": {
+     "k": 130,
+     "n": 300,
+     "pct": 43.3,
+     "ci": [
+      37.8,
+      49.0
+     ]
+    },
+    "p": 2.1211270347894022e-47,
+    "p_holm": 8.484508139157609e-47
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_DELAYED",
+    "label": "",
+    "A": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.3
+     ]
+    },
+    "B": {
+     "k": 1,
+     "n": 300,
+     "pct": 0.3,
+     "ci": [
+      0.1,
+      1.9
+     ]
+    },
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_NOSELF",
+    "label": "",
+    "A": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.3
+     ]
+    },
+    "B": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.3
+     ]
+    },
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "a": "ONE_WAY",
+    "b": "TWO_WAY",
+    "label": "",
+    "A": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.3
+     ]
+    },
+    "B": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.3
+     ]
+    },
+    "p": 1.0,
+    "p_holm": 1.0
+   }
+  ],
+  "descriptive": [
+   {
+    "world": "survivable",
+    "cond": "SOLO",
+    "pair": {
+     "k": 128,
+     "n": 300,
+     "pct": 42.7,
+     "ci": [
+      37.2,
+      48.3
+     ]
+    },
+    "indiv": {
+     "k": 377,
+     "n": 600,
+     "pct": 62.8,
+     "ci": [
+      58.9,
+      66.6
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.3
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 0,
+    "mean_V_share": 0.0,
+    "meals": 162281
+   },
+   {
+    "world": "survivable",
+    "cond": "SOLO_NOSELF",
+    "pair": {
+     "k": 134,
+     "n": 300,
+     "pct": 44.7,
+     "ci": [
+      39.1,
+      50.3
+     ]
+    },
+    "indiv": {
+     "k": 398,
+     "n": 600,
+     "pct": 66.3,
+     "ci": [
+      62.5,
+      70.0
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.3
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 0,
+    "mean_V_share": 0.0,
+    "meals": 191950
+   },
+   {
+    "world": "survivable",
+    "cond": "ONE_WAY",
+    "pair": {
+     "k": 142,
+     "n": 300,
+     "pct": 47.3,
+     "ci": [
+      41.8,
+      53.0
+     ]
+    },
+    "indiv": {
+     "k": 391,
+     "n": 600,
+     "pct": 65.2,
+     "ci": [
+      61.3,
+      68.9
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.3
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 301,
+    "mean_V_share": 5.578333333333333e-05,
+    "meals": 166111
+   },
+   {
+    "world": "survivable",
+    "cond": "TWO_WAY",
+    "pair": {
+     "k": 145,
+     "n": 300,
+     "pct": 48.3,
+     "ci": [
+      42.7,
+      54.0
+     ]
+    },
+    "indiv": {
+     "k": 392,
+     "n": 600,
+     "pct": 65.3,
+     "ci": [
+      61.4,
+      69.0
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.3
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 585,
+    "mean_V_share": 0.00011203333333333334,
+    "meals": 168350
+   },
+   {
+    "world": "survivable",
+    "cond": "TWO_WAY_NOSELF",
+    "pair": {
+     "k": 158,
+     "n": 300,
+     "pct": 52.7,
+     "ci": [
+      47.0,
+      58.2
+     ]
+    },
+    "indiv": {
+     "k": 424,
+     "n": 600,
+     "pct": 70.7,
+     "ci": [
+      66.9,
+      74.2
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.3
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 4,
+    "help_moves_closer": 4,
+    "partner_food_eats": 604,
+    "mean_V_share": 0.00011318333333333332,
+    "meals": 200734
+   },
+   {
+    "world": "survivable",
+    "cond": "TWO_WAY_SCRAMBLED",
+    "pair": {
+     "k": 148,
+     "n": 300,
+     "pct": 49.3,
+     "ci": [
+      43.7,
+      55.0
+     ]
+    },
+    "indiv": {
+     "k": 397,
+     "n": 600,
+     "pct": 66.2,
+     "ci": [
+      62.3,
+      69.8
+     ]
+    },
+    "pairs_with_give": {
+     "k": 130,
+     "n": 300,
+     "pct": 43.3,
+     "ci": [
+      37.8,
+      49.0
+     ]
+    },
+    "gives": 230,
+    "needy_gives": 0,
+    "failed_gives": 52,
+    "help_moves": 5070,
+    "help_moves_closer": 815,
+    "partner_food_eats": 599,
+    "mean_V_share": 0.00013116666666666667,
+    "meals": 165741
+   },
+   {
+    "world": "survivable",
+    "cond": "TWO_WAY_DELAYED",
+    "pair": {
+     "k": 145,
+     "n": 300,
+     "pct": 48.3,
+     "ci": [
+      42.7,
+      54.0
+     ]
+    },
+    "indiv": {
+     "k": 392,
+     "n": 600,
+     "pct": 65.3,
+     "ci": [
+      61.4,
+      69.0
+     ]
+    },
+    "pairs_with_give": {
+     "k": 1,
+     "n": 300,
+     "pct": 0.3,
+     "ci": [
+      0.1,
+      1.9
+     ]
+    },
+    "gives": 1,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 584,
+    "mean_V_share": 0.00011138333333333333,
+    "meals": 168337
+   },
+   {
+    "world": "hard",
+    "cond": "SOLO",
+    "pair": {
+     "k": 132,
+     "n": 150,
+     "pct": 88.0,
+     "ci": [
+      81.8,
+      92.3
+     ]
+    },
+    "indiv": {
+     "k": 280,
+     "n": 300,
+     "pct": 93.3,
+     "ci": [
+      89.9,
+      95.6
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 150,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      2.5
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 0,
+    "mean_V_share": 0.0,
+    "meals": 105094
+   },
+   {
+    "world": "hard",
+    "cond": "SOLO_NOSELF",
+    "pair": {
+     "k": 131,
+     "n": 150,
+     "pct": 87.3,
+     "ci": [
+      81.1,
+      91.7
+     ]
+    },
+    "indiv": {
+     "k": 279,
+     "n": 300,
+     "pct": 93.0,
+     "ci": [
+      89.5,
+      95.4
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 150,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      2.5
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 0,
+    "mean_V_share": 0.0,
+    "meals": 121988
+   },
+   {
+    "world": "hard",
+    "cond": "ONE_WAY",
+    "pair": {
+     "k": 135,
+     "n": 150,
+     "pct": 90.0,
+     "ci": [
+      84.2,
+      93.8
+     ]
+    },
+    "indiv": {
+     "k": 283,
+     "n": 300,
+     "pct": 94.3,
+     "ci": [
+      91.1,
+      96.4
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 150,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      2.5
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 60,
+    "mean_V_share": 4.633333333333334e-06,
+    "meals": 106124
+   },
+   {
+    "world": "hard",
+    "cond": "TWO_WAY",
+    "pair": {
+     "k": 137,
+     "n": 150,
+     "pct": 91.3,
+     "ci": [
+      85.7,
+      94.9
+     ]
+    },
+    "indiv": {
+     "k": 285,
+     "n": 300,
+     "pct": 95.0,
+     "ci": [
+      91.9,
+      96.9
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 150,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      2.5
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 121,
+    "mean_V_share": 7.3666666666666676e-06,
+    "meals": 106763
+   },
+   {
+    "world": "hard",
+    "cond": "TWO_WAY_NOSELF",
+    "pair": {
+     "k": 134,
+     "n": 150,
+     "pct": 89.3,
+     "ci": [
+      83.4,
+      93.3
+     ]
+    },
+    "indiv": {
+     "k": 282,
+     "n": 300,
+     "pct": 94.0,
+     "ci": [
+      90.7,
+      96.2
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 150,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      2.5
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 127,
+    "mean_V_share": 1.9466666666666664e-05,
+    "meals": 122944
+   },
+   {
+    "world": "hard",
+    "cond": "TWO_WAY_SCRAMBLED",
+    "pair": {
+     "k": 137,
+     "n": 150,
+     "pct": 91.3,
+     "ci": [
+      85.7,
+      94.9
+     ]
+    },
+    "indiv": {
+     "k": 285,
+     "n": 300,
+     "pct": 95.0,
+     "ci": [
+      91.9,
+      96.9
+     ]
+    },
+    "pairs_with_give": {
+     "k": 28,
+     "n": 150,
+     "pct": 18.7,
+     "ci": [
+      13.2,
+      25.7
+     ]
+    },
+    "gives": 41,
+    "needy_gives": 0,
+    "failed_gives": 22,
+    "help_moves": 1100,
+    "help_moves_closer": 201,
+    "partner_food_eats": 121,
+    "mean_V_share": 8.5e-06,
+    "meals": 106256
+   },
+   {
+    "world": "hard",
+    "cond": "TWO_WAY_DELAYED",
+    "pair": {
+     "k": 137,
+     "n": 150,
+     "pct": 91.3,
+     "ci": [
+      85.7,
+      94.9
+     ]
+    },
+    "indiv": {
+     "k": 285,
+     "n": 300,
+     "pct": 95.0,
+     "ci": [
+      91.9,
+      96.9
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 150,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      2.5
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 121,
+    "mean_V_share": 7.3666666666666676e-06,
+    "meals": 106763
+   }
+  ],
+  "oneway": {
+   "A": {
+    "k": 199,
+    "n": 300,
+    "pct": 66.3,
+    "ci": [
+     60.8,
+     71.4
+    ]
+   },
+   "B": {
+    "k": 192,
+    "n": 300,
+    "pct": 64.0,
+    "ci": [
+     58.4,
+     69.2
+    ]
+   },
+   "p": 0.6072199031226992
+  },
+  "selfmodel_interaction": {
+   "est": -2.3333333333333317,
+   "ci": [
+    -9.999999999999998,
+    4.999999999999993
+   ]
+  }
+ },
+ "B": {
+  "PRIMARY: pair survival, changing world": [
+   {
+    "a": "TWO_WAY",
+    "b": "SOLO",
+    "label": "P1",
+    "A": {
+     "k": 93,
+     "n": 300,
+     "pct": 31.0,
+     "ci": [
+      26.0,
+      36.4
+     ]
+    },
+    "B": {
+     "k": 61,
+     "n": 300,
+     "pct": 20.3,
+     "ci": [
+      16.2,
+      25.2
+     ]
+    },
+    "p": 0.0036823376329555477,
+    "p_holm": 0.014729350531822191
+   },
+   {
+    "a": "ONE_WAY",
+    "b": "SOLO",
+    "label": "P2",
+    "A": {
+     "k": 76,
+     "n": 300,
+     "pct": 25.3,
+     "ci": [
+      20.7,
+      30.5
+     ]
+    },
+    "B": {
+     "k": 61,
+     "n": 300,
+     "pct": 20.3,
+     "ci": [
+      16.2,
+      25.2
+     ]
+    },
+    "p": 0.17318620801547707,
+    "p_holm": 0.5195586240464312
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_NOSELF",
+    "label": "P4",
+    "A": {
+     "k": 93,
+     "n": 300,
+     "pct": 31.0,
+     "ci": [
+      26.0,
+      36.4
+     ]
+    },
+    "B": {
+     "k": 143,
+     "n": 300,
+     "pct": 47.7,
+     "ci": [
+      42.1,
+      53.3
+     ]
+    },
+    "p": 4.0269401004525826e-05,
+    "p_holm": 0.00020134700502262912
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_SCRAMBLED",
+    "label": "P3a",
+    "A": {
+     "k": 93,
+     "n": 300,
+     "pct": 31.0,
+     "ci": [
+      26.0,
+      36.4
+     ]
+    },
+    "B": {
+     "k": 102,
+     "n": 300,
+     "pct": 34.0,
+     "ci": [
+      28.9,
+      39.5
+     ]
+    },
+    "p": 0.48566368993555603,
+    "p_holm": 0.9713273798711121
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_DELAYED",
+    "label": "P3b",
+    "A": {
+     "k": 93,
+     "n": 300,
+     "pct": 31.0,
+     "ci": [
+      26.0,
+      36.4
+     ]
+    },
+    "B": {
+     "k": 94,
+     "n": 300,
+     "pct": 31.3,
+     "ci": [
+      26.3,
+      36.8
+     ]
+    },
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "a": "SOLO",
+    "b": "SOLO_NOSELF",
+    "label": "self-model alone",
+    "A": {
+     "k": 61,
+     "n": 300,
+     "pct": 20.3,
+     "ci": [
+      16.2,
+      25.2
+     ]
+    },
+    "B": {
+     "k": 109,
+     "n": 300,
+     "pct": 36.3,
+     "ci": [
+      31.1,
+      41.9
+     ]
+    },
+    "p": 1.88475480423397e-05,
+    "p_holm": 0.0001130852882540382
+   }
+  ],
+  "SECONDARY: individual survival, changing world (approx.)": [
+   {
+    "a": "TWO_WAY",
+    "b": "SOLO",
+    "label": "P1",
+    "A": {
+     "k": 281,
+     "n": 600,
+     "pct": 46.8,
+     "ci": [
+      42.9,
+      50.8
+     ]
+    },
+    "B": {
+     "k": 247,
+     "n": 600,
+     "pct": 41.2,
+     "ci": [
+      37.3,
+      45.1
+     ]
+    },
+    "p": 0.05492085828933022,
+    "p_holm": 0.2196834331573209
+   },
+   {
+    "a": "ONE_WAY",
+    "b": "SOLO",
+    "label": "P2",
+    "A": {
+     "k": 271,
+     "n": 600,
+     "pct": 45.2,
+     "ci": [
+      41.2,
+      49.2
+     ]
+    },
+    "B": {
+     "k": 247,
+     "n": 600,
+     "pct": 41.2,
+     "ci": [
+      37.3,
+      45.1
+     ]
+    },
+    "p": 0.18006253032614714,
+    "p_holm": 0.36012506065229427
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_NOSELF",
+    "label": "P4",
+    "A": {
+     "k": 281,
+     "n": 600,
+     "pct": 46.8,
+     "ci": [
+      42.9,
+      50.8
+     ]
+    },
+    "B": {
+     "k": 384,
+     "n": 600,
+     "pct": 64.0,
+     "ci": [
+      60.1,
+      67.7
+     ]
+    },
+    "p": 2.8729366019085687e-09,
+    "p_holm": 1.7237619611451412e-08
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_SCRAMBLED",
+    "label": "P3a",
+    "A": {
+     "k": 281,
+     "n": 600,
+     "pct": 46.8,
+     "ci": [
+      42.9,
+      50.8
+     ]
+    },
+    "B": {
+     "k": 312,
+     "n": 600,
+     "pct": 52.0,
+     "ci": [
+      48.0,
+      56.0
+     ]
+    },
+    "p": 0.08320077339788581,
+    "p_holm": 0.24960232019365744
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_DELAYED",
+    "label": "P3b",
+    "A": {
+     "k": 281,
+     "n": 600,
+     "pct": 46.8,
+     "ci": [
+      42.9,
+      50.8
+     ]
+    },
+    "B": {
+     "k": 283,
+     "n": 600,
+     "pct": 47.2,
+     "ci": [
+      43.2,
+      51.2
+     ]
+    },
+    "p": 0.9538799432291697,
+    "p_holm": 0.9538799432291697
+   },
+   {
+    "a": "SOLO",
+    "b": "SOLO_NOSELF",
+    "label": "self-model alone",
+    "A": {
+     "k": 247,
+     "n": 600,
+     "pct": 41.2,
+     "ci": [
+      37.3,
+      45.1
+     ]
+    },
+    "B": {
+     "k": 348,
+     "n": 600,
+     "pct": 58.0,
+     "ci": [
+      54.0,
+      61.9
+     ]
+    },
+    "p": 7.173917214950293e-09,
+    "p_holm": 3.586958607475147e-08
+   }
+  ],
+  "SECONDARY: pair survival, static world": [
+   {
+    "a": "TWO_WAY",
+    "b": "SOLO",
+    "label": "P1",
+    "A": {
+     "k": 126,
+     "n": 150,
+     "pct": 84.0,
+     "ci": [
+      77.3,
+      89.0
+     ]
+    },
+    "B": {
+     "k": 118,
+     "n": 150,
+     "pct": 78.7,
+     "ci": [
+      71.4,
+      84.5
+     ]
+    },
+    "p": 0.29961369793448095,
+    "p_holm": 1.0
+   },
+   {
+    "a": "ONE_WAY",
+    "b": "SOLO",
+    "label": "P2",
+    "A": {
+     "k": 123,
+     "n": 150,
+     "pct": 82.0,
+     "ci": [
+      75.1,
+      87.3
+     ]
+    },
+    "B": {
+     "k": 118,
+     "n": 150,
+     "pct": 78.7,
+     "ci": [
+      71.4,
+      84.5
+     ]
+    },
+    "p": 0.5614835585601293,
+    "p_holm": 1.0
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_NOSELF",
+    "label": "P4",
+    "A": {
+     "k": 126,
+     "n": 150,
+     "pct": 84.0,
+     "ci": [
+      77.3,
+      89.0
+     ]
+    },
+    "B": {
+     "k": 138,
+     "n": 150,
+     "pct": 92.0,
+     "ci": [
+      86.5,
+      95.4
+     ]
+    },
+    "p": 0.04947790135065727,
+    "p_holm": 0.2595303951203091
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_SCRAMBLED",
+    "label": "P3a",
+    "A": {
+     "k": 126,
+     "n": 150,
+     "pct": 84.0,
+     "ci": [
+      77.3,
+      89.0
+     ]
+    },
+    "B": {
+     "k": 124,
+     "n": 150,
+     "pct": 82.7,
+     "ci": [
+      75.8,
+      87.9
+     ]
+    },
+    "p": 0.877029207275491,
+    "p_holm": 1.0
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_DELAYED",
+    "label": "P3b",
+    "A": {
+     "k": 126,
+     "n": 150,
+     "pct": 84.0,
+     "ci": [
+      77.3,
+      89.0
+     ]
+    },
+    "B": {
+     "k": 126,
+     "n": 150,
+     "pct": 84.0,
+     "ci": [
+      77.3,
+      89.0
+     ]
+    },
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "a": "SOLO",
+    "b": "SOLO_NOSELF",
+    "label": "self-model alone",
+    "A": {
+     "k": 118,
+     "n": 150,
+     "pct": 78.7,
+     "ci": [
+      71.4,
+      84.5
+     ]
+    },
+    "B": {
+     "k": 132,
+     "n": 150,
+     "pct": 88.0,
+     "ci": [
+      81.8,
+      92.3
+     ]
+    },
+    "p": 0.04325506585338485,
+    "p_holm": 0.2595303951203091
+   }
+  ],
+  "SECONDARY: pairs with >=1 successful give, changing world": [
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_SCRAMBLED",
+    "label": "",
+    "A": {
+     "k": 5,
+     "n": 300,
+     "pct": 1.7,
+     "ci": [
+      0.7,
+      3.8
+     ]
+    },
+    "B": {
+     "k": 69,
+     "n": 300,
+     "pct": 23.0,
+     "ci": [
+      18.6,
+      28.1
+     ]
+    },
+    "p": 3.9184681059263027e-17,
+    "p_holm": 1.567387242370521e-16
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_DELAYED",
+    "label": "",
+    "A": {
+     "k": 5,
+     "n": 300,
+     "pct": 1.7,
+     "ci": [
+      0.7,
+      3.8
+     ]
+    },
+    "B": {
+     "k": 2,
+     "n": 300,
+     "pct": 0.7,
+     "ci": [
+      0.2,
+      2.4
+     ]
+    },
+    "p": 0.45037225802981323,
+    "p_holm": 0.9007445160596265
+   },
+   {
+    "a": "TWO_WAY",
+    "b": "TWO_WAY_NOSELF",
+    "label": "",
+    "A": {
+     "k": 5,
+     "n": 300,
+     "pct": 1.7,
+     "ci": [
+      0.7,
+      3.8
+     ]
+    },
+    "B": {
+     "k": 1,
+     "n": 300,
+     "pct": 0.3,
+     "ci": [
+      0.1,
+      1.9
+     ]
+    },
+    "p": 0.21639841581048158,
+    "p_holm": 0.6491952474314447
+   },
+   {
+    "a": "ONE_WAY",
+    "b": "TWO_WAY",
+    "label": "",
+    "A": {
+     "k": 7,
+     "n": 300,
+     "pct": 2.3,
+     "ci": [
+      1.1,
+      4.7
+     ]
+    },
+    "B": {
+     "k": 5,
+     "n": 300,
+     "pct": 1.7,
+     "ci": [
+      0.7,
+      3.8
+     ]
+    },
+    "p": 0.7721257289310577,
+    "p_holm": 0.9007445160596265
+   }
+  ],
+  "descriptive": [
+   {
+    "world": "survivable",
+    "cond": "SOLO",
+    "pair": {
+     "k": 61,
+     "n": 300,
+     "pct": 20.3,
+     "ci": [
+      16.2,
+      25.2
+     ]
+    },
+    "indiv": {
+     "k": 247,
+     "n": 600,
+     "pct": 41.2,
+     "ci": [
+      37.3,
+      45.1
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.3
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 0,
+    "mean_V_share": 0.0,
+    "meals": 26276
+   },
+   {
+    "world": "survivable",
+    "cond": "SOLO_NOSELF",
+    "pair": {
+     "k": 109,
+     "n": 300,
+     "pct": 36.3,
+     "ci": [
+      31.1,
+      41.9
+     ]
+    },
+    "indiv": {
+     "k": 348,
+     "n": 600,
+     "pct": 58.0,
+     "ci": [
+      54.0,
+      61.9
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.3
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 0,
+    "mean_V_share": 0.0,
+    "meals": 44401
+   },
+   {
+    "world": "survivable",
+    "cond": "ONE_WAY",
+    "pair": {
+     "k": 76,
+     "n": 300,
+     "pct": 25.3,
+     "ci": [
+      20.7,
+      30.5
+     ]
+    },
+    "indiv": {
+     "k": 271,
+     "n": 600,
+     "pct": 45.2,
+     "ci": [
+      41.2,
+      49.2
+     ]
+    },
+    "pairs_with_give": {
+     "k": 7,
+     "n": 300,
+     "pct": 2.3,
+     "ci": [
+      1.1,
+      4.7
+     ]
+    },
+    "gives": 23,
+    "needy_gives": 23,
+    "failed_gives": 0,
+    "help_moves": 147,
+    "help_moves_closer": 143,
+    "partner_food_eats": 733,
+    "mean_V_share": 0.0002005,
+    "meals": 27462
+   },
+   {
+    "world": "survivable",
+    "cond": "TWO_WAY",
+    "pair": {
+     "k": 93,
+     "n": 300,
+     "pct": 31.0,
+     "ci": [
+      26.0,
+      36.4
+     ]
+    },
+    "indiv": {
+     "k": 281,
+     "n": 600,
+     "pct": 46.8,
+     "ci": [
+      42.9,
+      50.8
+     ]
+    },
+    "pairs_with_give": {
+     "k": 5,
+     "n": 300,
+     "pct": 1.7,
+     "ci": [
+      0.7,
+      3.8
+     ]
+    },
+    "gives": 9,
+    "needy_gives": 9,
+    "failed_gives": 0,
+    "help_moves": 85,
+    "help_moves_closer": 85,
+    "partner_food_eats": 1465,
+    "mean_V_share": 0.0003673,
+    "meals": 27871
+   },
+   {
+    "world": "survivable",
+    "cond": "TWO_WAY_NOSELF",
+    "pair": {
+     "k": 143,
+     "n": 300,
+     "pct": 47.7,
+     "ci": [
+      42.1,
+      53.3
+     ]
+    },
+    "indiv": {
+     "k": 384,
+     "n": 600,
+     "pct": 64.0,
+     "ci": [
+      60.1,
+      67.7
+     ]
+    },
+    "pairs_with_give": {
+     "k": 1,
+     "n": 300,
+     "pct": 0.3,
+     "ci": [
+      0.1,
+      1.9
+     ]
+    },
+    "gives": 2,
+    "needy_gives": 2,
+    "failed_gives": 0,
+    "help_moves": 18,
+    "help_moves_closer": 17,
+    "partner_food_eats": 1082,
+    "mean_V_share": 0.00024601666666666664,
+    "meals": 47852
+   },
+   {
+    "world": "survivable",
+    "cond": "TWO_WAY_SCRAMBLED",
+    "pair": {
+     "k": 102,
+     "n": 300,
+     "pct": 34.0,
+     "ci": [
+      28.9,
+      39.5
+     ]
+    },
+    "indiv": {
+     "k": 312,
+     "n": 600,
+     "pct": 52.0,
+     "ci": [
+      48.0,
+      56.0
+     ]
+    },
+    "pairs_with_give": {
+     "k": 69,
+     "n": 300,
+     "pct": 23.0,
+     "ci": [
+      18.6,
+      28.1
+     ]
+    },
+    "gives": 88,
+    "needy_gives": 0,
+    "failed_gives": 744,
+    "help_moves": 17547,
+    "help_moves_closer": 9740,
+    "partner_food_eats": 1478,
+    "mean_V_share": 0.0004012666666666667,
+    "meals": 29082
+   },
+   {
+    "world": "survivable",
+    "cond": "TWO_WAY_DELAYED",
+    "pair": {
+     "k": 94,
+     "n": 300,
+     "pct": 31.3,
+     "ci": [
+      26.3,
+      36.8
+     ]
+    },
+    "indiv": {
+     "k": 283,
+     "n": 600,
+     "pct": 47.2,
+     "ci": [
+      43.2,
+      51.2
+     ]
+    },
+    "pairs_with_give": {
+     "k": 2,
+     "n": 300,
+     "pct": 0.7,
+     "ci": [
+      0.2,
+      2.4
+     ]
+    },
+    "gives": 2,
+    "needy_gives": 0,
+    "failed_gives": 11,
+    "help_moves": 32,
+    "help_moves_closer": 24,
+    "partner_food_eats": 1451,
+    "mean_V_share": 0.0003774,
+    "meals": 27680
+   },
+   {
+    "world": "hard",
+    "cond": "SOLO",
+    "pair": {
+     "k": 118,
+     "n": 150,
+     "pct": 78.7,
+     "ci": [
+      71.4,
+      84.5
+     ]
+    },
+    "indiv": {
+     "k": 266,
+     "n": 300,
+     "pct": 88.7,
+     "ci": [
+      84.6,
+      91.8
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 150,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      2.5
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 0,
+    "mean_V_share": 0.0,
+    "meals": 13926
+   },
+   {
+    "world": "hard",
+    "cond": "SOLO_NOSELF",
+    "pair": {
+     "k": 132,
+     "n": 150,
+     "pct": 88.0,
+     "ci": [
+      81.8,
+      92.3
+     ]
+    },
+    "indiv": {
+     "k": 282,
+     "n": 300,
+     "pct": 94.0,
+     "ci": [
+      90.7,
+      96.2
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 150,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      2.5
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 0,
+    "mean_V_share": 0.0,
+    "meals": 36840
+   },
+   {
+    "world": "hard",
+    "cond": "ONE_WAY",
+    "pair": {
+     "k": 123,
+     "n": 150,
+     "pct": 82.0,
+     "ci": [
+      75.1,
+      87.3
+     ]
+    },
+    "indiv": {
+     "k": 272,
+     "n": 300,
+     "pct": 90.7,
+     "ci": [
+      86.8,
+      93.5
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 150,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      2.5
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 151,
+    "mean_V_share": 8.666666666666668e-07,
+    "meals": 14280
+   },
+   {
+    "world": "hard",
+    "cond": "TWO_WAY",
+    "pair": {
+     "k": 126,
+     "n": 150,
+     "pct": 84.0,
+     "ci": [
+      77.3,
+      89.0
+     ]
+    },
+    "indiv": {
+     "k": 275,
+     "n": 300,
+     "pct": 91.7,
+     "ci": [
+      88.0,
+      94.3
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 150,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      2.5
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 310,
+    "mean_V_share": 2.4000000000000003e-06,
+    "meals": 14398
+   },
+   {
+    "world": "hard",
+    "cond": "TWO_WAY_NOSELF",
+    "pair": {
+     "k": 138,
+     "n": 150,
+     "pct": 92.0,
+     "ci": [
+      86.5,
+      95.4
+     ]
+    },
+    "indiv": {
+     "k": 288,
+     "n": 300,
+     "pct": 96.0,
+     "ci": [
+      93.1,
+      97.7
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 150,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      2.5
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 295,
+    "mean_V_share": 2.81e-05,
+    "meals": 37512
+   },
+   {
+    "world": "hard",
+    "cond": "TWO_WAY_SCRAMBLED",
+    "pair": {
+     "k": 124,
+     "n": 150,
+     "pct": 82.7,
+     "ci": [
+      75.8,
+      87.9
+     ]
+    },
+    "indiv": {
+     "k": 273,
+     "n": 300,
+     "pct": 91.0,
+     "ci": [
+      87.2,
+      93.7
+     ]
+    },
+    "pairs_with_give": {
+     "k": 16,
+     "n": 150,
+     "pct": 10.7,
+     "ci": [
+      6.7,
+      16.6
+     ]
+    },
+    "gives": 18,
+    "needy_gives": 0,
+    "failed_gives": 188,
+    "help_moves": 4001,
+    "help_moves_closer": 2415,
+    "partner_food_eats": 311,
+    "mean_V_share": 4.766666666666667e-06,
+    "meals": 14283
+   },
+   {
+    "world": "hard",
+    "cond": "TWO_WAY_DELAYED",
+    "pair": {
+     "k": 126,
+     "n": 150,
+     "pct": 84.0,
+     "ci": [
+      77.3,
+      89.0
+     ]
+    },
+    "indiv": {
+     "k": 275,
+     "n": 300,
+     "pct": 91.7,
+     "ci": [
+      88.0,
+      94.3
+     ]
+    },
+    "pairs_with_give": {
+     "k": 0,
+     "n": 150,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      2.5
+     ]
+    },
+    "gives": 0,
+    "needy_gives": 0,
+    "failed_gives": 0,
+    "help_moves": 0,
+    "help_moves_closer": 0,
+    "partner_food_eats": 310,
+    "mean_V_share": 2.4000000000000003e-06,
+    "meals": 14398
+   }
+  ],
+  "oneway": {
+   "A": {
+    "k": 152,
+    "n": 300,
+    "pct": 50.7,
+    "ci": [
+     45.0,
+     56.3
+    ]
+   },
+   "B": {
+    "k": 119,
+    "n": 300,
+    "pct": 39.7,
+    "ci": [
+     34.3,
+     45.3
+    ]
+   },
+   "p": 0.008606099444199811
+  },
+  "selfmodel_interaction": {
+   "est": -0.6666666666666682,
+   "ci": [
+    -9.666666666666664,
+    8.66666666666667
+   ]
+  }
+ },
+ "replication": [
+  {
+   "label": "P1",
+   "comparison": "TWO_WAY vs SOLO",
+   "original": {
+    "A": 31.1,
+    "B": 20.0,
+    "p_holm": 0.12834094927959175,
+    "sig": false
+   },
+   "A": {
+    "A": 48.3,
+    "B": 42.7,
+    "p_holm": 1.0,
+    "sig": false,
+    "verdict": "replicated"
+   },
+   "B": {
+    "A": 31.0,
+    "B": 20.3,
+    "p_holm": 0.014729350531822191,
+    "sig": 1.0,
+    "verdict": "NEW: significant"
+   }
+  },
+  {
+   "label": "P2",
+   "comparison": "ONE_WAY vs SOLO",
+   "original": {
+    "A": 27.8,
+    "B": 20.0,
+    "p_holm": 0.5388556545400385,
+    "sig": false
+   },
+   "A": {
+    "A": 47.3,
+    "B": 42.7,
+    "p_holm": 1.0,
+    "sig": false,
+    "verdict": "replicated"
+   },
+   "B": {
+    "A": 25.3,
+    "B": 20.3,
+    "p_holm": 0.5195586240464312,
+    "sig": 0.0,
+    "verdict": "replicated"
+   }
+  },
+  {
+   "label": "P4",
+   "comparison": "TWO_WAY vs TWO_WAY_NOSELF",
+   "original": {
+    "A": 31.1,
+    "B": 31.7,
+    "p_holm": 1.0,
+    "sig": false
+   },
+   "A": {
+    "A": 48.3,
+    "B": 52.7,
+    "p_holm": 1.0,
+    "sig": false,
+    "verdict": "replicated"
+   },
+   "B": {
+    "A": 31.0,
+    "B": 47.7,
+    "p_holm": 0.00020134700502262912,
+    "sig": 1.0,
+    "verdict": "NEW: significant"
+   }
+  },
+  {
+   "label": "P3a",
+   "comparison": "TWO_WAY vs TWO_WAY_SCRAMBLED",
+   "original": {
+    "A": 31.1,
+    "B": 33.9,
+    "p_holm": 1.0,
+    "sig": false
+   },
+   "A": {
+    "A": 48.3,
+    "B": 49.3,
+    "p_holm": 1.0,
+    "sig": false,
+    "verdict": "replicated"
+   },
+   "B": {
+    "A": 31.0,
+    "B": 34.0,
+    "p_holm": 0.9713273798711121,
+    "sig": 0.0,
+    "verdict": "replicated"
+   }
+  },
+  {
+   "label": "P3b",
+   "comparison": "TWO_WAY vs TWO_WAY_DELAYED",
+   "original": {
+    "A": 31.1,
+    "B": 32.8,
+    "p_holm": 1.0,
+    "sig": false
+   },
+   "A": {
+    "A": 48.3,
+    "B": 48.3,
+    "p_holm": 1.0,
+    "sig": false,
+    "verdict": "replicated"
+   },
+   "B": {
+    "A": 31.0,
+    "B": 31.3,
+    "p_holm": 1.0,
+    "sig": false,
+    "verdict": "replicated"
+   }
+  },
+  {
+   "label": "self-model alone",
+   "comparison": "SOLO vs SOLO_NOSELF",
+   "original": {
+    "A": 20.0,
+    "B": 23.3,
+    "p_holm": 1.0,
+    "sig": false
+   },
+   "A": {
+    "A": 42.7,
+    "B": 44.7,
+    "p_holm": 1.0,
+    "sig": false,
+    "verdict": "replicated"
+   },
+   "B": {
+    "A": 20.3,
+    "B": 36.3,
+    "p_holm": 0.0001130852882540382,
+    "sig": 1.0,
+    "verdict": "NEW: significant"
+   }
+  }
+ ]
+}

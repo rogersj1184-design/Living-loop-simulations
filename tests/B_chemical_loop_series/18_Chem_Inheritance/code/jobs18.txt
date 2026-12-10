@@ -1,0 +1,13 @@
+--seed 18001 --conds USE,SHUFFLED --out ../raw18_main_a.npz
+--seed 18001 --conds PLAIN,NONE --out ../raw18_main_b.npz
+--seed 18001 --conds GENETIC,USE-NOSEL --out ../raw18_main_c.npz
+--seed 18001 --conds USE-NOLOOP,GENETIC-NOLOOP --out ../raw18_main_d.npz
+--seed 18002 --conds USE,SHUFFLED --out ../raw18_rep_a.npz
+--seed 18002 --conds PLAIN,NONE --out ../raw18_rep_b.npz
+--seed 18002 --conds GENETIC,USE-NOSEL --out ../raw18_rep_c.npz
+--seed 18002 --conds USE-NOLOOP,GENETIC-NOLOOP --out ../raw18_rep_d.npz
+--seed 18003 --g 2000 --eta 0.02 --delta 0.015 --conds USE,PLAIN --out ../raw18_slow_a.npz
+--seed 18003 --g 2000 --eta 0.02 --delta 0.015 --conds NONE,GENETIC --out ../raw18_slow_b.npz
+--seed 18003 --g 2000 --eta 0.02 --delta 0.015 --conds USE-NOSEL --out ../raw18_slow_c.npz
+--seed 18001 --g 600 --dt 0.0625 --conds USE,NONE --out ../raw18_fine_a.npz
+--seed 18001 --g 600 --dt 0.0625 --conds GENETIC,USE-NOLOOP --out ../raw18_fine_b.npz

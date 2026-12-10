@@ -1,0 +1,65 @@
+TEST 29 EVOLUTION OF CARE, NEW BRAINS (N = 12 adults, 30 generations, Test 20 model)
+
+######## BRAIN A  (replicates: EVOLVE 2, S1 2, NONKIN 2, DRIFT 2)
+Established threshold = max(0.20, DRIFT 95th pct 0.311) = 0.311
+EVOLVE  final mean K: median 0.146, mean 0.146, 10-90% [0.066, 0.226] | established 0/2 (0.0%, Wilson [0.0, 65.8]) | extinct 0
+S1      final mean K: median 0.076, mean 0.076, 10-90% [0.076, 0.076] | established 0/2 (0.0%, Wilson [0.0, 65.8]) | extinct 0
+NONKIN  final mean K: median 0.131, mean 0.131, 10-90% [0.098, 0.163] | established 0/2 (0.0%, Wilson [0.0, 65.8]) | extinct 0
+DRIFT   final mean K: median 0.255, mean 0.255, 10-90% [0.205, 0.305] | established 1/2 (50.0%, Wilson [9.5, 90.5]) | extinct 0
+== PRIMARY (Holm over 6)
+established EVOLVE vs DRIFT (Fisher)       p=1 Holm=1  prediction supported: False
+established EVOLVE vs S1 (Fisher)          p=1 Holm=1  prediction supported: False
+established EVOLVE vs NONKIN (Fisher)      p=1 Holm=1  prediction supported: False
+final K EVOLVE vs DRIFT (Mann-Whitney)     p=0.667 Holm=1  prediction supported: False
+final K EVOLVE vs S1 (Mann-Whitney)        p=1 Holm=1  prediction supported: False
+final K EVOLVE vs NONKIN (Mann-Whitney)    p=1 Holm=1  prediction supported: False
+== SECONDARY (Holm over 4)
+final K S1 vs DRIFT (MWU)                        p=0.333 Holm=1
+final K NONKIN vs DRIFT (MWU)                    p=0.333 Holm=1
+EVOLVE maturation gens 1-5 vs 26-30 (Wilcoxon)   p=1 Holm=1
+selection differential EVOLVE vs DRIFT (MWU)     p=nan Holm=1
+   selection differential (mean K of survivors - mean K of adults, per generation, replicate mean): EVOLVE None, DRIFT None
+== DESCRIPTIVE original-size check (replicates 0-11 only, threshold 0.311): established EVOLVE 0/2, S1 0/2, NONKIN 0/2, DRIFT 1/2
+   established EVOLVE vs DRIFT (Fisher)       p=1 Holm=1
+   established EVOLVE vs S1 (Fisher)          p=1 Holm=1
+   established EVOLVE vs NONKIN (Fisher)      p=1 Holm=1
+   final K EVOLVE vs DRIFT (Mann-Whitney)     p=0.667 Holm=1
+   final K EVOLVE vs S1 (Mann-Whitney)        p=1 Holm=1
+   final K EVOLVE vs NONKIN (Mann-Whitney)    p=1 Holm=1
+== Descriptive (pooled over replicates; families not independent across generations)
+EVOLVE  infant maturation gens 1-5 75.0% [66.6, 81.9] -> gens 26-30 74.2% [65.7, 81.2] | adult survival gens 26-30 89.2% | survivors/gen (late) 19.6 of 24 | gives 45 (needy 45, 100%), failed 0
+S1      infant maturation gens 1-5 91.7% [85.3, 95.4] -> gens 26-30 91.7% [85.3, 95.4] | adult survival gens 26-30 89.2% | survivors/gen (late) 21.7 of 24 | gives 23 (needy 23, 100%), failed 0
+NONKIN  infant maturation gens 1-5 75.8% [67.4, 82.6] -> gens 26-30 79.2% [71.1, 85.5] | adult survival gens 26-30 88.3% | survivors/gen (late) 20.1 of 24 | gives 108 (needy 108, 100%), failed 0
+DRIFT   infant maturation gens 1-5 75.0% [66.6, 81.9] -> gens 26-30 70.0% [61.3, 77.5] | adult survival gens 26-30 87.5% | survivors/gen (late) 18.9 of 24 | gives 3 (needy 3, 100%), failed 0
+
+######## BRAIN B  (replicates: EVOLVE 2, S1 2, NONKIN 2, DRIFT 2)
+Established threshold = max(0.20, DRIFT 95th pct 0.176) = 0.200
+EVOLVE  final mean K: median 0.363, mean 0.363, 10-90% [0.348, 0.377] | established 2/2 (100.0%, Wilson [34.2, 100.0]) | extinct 0
+S1      final mean K: median 0.314, mean 0.314, 10-90% [0.184, 0.444] | established 1/2 (50.0%, Wilson [9.5, 90.5]) | extinct 0
+NONKIN  final mean K: median 0.096, mean 0.096, 10-90% [0.065, 0.126] | established 0/2 (0.0%, Wilson [0.0, 65.8]) | extinct 0
+DRIFT   final mean K: median 0.145, mean 0.145, 10-90% [0.118, 0.172] | established 0/2 (0.0%, Wilson [0.0, 65.8]) | extinct 0
+== PRIMARY (Holm over 6)
+established EVOLVE vs DRIFT (Fisher)       p=0.333 Holm=1  prediction supported: False
+established EVOLVE vs S1 (Fisher)          p=1 Holm=1  prediction supported: False
+established EVOLVE vs NONKIN (Fisher)      p=0.333 Holm=1  prediction supported: False
+final K EVOLVE vs DRIFT (Mann-Whitney)     p=0.333 Holm=1  prediction supported: False
+final K EVOLVE vs S1 (Mann-Whitney)        p=1 Holm=1  prediction supported: False
+final K EVOLVE vs NONKIN (Mann-Whitney)    p=0.333 Holm=1  prediction supported: False
+== SECONDARY (Holm over 4)
+final K S1 vs DRIFT (MWU)                        p=0.667 Holm=1
+final K NONKIN vs DRIFT (MWU)                    p=0.667 Holm=1
+EVOLVE maturation gens 1-5 vs 26-30 (Wilcoxon)   p=0.5 Holm=1
+selection differential EVOLVE vs DRIFT (MWU)     p=nan Holm=1
+   selection differential (mean K of survivors - mean K of adults, per generation, replicate mean): EVOLVE None, DRIFT None
+== DESCRIPTIVE original-size check (replicates 0-11 only, threshold 0.200): established EVOLVE 2/2, S1 1/2, NONKIN 0/2, DRIFT 0/2
+   established EVOLVE vs DRIFT (Fisher)       p=0.333 Holm=1
+   established EVOLVE vs S1 (Fisher)          p=1 Holm=1
+   established EVOLVE vs NONKIN (Fisher)      p=0.333 Holm=1
+   final K EVOLVE vs DRIFT (Mann-Whitney)     p=0.333 Holm=1
+   final K EVOLVE vs S1 (Mann-Whitney)        p=1 Holm=1
+   final K EVOLVE vs NONKIN (Mann-Whitney)    p=0.333 Holm=1
+== Descriptive (pooled over replicates; families not independent across generations)
+EVOLVE  infant maturation gens 1-5 33.3% [25.5, 42.2] -> gens 26-30 65.8% [57.0, 73.7] | adult survival gens 26-30 87.5% | survivors/gen (late) 18.4 of 24 | gives 1865 (needy 1865, 100%), failed 0
+S1      infant maturation gens 1-5 90.0% [83.3, 94.2] -> gens 26-30 91.7% [85.3, 95.4] | adult survival gens 26-30 88.3% | survivors/gen (late) 21.6 of 24 | gives 26 (needy 26, 100%), failed 0
+NONKIN  infant maturation gens 1-5 34.2% [26.3, 43.0] -> gens 26-30 38.3% [30.1, 47.3] | adult survival gens 26-30 80.0% | survivors/gen (late) 14.2 of 24 | gives 805 (needy 805, 100%), failed 0
+DRIFT   infant maturation gens 1-5 32.5% [24.8, 41.3] -> gens 26-30 28.3% [21.0, 37.0] | adult survival gens 26-30 82.5% | survivors/gen (late) 13.3 of 24 | gives 479 (needy 479, 100%), failed 0

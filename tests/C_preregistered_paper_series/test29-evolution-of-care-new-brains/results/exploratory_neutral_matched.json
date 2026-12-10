@@ -1,0 +1,85 @@
+{
+ "note": "EXPLORATORY (written after seeing the confirmatory results; not pre-registered).\nWhy it was written: S1 (healthy newborns, almost no help given) ended with K as high as EVOLVE for Brain B, and above\nDRIFT. In the Test 20 model the child's gene is |K + Normal(0, 0.05)| (reflected at 0), so every surviving newborn\nadds an upward nudge to K, while surviving adults carry no mutation. Conditions with more surviving newborns therefore\ndrift K upward faster even with no selection on K at all.\nCheck: for every replicate population, simulate a NEUTRAL population that has exactly the same number of surviving\nadults and surviving newborns in every generation as the real one, but picks who survives at random (K has no effect).\nThe excess = observed final mean K - mean neutral final K (400 neutral runs per replicate) estimates selection on K\nbeyond this mutation-input effect. Tests: excess vs 0 (Wilcoxon signed-rank) and EVOLVE vs each control (MWU).",
+ "results": {
+  "A EVOLVE": {
+   "neutral_mean": 0.15075091062646395,
+   "observed_mean": 0.14720125230744885,
+   "excess_mean": -0.003549658319015124,
+   "excess_median": -0.01687014258065897,
+   "p_excess_vs_0": 0.7333984375
+  },
+  "A S1": {
+   "neutral_mean": 0.15473047106998705,
+   "observed_mean": 0.2248588542318051,
+   "excess_mean": 0.07012838316181803,
+   "excess_median": 0.08319966809076242,
+   "p_excess_vs_0": 0.1513671875
+  },
+  "A NONKIN": {
+   "neutral_mean": 0.153251169967562,
+   "observed_mean": 0.1507714340980331,
+   "excess_mean": -0.0024797358695288914,
+   "excess_median": -0.016357087331481973,
+   "p_excess_vs_0": 0.5693359375
+  },
+  "A DRIFT": {
+   "neutral_mean": 0.1491090981417346,
+   "observed_mean": 0.15461099067052747,
+   "excess_mean": 0.0055018925287929,
+   "excess_median": -0.024057514453113396,
+   "p_excess_vs_0": 0.90966796875
+  },
+  "A excess EVOLVE vs DRIFT": {
+   "p": 0.6650055421020291,
+   "p_holm": 1.0
+  },
+  "A excess EVOLVE vs S1": {
+   "p": 0.21449380778351745,
+   "p_holm": 0.6434814233505524
+  },
+  "A excess EVOLVE vs NONKIN": {
+   "p": 1.0,
+   "p_holm": 1.0
+  },
+  "B EVOLVE": {
+   "neutral_mean": 0.1191686519489671,
+   "observed_mean": 0.1859229606623895,
+   "excess_mean": 0.06675430871342244,
+   "excess_median": 0.06929753239121536,
+   "p_excess_vs_0": 0.0014574769884347916
+  },
+  "B S1": {
+   "neutral_mean": 0.15724859731873303,
+   "observed_mean": 0.185767830039858,
+   "excess_mean": 0.02851923272112498,
+   "excess_median": 0.02182180688414677,
+   "p_excess_vs_0": 0.38037109375
+  },
+  "B NONKIN": {
+   "neutral_mean": 0.1149990649827504,
+   "observed_mean": 0.1096531283539495,
+   "excess_mean": -0.005345936628800916,
+   "excess_median": -0.01610921654305769,
+   "p_excess_vs_0": 0.4521643426269293
+  },
+  "B DRIFT": {
+   "neutral_mean": 0.11020533186186449,
+   "observed_mean": 0.09912728075343386,
+   "excess_mean": -0.011078051108430631,
+   "excess_median": -0.03211066780788359,
+   "p_excess_vs_0": 0.07324407435953617
+  },
+  "B excess EVOLVE vs DRIFT": {
+   "p": 0.002754848212054646,
+   "p_holm": 0.008264544636163938
+  },
+  "B excess EVOLVE vs S1": {
+   "p": 0.29644544662551164,
+   "p_holm": 0.29644544662551164
+  },
+  "B excess EVOLVE vs NONKIN": {
+   "p": 0.005569938587360544,
+   "p_holm": 0.011139877174721088
+  }
+ }
+}

@@ -1,0 +1,106 @@
+TEST 27 WE-LOOP WITH NEW BRAINS (changing world seeds 27001-27300, n=300 pairs per arm; static world seeds 27001-27150)
+
+== Brain A - PRIMARY: pair survival, changing world
+P1               TWO_WAY            145/300  48.3% [42.7, 54.0]   vs SOLO               128/300  42.7% [37.2, 48.3]   p=0.19 Holm=1
+P2               ONE_WAY            142/300  47.3% [41.8, 53.0]   vs SOLO               128/300  42.7% [37.2, 48.3]   p=0.286 Holm=1
+P4               TWO_WAY            145/300  48.3% [42.7, 54.0]   vs TWO_WAY_NOSELF     158/300  52.7% [47.0, 58.2]   p=0.327 Holm=1
+P3a              TWO_WAY            145/300  48.3% [42.7, 54.0]   vs TWO_WAY_SCRAMBLED  148/300  49.3% [43.7, 55.0]   p=0.87 Holm=1
+P3b              TWO_WAY            145/300  48.3% [42.7, 54.0]   vs TWO_WAY_DELAYED    145/300  48.3% [42.7, 54.0]   p=1 Holm=1
+self-model alone SOLO               128/300  42.7% [37.2, 48.3]   vs SOLO_NOSELF        134/300  44.7% [39.1, 50.3]   p=0.681 Holm=1
+
+== Brain A - SECONDARY: individual survival, changing world (approx.)
+P1               TWO_WAY            392/600  65.3% [61.4, 69.0]   vs SOLO               377/600  62.8% [58.9, 66.6]   p=0.4 Holm=1
+P2               ONE_WAY            391/600  65.2% [61.3, 68.9]   vs SOLO               377/600  62.8% [58.9, 66.6]   p=0.434 Holm=1
+P4               TWO_WAY            392/600  65.3% [61.4, 69.0]   vs TWO_WAY_NOSELF     424/600  70.7% [66.9, 74.2]   p=0.055 Holm=0.33
+P3a              TWO_WAY            392/600  65.3% [61.4, 69.0]   vs TWO_WAY_SCRAMBLED  397/600  66.2% [62.3, 69.8]   p=0.808 Holm=1
+P3b              TWO_WAY            392/600  65.3% [61.4, 69.0]   vs TWO_WAY_DELAYED    392/600  65.3% [61.4, 69.0]   p=1 Holm=1
+self-model alone SOLO               377/600  62.8% [58.9, 66.6]   vs SOLO_NOSELF        398/600  66.3% [62.5, 70.0]   p=0.227 Holm=1
+
+== Brain A - SECONDARY: pair survival, static world
+P1               TWO_WAY            137/150  91.3% [85.7, 94.9]   vs SOLO               132/150  88.0% [81.8, 92.3]   p=0.449 Holm=1
+P2               ONE_WAY            135/150  90.0% [84.2, 93.8]   vs SOLO               132/150  88.0% [81.8, 92.3]   p=0.713 Holm=1
+P4               TWO_WAY            137/150  91.3% [85.7, 94.9]   vs TWO_WAY_NOSELF     134/150  89.3% [83.4, 93.3]   p=0.697 Holm=1
+P3a              TWO_WAY            137/150  91.3% [85.7, 94.9]   vs TWO_WAY_SCRAMBLED  137/150  91.3% [85.7, 94.9]   p=1 Holm=1
+P3b              TWO_WAY            137/150  91.3% [85.7, 94.9]   vs TWO_WAY_DELAYED    137/150  91.3% [85.7, 94.9]   p=1 Holm=1
+self-model alone SOLO               132/150  88.0% [81.8, 92.3]   vs SOLO_NOSELF        131/150  87.3% [81.1, 91.7]   p=1 Holm=1
+
+== Brain A - SECONDARY: pairs with >=1 successful give, changing world
+                 TWO_WAY              0/300   0.0% [0.0, 1.3]     vs TWO_WAY_SCRAMBLED  130/300  43.3% [37.8, 49.0]   p=2.12e-47 Holm=8.48e-47
+                 TWO_WAY              0/300   0.0% [0.0, 1.3]     vs TWO_WAY_DELAYED      1/300   0.3% [0.1, 1.9]     p=1 Holm=1
+                 TWO_WAY              0/300   0.0% [0.0, 1.3]     vs TWO_WAY_NOSELF       0/300   0.0% [0.0, 1.3]     p=1 Holm=1
+                 ONE_WAY              0/300   0.0% [0.0, 1.3]     vs TWO_WAY              0/300   0.0% [0.0, 1.3]     p=1 Holm=1
+
+== Brain A - descriptive (changing world unless noted)
+survivable SOLO               pair 128/300  42.7% [37.2, 48.3]   indiv  62.8% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 0
+survivable SOLO_NOSELF        pair 134/300  44.7% [39.1, 50.3]   indiv  66.3% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 0
+survivable ONE_WAY            pair 142/300  47.3% [41.8, 53.0]   indiv  65.2% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 301
+survivable TWO_WAY            pair 145/300  48.3% [42.7, 54.0]   indiv  65.3% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 585
+survivable TWO_WAY_NOSELF     pair 158/300  52.7% [47.0, 58.2]   indiv  70.7% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 4 (closer 4), partner-food eats 604
+survivable TWO_WAY_SCRAMBLED  pair 148/300  49.3% [43.7, 55.0]   indiv  66.2% | gives 230 (needy 0, failed 52), pairs w/ give 130, help-moves 5070 (closer 815), partner-food eats 599
+survivable TWO_WAY_DELAYED    pair 145/300  48.3% [42.7, 54.0]   indiv  65.3% | gives 1 (needy 0, failed 0), pairs w/ give 1, help-moves 0 (closer 0), partner-food eats 584
+hard       SOLO               pair 132/150  88.0% [81.8, 92.3]   indiv  93.3% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 0
+hard       SOLO_NOSELF        pair 131/150  87.3% [81.1, 91.7]   indiv  93.0% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 0
+hard       ONE_WAY            pair 135/150  90.0% [84.2, 93.8]   indiv  94.3% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 60
+hard       TWO_WAY            pair 137/150  91.3% [85.7, 94.9]   indiv  95.0% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 121
+hard       TWO_WAY_NOSELF     pair 134/150  89.3% [83.4, 93.3]   indiv  94.0% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 127
+hard       TWO_WAY_SCRAMBLED  pair 137/150  91.3% [85.7, 94.9]   indiv  95.0% | gives 41 (needy 0, failed 22), pairs w/ give 28, help-moves 1100 (closer 201), partner-food eats 121
+hard       TWO_WAY_DELAYED    pair 137/150  91.3% [85.7, 94.9]   indiv  95.0% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 121
+ONE_WAY includer A 199/300 vs non-includer B 192/300  Fisher p=0.607
+Self-model interaction: -2.3 pts [-10.0, +5.0]
+
+== Brain B - PRIMARY: pair survival, changing world
+P1               TWO_WAY             93/300  31.0% [26.0, 36.4]   vs SOLO                61/300  20.3% [16.2, 25.2]   p=0.00368 Holm=0.0147
+P2               ONE_WAY             76/300  25.3% [20.7, 30.5]   vs SOLO                61/300  20.3% [16.2, 25.2]   p=0.173 Holm=0.52
+P4               TWO_WAY             93/300  31.0% [26.0, 36.4]   vs TWO_WAY_NOSELF     143/300  47.7% [42.1, 53.3]   p=4.03e-05 Holm=0.000201
+P3a              TWO_WAY             93/300  31.0% [26.0, 36.4]   vs TWO_WAY_SCRAMBLED  102/300  34.0% [28.9, 39.5]   p=0.486 Holm=0.971
+P3b              TWO_WAY             93/300  31.0% [26.0, 36.4]   vs TWO_WAY_DELAYED     94/300  31.3% [26.3, 36.8]   p=1 Holm=1
+self-model alone SOLO                61/300  20.3% [16.2, 25.2]   vs SOLO_NOSELF        109/300  36.3% [31.1, 41.9]   p=1.88e-05 Holm=0.000113
+
+== Brain B - SECONDARY: individual survival, changing world (approx.)
+P1               TWO_WAY            281/600  46.8% [42.9, 50.8]   vs SOLO               247/600  41.2% [37.3, 45.1]   p=0.0549 Holm=0.22
+P2               ONE_WAY            271/600  45.2% [41.2, 49.2]   vs SOLO               247/600  41.2% [37.3, 45.1]   p=0.18 Holm=0.36
+P4               TWO_WAY            281/600  46.8% [42.9, 50.8]   vs TWO_WAY_NOSELF     384/600  64.0% [60.1, 67.7]   p=2.87e-09 Holm=1.72e-08
+P3a              TWO_WAY            281/600  46.8% [42.9, 50.8]   vs TWO_WAY_SCRAMBLED  312/600  52.0% [48.0, 56.0]   p=0.0832 Holm=0.25
+P3b              TWO_WAY            281/600  46.8% [42.9, 50.8]   vs TWO_WAY_DELAYED    283/600  47.2% [43.2, 51.2]   p=0.954 Holm=0.954
+self-model alone SOLO               247/600  41.2% [37.3, 45.1]   vs SOLO_NOSELF        348/600  58.0% [54.0, 61.9]   p=7.17e-09 Holm=3.59e-08
+
+== Brain B - SECONDARY: pair survival, static world
+P1               TWO_WAY            126/150  84.0% [77.3, 89.0]   vs SOLO               118/150  78.7% [71.4, 84.5]   p=0.3 Holm=1
+P2               ONE_WAY            123/150  82.0% [75.1, 87.3]   vs SOLO               118/150  78.7% [71.4, 84.5]   p=0.561 Holm=1
+P4               TWO_WAY            126/150  84.0% [77.3, 89.0]   vs TWO_WAY_NOSELF     138/150  92.0% [86.5, 95.4]   p=0.0495 Holm=0.26
+P3a              TWO_WAY            126/150  84.0% [77.3, 89.0]   vs TWO_WAY_SCRAMBLED  124/150  82.7% [75.8, 87.9]   p=0.877 Holm=1
+P3b              TWO_WAY            126/150  84.0% [77.3, 89.0]   vs TWO_WAY_DELAYED    126/150  84.0% [77.3, 89.0]   p=1 Holm=1
+self-model alone SOLO               118/150  78.7% [71.4, 84.5]   vs SOLO_NOSELF        132/150  88.0% [81.8, 92.3]   p=0.0433 Holm=0.26
+
+== Brain B - SECONDARY: pairs with >=1 successful give, changing world
+                 TWO_WAY              5/300   1.7% [0.7, 3.8]     vs TWO_WAY_SCRAMBLED   69/300  23.0% [18.6, 28.1]   p=3.92e-17 Holm=1.57e-16
+                 TWO_WAY              5/300   1.7% [0.7, 3.8]     vs TWO_WAY_DELAYED      2/300   0.7% [0.2, 2.4]     p=0.45 Holm=0.901
+                 TWO_WAY              5/300   1.7% [0.7, 3.8]     vs TWO_WAY_NOSELF       1/300   0.3% [0.1, 1.9]     p=0.216 Holm=0.649
+                 ONE_WAY              7/300   2.3% [1.1, 4.7]     vs TWO_WAY              5/300   1.7% [0.7, 3.8]     p=0.772 Holm=0.901
+
+== Brain B - descriptive (changing world unless noted)
+survivable SOLO               pair  61/300  20.3% [16.2, 25.2]   indiv  41.2% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 0
+survivable SOLO_NOSELF        pair 109/300  36.3% [31.1, 41.9]   indiv  58.0% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 0
+survivable ONE_WAY            pair  76/300  25.3% [20.7, 30.5]   indiv  45.2% | gives 23 (needy 23, failed 0), pairs w/ give 7, help-moves 147 (closer 143), partner-food eats 733
+survivable TWO_WAY            pair  93/300  31.0% [26.0, 36.4]   indiv  46.8% | gives 9 (needy 9, failed 0), pairs w/ give 5, help-moves 85 (closer 85), partner-food eats 1465
+survivable TWO_WAY_NOSELF     pair 143/300  47.7% [42.1, 53.3]   indiv  64.0% | gives 2 (needy 2, failed 0), pairs w/ give 1, help-moves 18 (closer 17), partner-food eats 1082
+survivable TWO_WAY_SCRAMBLED  pair 102/300  34.0% [28.9, 39.5]   indiv  52.0% | gives 88 (needy 0, failed 744), pairs w/ give 69, help-moves 17547 (closer 9740), partner-food eats 1478
+survivable TWO_WAY_DELAYED    pair  94/300  31.3% [26.3, 36.8]   indiv  47.2% | gives 2 (needy 0, failed 11), pairs w/ give 2, help-moves 32 (closer 24), partner-food eats 1451
+hard       SOLO               pair 118/150  78.7% [71.4, 84.5]   indiv  88.7% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 0
+hard       SOLO_NOSELF        pair 132/150  88.0% [81.8, 92.3]   indiv  94.0% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 0
+hard       ONE_WAY            pair 123/150  82.0% [75.1, 87.3]   indiv  90.7% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 151
+hard       TWO_WAY            pair 126/150  84.0% [77.3, 89.0]   indiv  91.7% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 310
+hard       TWO_WAY_NOSELF     pair 138/150  92.0% [86.5, 95.4]   indiv  96.0% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 295
+hard       TWO_WAY_SCRAMBLED  pair 124/150  82.7% [75.8, 87.9]   indiv  91.0% | gives 18 (needy 0, failed 188), pairs w/ give 16, help-moves 4001 (closer 2415), partner-food eats 311
+hard       TWO_WAY_DELAYED    pair 126/150  84.0% [77.3, 89.0]   indiv  91.7% | gives 0 (needy 0, failed 0), pairs w/ give 0, help-moves 0 (closer 0), partner-food eats 310
+ONE_WAY includer A 152/300 vs non-includer B 119/300  Fisher p=0.00861
+Self-model interaction: -0.7 pts [-9.7, +8.7]
+
+== REPLICATION vs Test 18 (primary family, pair survival, changing world)
+Hypothesis       Comparison                       Original (T18)                 Brain A                            Brain B                           
+P1               TWO_WAY vs SOLO                  31.1 vs 20.0, Holm 0.13 n.s.   48.3 vs 42.7, Holm 1 -> replicated 31.0 vs 20.3, Holm 0.015 -> NEW: significant
+P2               ONE_WAY vs SOLO                  27.8 vs 20.0, Holm 0.54 n.s.   47.3 vs 42.7, Holm 1 -> replicated 25.3 vs 20.3, Holm 0.52 -> replicated
+P4               TWO_WAY vs TWO_WAY_NOSELF        31.1 vs 31.7, Holm 1 n.s.      48.3 vs 52.7, Holm 1 -> replicated 31.0 vs 47.7, Holm 0.0002 -> NEW: significant
+P3a              TWO_WAY vs TWO_WAY_SCRAMBLED     31.1 vs 33.9, Holm 1 n.s.      48.3 vs 49.3, Holm 1 -> replicated 31.0 vs 34.0, Holm 0.97 -> replicated
+P3b              TWO_WAY vs TWO_WAY_DELAYED       31.1 vs 32.8, Holm 1 n.s.      48.3 vs 48.3, Holm 1 -> replicated 31.0 vs 31.3, Holm 1 -> replicated
+self-model alone SOLO vs SOLO_NOSELF              20.0 vs 23.3, Holm 1 n.s.      42.7 vs 44.7, Holm 1 -> replicated 20.3 vs 36.3, Holm 0.00011 -> NEW: significant

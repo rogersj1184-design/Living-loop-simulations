@@ -1,0 +1,723 @@
+{
+ "families": {
+  "A_primary": {
+   "full": {
+    "k": 138,
+    "n": 240,
+    "pct": 57.5,
+    "lo": 51.17599333670208,
+    "hi": 63.587697864174544,
+    "life": 611.7958333333333
+   },
+   "rows": [
+    {
+     "cond": "OPEN",
+     "pillar": "Closed loop",
+     "k": 32,
+     "n": 240,
+     "pct": 13.333333333333334,
+     "lo": 9.605375830035264,
+     "hi": 18.216578299012383,
+     "life": 322.48333333333335,
+     "p": 7.381884060696716e-25,
+     "p_holm": 6.643695654627045e-24,
+     "effect": "lower",
+     "vs_original": "replicated",
+     "diff_pts": -44.166666666666664
+    },
+    {
+     "cond": "NO_ENERGY_SENSE",
+     "pillar": "Energy sense",
+     "k": 116,
+     "n": 240,
+     "pct": 48.333333333333336,
+     "lo": 42.08729137473168,
+     "hi": 54.63188835840684,
+     "life": 579.5125,
+     "p": 0.054705894813839064,
+     "p_holm": 0.3829412636968734,
+     "effect": "none",
+     "vs_original": "NOT replicated",
+     "diff_pts": -9.166666666666664
+    },
+    {
+     "cond": "NO_MEMORY",
+     "pillar": "Place memory",
+     "k": 36,
+     "n": 240,
+     "pct": 15.0,
+     "lo": 11.035827900640918,
+     "hi": 20.0669464952682,
+     "life": 376.1958333333333,
+     "p": 9.454205748602657e-23,
+     "p_holm": 7.563364598882126e-22,
+     "effect": "lower",
+     "vs_original": "replicated",
+     "diff_pts": -42.5
+    },
+    {
+     "cond": "NO_DAMAGE_SENSE",
+     "pillar": "Damage sense",
+     "k": 133,
+     "n": 240,
+     "pct": 55.416666666666664,
+     "lo": 49.0919533721299,
+     "hi": 61.57071249516988,
+     "life": 613.8166666666667,
+     "p": 0.7127442229497314,
+     "p_holm": 1.0,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -2.0833333333333357
+    },
+    {
+     "cond": "NO_PREDICT",
+     "pillar": "Prediction",
+     "k": 138,
+     "n": 240,
+     "pct": 57.5,
+     "lo": 51.17599333670208,
+     "hi": 63.587697864174544,
+     "life": 629.675,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": 0.0
+    },
+    {
+     "cond": "NO_SELF",
+     "pillar": "Self-model",
+     "k": 118,
+     "n": 240,
+     "pct": 49.166666666666664,
+     "lo": 42.904921868186044,
+     "hi": 55.45466799838322,
+     "life": 582.5666666666667,
+     "p": 0.08204532072921734,
+     "p_holm": 0.4922719243753041,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -8.333333333333336
+    },
+    {
+     "cond": "NO_FEEL",
+     "pillar": "Feelings",
+     "k": 135,
+     "n": 240,
+     "pct": 56.25,
+     "lo": 49.924250699979,
+     "hi": 62.37882530075151,
+     "life": 605.9166666666666,
+     "p": 0.8537850829992484,
+     "p_holm": 1.0,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -1.25
+    },
+    {
+     "cond": "NO_REPLAY",
+     "pillar": "Sleep replay",
+     "k": 124,
+     "n": 240,
+     "pct": 51.666666666666664,
+     "lo": 45.36811164159315,
+     "hi": 57.912708625268316,
+     "life": 601.3708333333333,
+     "p": 0.2333253442850333,
+     "p_holm": 1.0,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -5.833333333333336
+    },
+    {
+     "cond": "NO_REPAIR",
+     "pillar": "Repair rule",
+     "k": 141,
+     "n": 240,
+     "pct": 58.75,
+     "lo": 52.431729097061776,
+     "hi": 64.79257730396095,
+     "life": 618.4916666666667,
+     "p": 0.8532301274044656,
+     "p_holm": 1.0,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": 1.25
+    }
+   ]
+  },
+  "A_secondary": {
+   "full": {
+    "k": 138,
+    "n": 240,
+    "pct": 57.5,
+    "lo": 51.17599333670208,
+    "hi": 63.587697864174544,
+    "life": 611.7958333333333
+   },
+   "rows": [
+    {
+     "cond": "OPEN",
+     "pillar": "Closed loop",
+     "k": 51,
+     "n": 240,
+     "pct": 21.25,
+     "lo": 16.548476475374233,
+     "hi": 26.857373921265403,
+     "life": 366.94166666666666,
+     "p": 3.7200983728453466e-16,
+     "p_holm": 3.348088535560812e-15,
+     "effect": "lower",
+     "vs_original": "replicated",
+     "diff_pts": -36.25
+    },
+    {
+     "cond": "NO_ENERGY_SENSE",
+     "pillar": "Energy sense",
+     "k": 140,
+     "n": 240,
+     "pct": 58.333333333333336,
+     "lo": 52.012703950886085,
+     "hi": 64.39139738342128,
+     "life": 631.0791666666667,
+     "p": 0.9263520352567214,
+     "p_holm": 1.0,
+     "effect": "none",
+     "vs_original": "NOT replicated",
+     "diff_pts": 0.8333333333333357
+    },
+    {
+     "cond": "NO_MEMORY",
+     "pillar": "Place memory",
+     "k": 53,
+     "n": 240,
+     "pct": 22.083333333333332,
+     "lo": 17.298136786408815,
+     "hi": 27.74812374366155,
+     "life": 392.1625,
+     "p": 2.0876822919110554e-15,
+     "p_holm": 1.6701458335288443e-14,
+     "effect": "lower",
+     "vs_original": "replicated",
+     "diff_pts": -35.41666666666667
+    },
+    {
+     "cond": "NO_DAMAGE_SENSE",
+     "pillar": "Damage sense",
+     "k": 150,
+     "n": 240,
+     "pct": 62.5,
+     "lo": 56.22343547480164,
+     "hi": 68.3827165266594,
+     "life": 654.15,
+     "p": 0.30542369387856266,
+     "p_holm": 1.0,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": 5.0
+    },
+    {
+     "cond": "NO_PREDICT",
+     "pillar": "Prediction",
+     "k": 118,
+     "n": 240,
+     "pct": 49.166666666666664,
+     "lo": 42.904921868186044,
+     "hi": 55.45466799838322,
+     "life": 581.1916666666667,
+     "p": 0.08204532072921734,
+     "p_holm": 0.5743172451045214,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -8.333333333333336
+    },
+    {
+     "cond": "NO_SELF",
+     "pillar": "Self-model",
+     "k": 154,
+     "n": 240,
+     "pct": 64.16666666666667,
+     "lo": 57.92078863275102,
+     "hi": 69.96618363557148,
+     "life": 668.0083333333333,
+     "p": 0.16064576728628602,
+     "p_holm": 0.9638746037177162,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": 6.666666666666671
+    },
+    {
+     "cond": "NO_FEEL",
+     "pillar": "Feelings",
+     "k": 143,
+     "n": 240,
+     "pct": 59.583333333333336,
+     "lo": 53.271128768095785,
+     "hi": 65.59358776635766,
+     "life": 633.3,
+     "p": 0.7109855007526733,
+     "p_holm": 1.0,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": 2.0833333333333357
+    },
+    {
+     "cond": "NO_REPLAY",
+     "pillar": "Sleep replay",
+     "k": 144,
+     "n": 240,
+     "pct": 60.0,
+     "lo": 53.69150750381051,
+     "hi": 65.99341409735831,
+     "life": 626.45,
+     "p": 0.6429939862663653,
+     "p_holm": 1.0,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": 2.5
+    },
+    {
+     "cond": "NO_REPAIR",
+     "pillar": "Repair rule",
+     "k": 141,
+     "n": 240,
+     "pct": 58.75,
+     "lo": 52.431729097061776,
+     "hi": 64.79257730396095,
+     "life": 613.4875,
+     "p": 0.8532301274044656,
+     "p_holm": 1.0,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": 1.25
+    }
+   ]
+  },
+  "B_primary": {
+   "full": {
+    "k": 123,
+    "n": 240,
+    "pct": 51.25,
+    "lo": 44.956507145436056,
+    "hi": 57.504108054710024,
+    "life": 623.7125
+   },
+   "rows": [
+    {
+     "cond": "OPEN",
+     "pillar": "Closed loop",
+     "k": 15,
+     "n": 240,
+     "pct": 6.25,
+     "lo": 3.823811719647034,
+     "hi": 10.054656275239363,
+     "life": 264.9125,
+     "p": 9.726906828778785e-30,
+     "p_holm": 6.808834780145149e-29,
+     "effect": "lower",
+     "vs_original": "replicated",
+     "diff_pts": -45.0
+    },
+    {
+     "cond": "NO_ENERGY_SENSE",
+     "pillar": "Energy sense",
+     "k": 0,
+     "n": 240,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.5753919941558816,
+     "life": 45.82083333333333,
+     "p": 9.382855361470794e-47,
+     "p_holm": 8.444569825323714e-46,
+     "effect": "lower",
+     "vs_original": "replicated",
+     "diff_pts": -51.25
+    },
+    {
+     "cond": "NO_MEMORY",
+     "pillar": "Place memory",
+     "k": 0,
+     "n": 240,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.5753919941558816,
+     "life": 102.57083333333334,
+     "p": 9.382855361470794e-47,
+     "p_holm": 8.444569825323714e-46,
+     "effect": "lower",
+     "vs_original": "replicated",
+     "diff_pts": -51.25
+    },
+    {
+     "cond": "NO_DAMAGE_SENSE",
+     "pillar": "Damage sense",
+     "k": 114,
+     "n": 240,
+     "pct": 47.5,
+     "lo": 41.271379613455125,
+     "hi": 53.807389986252666,
+     "life": 602.2666666666667,
+     "p": 0.46521132730015785,
+     "p_holm": 0.7224427436879165,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -3.75
+    },
+    {
+     "cond": "NO_PREDICT",
+     "pillar": "Prediction",
+     "k": 95,
+     "n": 240,
+     "pct": 39.583333333333336,
+     "lo": 33.60721516827564,
+     "hi": 45.887658163840165,
+     "life": 590.2125,
+     "p": 0.013232300931765927,
+     "p_holm": 0.07939380559059556,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -11.666666666666664
+    },
+    {
+     "cond": "NO_SELF",
+     "pillar": "Self-model",
+     "k": 145,
+     "n": 240,
+     "pct": 60.416666666666664,
+     "lo": 54.11234183615983,
+     "hi": 66.39278483172436,
+     "life": 640.3791666666667,
+     "p": 0.05346181361391211,
+     "p_holm": 0.21384725445564845,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": 9.166666666666664
+    },
+    {
+     "cond": "NO_FEEL",
+     "pillar": "Feelings",
+     "k": 112,
+     "n": 240,
+     "pct": 46.666666666666664,
+     "lo": 40.45719011951403,
+     "hi": 52.981169346763025,
+     "life": 603.1125,
+     "p": 0.36122137184395825,
+     "p_holm": 0.7224427436879165,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -4.583333333333336
+    },
+    {
+     "cond": "NO_REPLAY",
+     "pillar": "Sleep replay",
+     "k": 99,
+     "n": 240,
+     "pct": 41.25,
+     "lo": 35.20742269603904,
+     "hi": 47.56827090293823,
+     "life": 577.8125,
+     "p": 0.03513355003957301,
+     "p_holm": 0.17566775019786507,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -10.0
+    },
+    {
+     "cond": "NO_REPAIR",
+     "pillar": "Repair rule",
+     "k": 108,
+     "n": 240,
+     "pct": 45.0,
+     "lo": 38.83399926724591,
+     "hi": 51.323539932169695,
+     "life": 604.0791666666667,
+     "p": 0.2008767747512081,
+     "p_holm": 0.6026303242536243,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -6.25
+    }
+   ]
+  },
+  "B_secondary": {
+   "full": {
+    "k": 123,
+    "n": 240,
+    "pct": 51.25,
+    "lo": 44.956507145436056,
+    "hi": 57.504108054710024,
+    "life": 623.7125
+   },
+   "rows": [
+    {
+     "cond": "OPEN",
+     "pillar": "Closed loop",
+     "k": 0,
+     "n": 240,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.5753919941558816,
+     "life": 49.3875,
+     "p": 9.382855361470794e-47,
+     "p_holm": 8.444569825323714e-46,
+     "effect": "lower",
+     "vs_original": "replicated",
+     "diff_pts": -51.25
+    },
+    {
+     "cond": "NO_ENERGY_SENSE",
+     "pillar": "Energy sense",
+     "k": 0,
+     "n": 240,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.5753919941558816,
+     "life": 52.61666666666667,
+     "p": 9.382855361470794e-47,
+     "p_holm": 8.444569825323714e-46,
+     "effect": "lower",
+     "vs_original": "replicated",
+     "diff_pts": -51.25
+    },
+    {
+     "cond": "NO_MEMORY",
+     "pillar": "Place memory",
+     "k": 0,
+     "n": 240,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.5753919941558816,
+     "life": 60.925,
+     "p": 9.382855361470794e-47,
+     "p_holm": 8.444569825323714e-46,
+     "effect": "lower",
+     "vs_original": "replicated",
+     "diff_pts": -51.25
+    },
+    {
+     "cond": "NO_DAMAGE_SENSE",
+     "pillar": "Damage sense",
+     "k": 99,
+     "n": 240,
+     "pct": 41.25,
+     "lo": 35.20742269603904,
+     "hi": 47.56827090293823,
+     "life": 606.1208333333333,
+     "p": 0.03513355003957301,
+     "p_holm": 0.17566775019786507,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -10.0
+    },
+    {
+     "cond": "NO_PREDICT",
+     "pillar": "Prediction",
+     "k": 105,
+     "n": 240,
+     "pct": 43.75,
+     "lo": 37.621174699248485,
+     "hi": 50.075749300021,
+     "life": 591.775,
+     "p": 0.12013526386554636,
+     "p_holm": 0.2992455921885704,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -7.5
+    },
+    {
+     "cond": "NO_SELF",
+     "pillar": "Self-model",
+     "k": 0,
+     "n": 240,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.5753919941558816,
+     "life": 46.3875,
+     "p": 9.382855361470794e-47,
+     "p_holm": 8.444569825323714e-46,
+     "effect": "lower",
+     "vs_original": "NEW EFFECT (removal hurts)",
+     "diff_pts": -51.25
+    },
+    {
+     "cond": "NO_FEEL",
+     "pillar": "Feelings",
+     "k": 100,
+     "n": 240,
+     "pct": 41.666666666666664,
+     "lo": 35.60860261657873,
+     "hi": 47.98729604911392,
+     "life": 595.8791666666667,
+     "p": 0.04396120723401732,
+     "p_holm": 0.1758448289360693,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -9.583333333333336
+    },
+    {
+     "cond": "NO_REPLAY",
+     "pillar": "Sleep replay",
+     "k": 104,
+     "n": 240,
+     "pct": 43.333333333333336,
+     "lo": 37.21777620400387,
+     "hi": 49.65894272855025,
+     "life": 592.9375,
+     "p": 0.09974853072952347,
+     "p_holm": 0.2992455921885704,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": -7.916666666666664
+    },
+    {
+     "cond": "NO_REPAIR",
+     "pillar": "Repair rule",
+     "k": 128,
+     "n": 240,
+     "pct": 53.333333333333336,
+     "lo": 47.018830653236975,
+     "hi": 59.54280988048597,
+     "life": 620.3416666666667,
+     "p": 0.7147560643788805,
+     "p_holm": 0.7147560643788805,
+     "effect": "none",
+     "vs_original": "replicated",
+     "diff_pts": 2.0833333333333357
+    }
+   ]
+  }
+ },
+ "original": {
+  "OPEN": {
+   "k": 1,
+   "n": 180,
+   "pct": 0.6,
+   "ci": [
+    0.1,
+    3.1
+   ],
+   "p": 2.8249478083490326e-20,
+   "p_holm": 1.9774634658443229e-19,
+   "essential": true
+  },
+  "NO_ENERGY_SENSE": {
+   "k": 0,
+   "n": 180,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    2.1
+   ],
+   "p": 7.347132543969382e-22,
+   "p_holm": 7.347132543969382e-21,
+   "essential": true
+  },
+  "NO_MEMORY": {
+   "k": 0,
+   "n": 180,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    2.1
+   ],
+   "p": 7.347132543969382e-22,
+   "p_holm": 7.347132543969382e-21,
+   "essential": true
+  },
+  "NO_DAMAGE_SENSE": {
+   "k": 65,
+   "n": 180,
+   "pct": 36.1,
+   "ci": [
+    29.5,
+    43.4
+   ],
+   "p": 0.8254588730177201,
+   "p_holm": 1.0,
+   "essential": false
+  },
+  "NO_PREDICT": {
+   "k": 70,
+   "n": 180,
+   "pct": 38.9,
+   "ci": [
+    32.1,
+    46.2
+   ],
+   "p": 0.44398165653923055,
+   "p_holm": 1.0,
+   "essential": false
+  },
+  "NO_SELF": {
+   "k": 65,
+   "n": 180,
+   "pct": 36.1,
+   "ci": [
+    29.5,
+    43.4
+   ],
+   "p": 0.8254588730177201,
+   "p_holm": 1.0,
+   "essential": false
+  },
+  "NO_FEEL": {
+   "k": 67,
+   "n": 180,
+   "pct": 37.2,
+   "ci": [
+    30.5,
+    44.5
+   ],
+   "p": 0.660270539580089,
+   "p_holm": 1.0,
+   "essential": false
+  },
+  "NO_REPLAY": {
+   "k": 60,
+   "n": 180,
+   "pct": 33.3,
+   "ci": [
+    26.9,
+    40.5
+   ],
+   "p": 0.9113704829258115,
+   "p_holm": 1.0,
+   "essential": false
+  },
+  "NO_REPAIR": {
+   "k": 74,
+   "n": 180,
+   "pct": 41.1,
+   "ci": [
+    34.2,
+    48.4
+   ],
+   "p": 0.2317276873923599,
+   "p_holm": 1.0,
+   "essential": false
+  },
+  "FULL": {
+   "k": 62,
+   "n": 180,
+   "pct": 34.4,
+   "ci": [
+    27.9,
+    41.6
+   ]
+  }
+ },
+ "reactive": {
+  "k": 39,
+  "n": 240,
+  "pct": 16.25,
+  "lo": 12.120922353602243,
+  "hi": 21.442467242452977,
+  "life": 350.53333333333336
+ },
+ "prediction_confirmed": {
+  "A": false,
+  "B": true
+ }
+}

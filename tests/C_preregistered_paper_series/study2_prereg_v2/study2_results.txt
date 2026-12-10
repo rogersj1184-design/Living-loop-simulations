@@ -1,0 +1,89 @@
+== DESCRIPTIVE
+survivable FULL      Scout     22/ 60   500.4±277.5 womb 60 cells 69.5 {'battery': 38, 'survived': 22}
+survivable FULL      Guardian  21/ 60   521.0±271.8 womb 59 cells 56.6 {'battery': 39, 'survived': 21}
+survivable FULL      Buddy     19/ 60   487.1±270.4 womb 60 cells 42.1 {'battery': 41, 'survived': 19}
+survivable FULL      pooled    62/180   502.9±273.6 womb 179 cells 56.1 {'battery': 118, 'survived': 62}
+survivable NO_FEEL   Scout     16/ 60   450.5±267.5 womb 60 cells 63.1 {'battery': 44, 'survived': 16}
+survivable NO_FEEL   Guardian  22/ 60   474.4±286.8 womb 59 cells 50.7 {'battery': 38, 'survived': 22}
+survivable NO_FEEL   Buddy     19/ 60   508.3±272.3 womb 59 cells 42.4 {'survived': 19, 'battery': 41}
+survivable NO_FEEL   pooled    57/180   477.7±276.7 womb 178 cells 52.1 {'battery': 123, 'survived': 57}
+survivable NO_HUNGER Scout     17/ 60   443.1±283.8 womb 60 cells 65.0 {'survived': 17, 'battery': 43}
+survivable NO_HUNGER Guardian   7/ 60   372.5±258.6 womb 57 cells 48.0 {'battery': 53, 'survived': 7}
+survivable NO_HUNGER Buddy      6/ 60   321.1±243.4 womb 59 cells 37.5 {'battery': 54, 'survived': 6}
+survivable NO_HUNGER pooled    30/180   378.9±267.2 womb 176 cells 50.2 {'survived': 30, 'battery': 150}
+survivable NO_LEARN  Scout     12/ 60   377.0±286.1 womb 56 cells 36.9 {'battery': 48, 'survived': 12}
+survivable NO_LEARN  Guardian   9/ 60   347.8±270.7 womb 58 cells 31.6 {'battery': 51, 'survived': 9}
+survivable NO_LEARN  Buddy     11/ 60   337.2±269.1 womb 57 cells 30.1 {'battery': 49, 'survived': 11}
+survivable NO_LEARN  pooled    32/180   354.0±275.9 womb 171 cells 32.9 {'battery': 148, 'survived': 32}
+survivable NO_MEMORY Scout      0/ 60   118.2± 94.3 womb 42 cells 32.2 {'battery': 59, 'temperature': 1}
+survivable NO_MEMORY Guardian   0/ 60   187.1±157.3 womb 50 cells 33.9 {'battery': 60}
+survivable NO_MEMORY Buddy      0/ 60   107.0± 82.4 womb 43 cells 25.1 {'battery': 60}
+survivable NO_MEMORY pooled     0/180   137.4±121.4 womb 135 cells 30.4 {'battery': 179, 'temperature': 1}
+survivable NO_PRUNE  Scout     23/ 60   527.0±283.8 womb 60 cells 68.7 {'survived': 23, 'battery': 37}
+survivable NO_PRUNE  Guardian  24/ 60   510.9±283.4 womb 59 cells 53.9 {'survived': 24, 'battery': 36}
+survivable NO_PRUNE  Buddy     22/ 60   524.5±266.3 womb 60 cells 42.3 {'battery': 38, 'survived': 22}
+survivable NO_PRUNE  pooled    69/180   520.8±278.1 womb 179 cells 55.0 {'survived': 69, 'battery': 111}
+survivable NO_REPLAY Scout     21/ 60   507.0±266.0 womb 60 cells 69.2 {'battery': 39, 'survived': 21}
+survivable NO_REPLAY Guardian  23/ 60   538.1±269.0 womb 59 cells 58.8 {'battery': 37, 'survived': 23}
+survivable NO_REPLAY Buddy     21/ 60   458.1±300.6 womb 60 cells 43.5 {'battery': 39, 'survived': 21}
+survivable NO_REPLAY pooled    65/180   501.1±280.9 womb 179 cells 57.1 {'battery': 115, 'survived': 65}
+survivable NO_SELF   Scout     16/ 60   441.3±276.9 womb 59 cells 63.2 {'battery': 44, 'survived': 16}
+survivable NO_SELF   Guardian  23/ 60   530.5±270.1 womb 59 cells 54.5 {'battery': 37, 'survived': 23}
+survivable NO_SELF   Buddy     14/ 60   440.6±270.3 womb 59 cells 40.2 {'battery': 46, 'survived': 14}
+survivable NO_SELF   pooled    53/180   470.8±275.7 womb 177 cells 52.6 {'battery': 127, 'survived': 53}
+survivable OPEN      Scout      0/ 60   162.2±140.9 womb 42 cells 26.8 {'battery': 60}
+survivable OPEN      Guardian   0/ 60   208.6±180.9 womb 52 cells 24.6 {'battery': 60}
+survivable OPEN      Buddy      0/ 60   155.3±123.8 womb 41 cells 26.6 {'battery': 60}
+survivable OPEN      pooled     0/180   175.4±152.3 womb 135 cells 26.0 {'battery': 180}
+survivable QLEARN    -          0/ 60    67.0± 11.4 womb 1 cells 15.2 {'battery': 59, 'damage': 1}
+survivable RANDOM    -          0/ 60    65.5± 18.0 womb 0 cells 18.3 {'battery': 58, 'temperature': 1, 'damage': 1}
+survivable REACTIVE  -          8/ 60   332.6±261.4 womb 57 cells 28.0 {'battery': 52, 'survived': 8}
+hard       FULL      Scout     55/ 60   737.2±208.4 womb 60 cells 77.8 {'survived': 55, 'battery': 5}
+hard       FULL      Guardian  57/ 60   762.2±164.5 womb 59 cells 54.5 {'survived': 57, 'battery': 3}
+hard       FULL      Buddy     52/ 60   699.4±256.4 womb 60 cells 40.7 {'survived': 52, 'battery': 8}
+hard       FULL      pooled   164/180   733.0±214.7 womb 179 cells 57.7 {'survived': 164, 'battery': 16}
+hard       OPEN      Scout      4/ 60   211.5±231.6 womb 42 cells 29.6 {'battery': 56, 'survived': 4}
+hard       OPEN      Guardian   8/ 60   247.4±276.0 womb 52 cells 21.0 {'battery': 52, 'survived': 8}
+hard       OPEN      Buddy      9/ 60   247.2±272.5 womb 41 cells 27.7 {'battery': 51, 'survived': 9}
+hard       OPEN      pooled    21/180   235.4±261.4 womb 135 cells 26.1 {'battery': 159, 'survived': 21}
+== CONFIRMATORY (Fisher, Holm over 12)
+survivable FULL vs NO_LEARN    62/180 vs  32/180 p=0.000465 holm=0.00279 holds=True contra=False
+survivable FULL vs NO_MEMORY   62/180 vs   0/180 p=7.35e-22 holm=8.08e-21 holds=True contra=False
+survivable FULL vs NO_REPLAY   62/180 vs  65/180 p=0.825 holm=1 holds=False contra=False
+survivable FULL vs NO_PRUNE    62/180 vs  69/180 p=0.511 holm=1 holds=False contra=False
+survivable FULL vs NO_FEEL     62/180 vs  57/180 p=0.654 holm=1 holds=False contra=False
+survivable FULL vs NO_SELF     62/180 vs  53/180 p=0.366 holm=1 holds=False contra=False
+survivable FULL vs NO_HUNGER   62/180 vs  30/180 p=0.000162 holm=0.00113 holds=True contra=False
+survivable FULL vs OPEN        62/180 vs   0/180 p=7.35e-22 holm=8.08e-21 holds=True contra=False
+hard       FULL vs OPEN       164/180 vs  21/180 p=9.19e-58 holm=1.1e-56 holds=True contra=False
+survivable FULL vs RANDOM      62/180 vs    0/60 p=9.19e-10 holm=8.27e-09 holds=True contra=False
+survivable FULL vs REACTIVE    62/180 vs    8/60 p=0.00169 holm=0.00846 holds=True contra=False
+survivable FULL vs QLEARN      62/180 vs    0/60 p=9.19e-10 holm=8.27e-09 holds=True contra=False
+== SECONDARY (MWU, Holm over 27)
+survivable Scout    FULL vs OPEN       surv 22 vs 0   pF=4.48e-08 d= +338.3 cliff=+0.59 p=2.37e-08 holm=4.75e-07
+survivable Scout    FULL vs NO_LEARN   surv 22 vs 12  pF=0.0674 d= +123.4 cliff=+0.24 p=0.0213 holm=0.299
+survivable Scout    FULL vs NO_MEMORY  surv 22 vs 0   pF=4.48e-08 d= +382.2 cliff=+0.73 p=4.72e-12 holm=1.13e-10
+survivable Scout    FULL vs NO_REPLAY  surv 22 vs 21  pF=1 d=   -6.6 cliff=-0.01 p=0.957 holm=1
+survivable Scout    FULL vs NO_PRUNE   surv 22 vs 23  pF=1 d=  -26.5 cliff=-0.04 p=0.734 holm=1
+survivable Scout    FULL vs NO_FEEL    surv 22 vs 16  pF=0.327 d=  +50.0 cliff=+0.11 p=0.286 holm=1
+survivable Scout    FULL vs NO_SELF    surv 22 vs 16  pF=0.327 d=  +59.1 cliff=+0.11 p=0.294 holm=1
+survivable Scout    FULL vs NO_HUNGER  surv 22 vs 17  pF=0.436 d=  +57.3 cliff=+0.13 p=0.225 holm=1
+hard       Scout    FULL vs OPEN       surv 55 vs 4   pF=5.64e-23 d= +525.7 cliff=+0.78 p=5.02e-15 holm=1.31e-13
+survivable Guardian FULL vs OPEN       surv 21 vs 0   pF=1.14e-07 d= +312.4 cliff=+0.57 p=8.39e-08 holm=1.59e-06
+survivable Guardian FULL vs NO_LEARN   surv 21 vs 9   pF=0.0195 d= +173.2 cliff=+0.32 p=0.00265 holm=0.045
+survivable Guardian FULL vs NO_MEMORY  surv 21 vs 0   pF=1.14e-07 d= +333.9 cliff=+0.65 p=5.58e-10 holm=1.23e-08
+survivable Guardian FULL vs NO_REPLAY  surv 21 vs 23  pF=0.85 d=  -17.1 cliff=-0.04 p=0.722 holm=1
+survivable Guardian FULL vs NO_PRUNE   surv 21 vs 24  pF=0.706 d=  +10.1 cliff=+0.01 p=0.903 holm=1
+survivable Guardian FULL vs NO_FEEL    surv 21 vs 22  pF=1 d=  +46.7 cliff=+0.07 p=0.522 holm=1
+survivable Guardian FULL vs NO_SELF    surv 21 vs 23  pF=0.85 d=   -9.5 cliff=-0.04 p=0.669 holm=1
+survivable Guardian FULL vs NO_HUNGER  surv 21 vs 7   pF=0.00447 d= +148.5 cliff=+0.31 p=0.00306 holm=0.049
+hard       Guardian FULL vs OPEN       surv 57 vs 8   pF=2.76e-21 d= +514.8 cliff=+0.77 p=1.54e-15 holm=4.17e-14
+survivable Buddy    FULL vs OPEN       surv 19 vs 0   pF=7.01e-07 d= +331.8 cliff=+0.64 p=1.56e-09 holm=3.27e-08
+survivable Buddy    FULL vs NO_LEARN   surv 19 vs 11  pF=0.139 d= +149.9 cliff=+0.31 p=0.00312 holm=0.049
+survivable Buddy    FULL vs NO_MEMORY  surv 19 vs 0   pF=7.01e-07 d= +380.1 cliff=+0.78 p=1.72e-13 holm=4.31e-12
+survivable Buddy    FULL vs NO_REPLAY  surv 19 vs 21  pF=0.847 d=  +29.0 cliff=+0.06 p=0.585 holm=1
+survivable Buddy    FULL vs NO_PRUNE   surv 19 vs 22  pF=0.701 d=  -37.4 cliff=-0.08 p=0.47 holm=1
+survivable Buddy    FULL vs NO_FEEL    surv 19 vs 19  pF=1 d=  -21.2 cliff=-0.05 p=0.662 holm=1
+survivable Buddy    FULL vs NO_SELF    surv 19 vs 14  pF=0.414 d=  +46.5 cliff=+0.09 p=0.389 holm=1
+survivable Buddy    FULL vs NO_HUNGER  surv 19 vs 6   pF=0.00621 d= +166.0 cliff=+0.34 p=0.00142 holm=0.0255
+hard       Buddy    FULL vs OPEN       surv 52 vs 9   pF=8.17e-16 d= +452.2 cliff=+0.63 p=2.11e-10 holm=4.86e-09

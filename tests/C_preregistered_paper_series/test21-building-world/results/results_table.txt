@@ -1,0 +1,80 @@
+TEST 21 — building world (seeds 6001-6060 x 3 temperaments; REACTIVE 60 seeds)
+
+condition                        survival                 thriving comfort   life  builds(med/mean) mean shelter %life on shelter
+FULL              75/180  41.7% [34.7-49.0]  94/180  52.2% [45.0-59.4]   0.495    517      19/   20.7         0.81             5.4%
+NO_SELF           77/180  42.8% [35.8-50.1] 108/180  60.0% [52.7-66.9]   0.526    546      30/   29.2         1.16             8.5%
+NO_PREDICT        75/180  41.7% [34.7-49.0]  96/180  53.3% [46.1-60.5]   0.521    553      24/   23.2         0.78             5.3%
+NO_FEEL           63/180  35.0% [28.4-42.2]  95/180  52.8% [45.5-59.9]   0.507    523      19/   19.9         0.82             5.7%
+NO_DAMAGE_SENSE   63/180  35.0% [28.4-42.2]  77/180  42.8% [35.8-50.1]   0.449    492      18/   20.1         0.82             5.6%
+NO_REPLAY         73/180  40.6% [33.7-47.9]  99/180  55.0% [47.7-62.1]   0.507    541      23/   21.7         0.85             6.3%
+NO_REPAIR         72/180  40.0% [33.1-47.3]  90/180  50.0% [42.8-57.2]   0.489    523      21/   21.6         0.87             5.9%
+OPEN               1/180   0.6% [ 0.1- 3.1]   8/180   4.4% [ 2.3- 8.5]   0.131    147       2/    5.9         0.47             5.0%
+NO_MEMORY          0/180   0.0% [ 0.0- 2.1]   1/180   0.6% [ 0.1- 3.1]   0.112    136       1/    3.0         0.23             1.3%
+NO_ENERGY_SENSE    0/180   0.0% [ 0.0- 2.1]   1/180   0.6% [ 0.1- 3.1]   0.072     94       4/    5.4         0.56             4.9%
+NO_BODY_SENSE      0/180   0.0% [ 0.0- 2.1]   1/180   0.6% [ 0.1- 3.1]   0.077    100       5/    5.8         0.59             4.9%
+FULL_NOBUILD      74/180  41.1% [34.2-48.4]  96/180  53.3% [46.1-60.5]   0.506    540       0/    0.0         0.00             0.0%
+REACTIVE          13/60  21.7% [13.1-33.6]  27/60  45.0% [33.1-57.5]   0.444    380       0/    0.0         0.00             0.0%
+
+Per temperament (survival % / thriving % / mean builds)
+FULL             Scout: 40.0/53.3/ 15.8  Guardian: 51.7/60.0/ 25.4  Buddy: 33.3/43.3/ 20.8
+NO_SELF          Scout: 45.0/56.7/ 23.2  Guardian: 33.3/60.0/ 30.0  Buddy: 50.0/63.3/ 34.3
+NO_PREDICT       Scout: 36.7/46.7/ 16.8  Guardian: 38.3/55.0/ 25.0  Buddy: 50.0/58.3/ 27.8
+NO_FEEL          Scout: 31.7/46.7/ 14.8  Guardian: 33.3/55.0/ 21.8  Buddy: 40.0/56.7/ 23.2
+NO_DAMAGE_SENSE  Scout: 33.3/31.7/ 15.1  Guardian: 45.0/56.7/ 23.9  Buddy: 26.7/40.0/ 21.2
+NO_REPLAY        Scout: 38.3/46.7/ 16.1  Guardian: 45.0/65.0/ 26.4  Buddy: 38.3/53.3/ 22.7
+NO_REPAIR        Scout: 38.3/41.7/ 16.9  Guardian: 50.0/66.7/ 26.5  Buddy: 31.7/41.7/ 21.4
+OPEN             Scout:  0.0/ 0.0/  2.0  Guardian:  1.7/10.0/  9.2  Buddy:  0.0/ 3.3/  6.5
+NO_MEMORY        Scout:  0.0/ 0.0/  1.4  Guardian:  0.0/ 1.7/  4.9  Buddy:  0.0/ 0.0/  2.7
+NO_ENERGY_SENSE  Scout:  0.0/ 0.0/  2.4  Guardian:  0.0/ 1.7/  9.1  Buddy:  0.0/ 0.0/  4.8
+NO_BODY_SENSE    Scout:  0.0/ 0.0/  3.0  Guardian:  0.0/ 1.7/  9.2  Buddy:  0.0/ 0.0/  5.2
+FULL_NOBUILD     Scout: 36.7/50.0/  0.0  Guardian: 45.0/60.0/  0.0  Buddy: 41.7/50.0/  0.0
+
+== PRIMARY (Holm over 14)
+survived: FULL vs NO_SELF (Fisher)                   p=0.915  Holm=1  NO_SELF higher than FULL
+thriving: FULL vs NO_SELF (Fisher)                   p=0.167  Holm=1  NO_SELF higher than FULL
+survived: FULL vs NO_PREDICT (Fisher)                p=1  Holm=1  NO_PREDICT equal than FULL
+thriving: FULL vs NO_PREDICT (Fisher)                p=0.916  Holm=1  NO_PREDICT higher than FULL
+survived: FULL vs NO_FEEL (Fisher)                   p=0.233  Holm=1  NO_FEEL lower than FULL
+thriving: FULL vs NO_FEEL (Fisher)                   p=1  Holm=1  NO_FEEL higher than FULL
+survived: FULL vs NO_DAMAGE_SENSE (Fisher)           p=0.233  Holm=1  NO_DAMAGE_SENSE lower than FULL
+thriving: FULL vs NO_DAMAGE_SENSE (Fisher)           p=0.0911  Holm=1  NO_DAMAGE_SENSE lower than FULL
+survived: FULL vs NO_REPLAY (Fisher)                 p=0.915  Holm=1  NO_REPLAY lower than FULL
+thriving: FULL vs NO_REPLAY (Fisher)                 p=0.673  Holm=1  NO_REPLAY higher than FULL
+survived: FULL vs NO_REPAIR (Fisher)                 p=0.83  Holm=1  NO_REPAIR lower than FULL
+thriving: FULL vs NO_REPAIR (Fisher)                 p=0.752  Holm=1  NO_REPAIR lower than FULL
+survived: FULL vs FULL_NOBUILD (Fisher)              p=1  Holm=1  FULL_NOBUILD lower than FULL
+thriving: FULL vs FULL_NOBUILD (Fisher)              p=0.916  Holm=1  FULL_NOBUILD higher than FULL
+
+== SECONDARY (Holm over 13)
+comfort: FULL vs NO_SELF (MWU)                       p=0.272  Holm=1  NO_SELF higher than FULL
+comfort: FULL vs NO_PREDICT (MWU)                    p=0.445  Holm=1  NO_PREDICT higher than FULL
+comfort: FULL vs NO_FEEL (MWU)                       p=0.715  Holm=1  NO_FEEL higher than FULL
+comfort: FULL vs NO_DAMAGE_SENSE (MWU)               p=0.178  Holm=1  NO_DAMAGE_SENSE lower than FULL
+comfort: FULL vs NO_REPLAY (MWU)                     p=0.755  Holm=1  NO_REPLAY higher than FULL
+comfort: FULL vs NO_REPAIR (MWU)                     p=0.843  Holm=1  NO_REPAIR lower than FULL
+comfort: FULL vs FULL_NOBUILD (MWU)                  p=0.678  Holm=1  FULL_NOBUILD higher than FULL
+builds: FULL vs NO_SELF (MWU)                        p=7.88e-06  Holm=0.000102  NO_SELF higher than FULL  *
+builds: FULL vs NO_PREDICT (MWU)                     p=0.0799  Holm=0.959  NO_PREDICT higher than FULL
+builds: FULL vs NO_FEEL (MWU)                        p=0.767  Holm=1  NO_FEEL lower than FULL
+builds: FULL vs NO_DAMAGE_SENSE (MWU)                p=0.6  Holm=1  NO_DAMAGE_SENSE lower than FULL
+builds: FULL vs NO_REPLAY (MWU)                      p=0.355  Holm=1  NO_REPLAY higher than FULL
+builds: FULL vs NO_REPAIR (MWU)                      p=0.532  Holm=1  NO_REPAIR higher than FULL
+
+== REFERENCE (Holm over 5)
+survived: FULL vs OPEN (Fisher)                      p=1.37e-25  Holm=2.75e-25  OPEN lower than FULL  *
+survived: FULL vs NO_MEMORY (Fisher)                 p=2.84e-27  Holm=1.42e-26  NO_MEMORY lower than FULL  *
+survived: FULL vs NO_ENERGY_SENSE (Fisher)           p=2.84e-27  Holm=1.42e-26  NO_ENERGY_SENSE lower than FULL  *
+survived: FULL vs NO_BODY_SENSE (Fisher)             p=2.84e-27  Holm=1.42e-26  NO_BODY_SENSE lower than FULL  *
+survived: FULL vs REACTIVE (Fisher)                  p=0.0054  Holm=0.0054  REACTIVE lower than FULL  *
+
+== VERDICTS
+NO_SELF          no detectable effect
+NO_PREDICT       no detectable effect
+NO_FEEL          no detectable effect
+NO_DAMAGE_SENSE  no detectable effect
+NO_REPLAY        no detectable effect
+NO_REPAIR        no detectable effect
+
+Building used (pre-registered: FULL median builds >= 1 and >= 5% life on shelter): median 19.0, on shelter 5.4% -> YES
+
+EXPLORATORY (not pre-registered), FULL only: Spearman(on-shelter share, comfort) = 0.25 (p=0.000872); Spearman(builds, comfort) = 0.87 (p=5.92e-58)

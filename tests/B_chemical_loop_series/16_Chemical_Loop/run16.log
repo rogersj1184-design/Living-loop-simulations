@@ -1,0 +1,38 @@
+mild gain done 15s
+mild reliability done 29s
+mild delay done 43s
+mild coverage done 47s
+mild yoked L 0.000 alive 0.000
+mild fixed_mean L 0.000 alive 0.000
+mild ff_schedule L 0.000 alive 0.000
+mild fixed3 L 0.001 alive 0.002
+mild fixed_max L 0.552 alive 0.832
+mild open_none L 0.000 alive 0.000
+mild controls done 51s
+medium gain done 65s
+medium reliability done 80s
+medium delay done 94s
+medium coverage done 98s
+medium yoked L 0.000 alive 0.000
+medium fixed_mean L 0.000 alive 0.000
+medium ff_schedule L 0.000 alive 0.000
+medium fixed3 L 0.000 alive 0.000
+medium fixed_max L 0.121 alive 0.183
+medium open_none L 0.000 alive 0.000
+medium controls done 103s
+harsh gain done 116s
+harsh reliability done 131s
+harsh delay done 144s
+harsh coverage done 148s
+harsh yoked L 0.000 alive 0.000
+harsh fixed_mean L 0.000 alive 0.000
+harsh ff_schedule L 0.000 alive 0.000
+harsh fixed3 L 0.000 alive 0.000
+harsh fixed_max L 0.002 alive 0.002
+harsh open_none L 0.000 alive 0.000
+harsh controls done 152s
+partC heat 159s
+partC starve 165s
+partC poison 172s
+partC cold 178s
+total 178s

@@ -1,0 +1,16 @@
+mild gain 14s
+mild reliability 30s
+mild delay 44s
+mild fixed_max L 0.000 alive 0.000 flux 3.951
+mild fixed3 L 0.000 alive 0.000 flux 3.927
+medium gain 63s
+medium reliability 79s
+medium delay 93s
+medium fixed_max L 0.000 alive 0.000 flux 3.899
+medium fixed3 L 0.000 alive 0.000 flux 3.861
+harsh gain 113s
+harsh reliability 130s
+harsh delay 144s
+harsh fixed_max L 0.000 alive 0.000 flux 3.856
+harsh fixed3 L 0.000 alive 0.000 flux 3.785
+total 149s

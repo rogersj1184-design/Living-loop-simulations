@@ -1,0 +1,135 @@
+{
+ "seeds": [
+  3001,
+  3002,
+  3003,
+  3004,
+  3005,
+  3006,
+  3007,
+  3008,
+  3009,
+  3010,
+  3011,
+  3012,
+  3013,
+  3014,
+  3015,
+  3016,
+  3017,
+  3018,
+  3019,
+  3020,
+  3021,
+  3022,
+  3023,
+  3024,
+  3025,
+  3026,
+  3027,
+  3028,
+  3029,
+  3030,
+  3031,
+  3032,
+  3033,
+  3034,
+  3035,
+  3036,
+  3037,
+  3038,
+  3039,
+  3040,
+  3041,
+  3042,
+  3043,
+  3044,
+  3045,
+  3046,
+  3047,
+  3048,
+  3049,
+  3050,
+  3051,
+  3052,
+  3053,
+  3054,
+  3055,
+  3056,
+  3057,
+  3058,
+  3059,
+  3060
+ ],
+ "conditions": {
+  "SOLO": {
+   "A_includes": false,
+   "B_includes": false,
+   "sense": "live",
+   "self_model": true
+  },
+  "SOLO_NOSELF": {
+   "A_includes": false,
+   "B_includes": false,
+   "sense": "live",
+   "self_model": false
+  },
+  "ONE_WAY": {
+   "A_includes": true,
+   "B_includes": false,
+   "sense": "live",
+   "self_model": true
+  },
+  "TWO_WAY": {
+   "A_includes": true,
+   "B_includes": true,
+   "sense": "live",
+   "self_model": true
+  },
+  "TWO_WAY_NOSELF": {
+   "A_includes": true,
+   "B_includes": true,
+   "sense": "live",
+   "self_model": false
+  },
+  "TWO_WAY_SCRAMBLED": {
+   "A_includes": true,
+   "B_includes": true,
+   "sense": "scrambled",
+   "self_model": true
+  },
+  "TWO_WAY_DELAYED": {
+   "A_includes": true,
+   "B_includes": true,
+   "sense": "delayed",
+   "self_model": true
+  }
+ },
+ "profiles": {
+  "Scout": [
+   0.9,
+   0.2,
+   0.25
+  ],
+  "Guardian": [
+   0.2,
+   0.9,
+   0.25
+  ],
+  "Buddy": [
+   0.4,
+   0.4,
+   0.9
+  ]
+ },
+ "constants": {
+  "LOW": 0.25,
+  "HORIZON": 100,
+  "GIVE_COST": 0.1,
+  "GIVE_EFF": 0.8,
+  "V_RATE": 0.01,
+  "MAP_RANGE": 2,
+  "DELAY": 40
+ },
+ "rng": "life world rng(seed); creature A rng([seed,1]); B rng([seed,2]); scramble rng([seed,3])"
+}

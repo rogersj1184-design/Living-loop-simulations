@@ -1,0 +1,41 @@
+TEST 25 — hard world (seeds 10001-10150 x 3 temperaments; n = 450 per arm; 800-step life)
+
+world                       FULL surv           NO_SELF surv RD (pts)      RD 95% CI  Fisher p
+easy           130/450  28.9% [24.9-33.2] 108/450  24.0% [20.3-28.2]      4.9 [ -0.9, 10.6]     0.112
+hard            35/450   7.8% [ 5.6-10.6]   1/450   0.2% [ 0.0- 1.2]      7.6 [  5.2, 10.4]  5.62e-10
+hard_severe     27/450   6.0% [ 4.2- 8.6]   3/450   0.7% [ 0.2- 1.9]      5.3 [  3.1,  8.0]  6.12e-06
+hard_nobody     63/450  14.0% [11.1-17.5]   8/450   1.8% [ 0.9- 3.5]     12.2 [  8.9, 15.8]   1.7e-12
+hard_nolag      59/450  13.1% [10.3-16.5]  34/450   7.6% [ 5.5-10.4]      5.6 [  1.6,  9.6]    0.0083
+hard_noseason   49/450  10.9% [ 8.3-14.1]   3/450   0.7% [ 0.2- 1.9]     10.2 [  7.4, 13.5]  3.07e-12
+
+PRIMARY (hard world, Fisher two-sided, alpha 0.05): p = 5.621e-10; RD 7.6 pts, 95% CI [5.2, 10.4]  ->  CONFIRMED (self-model helps in the hard world)
+INTERACTION (logistic, easy vs hard; self_on x hard): beta = 3.383 (OR 29.46), z = 3.29, p = 0.0009967; difference-in-differences of risk differences = 2.7 pts, 95% CI [-3.6, 8.9]
+  descriptive: severe vs easy: beta = 2.001 (OR 7.39), z = 3.17, p = 0.001522; DiD 0.4 pts, CI [-5.8, 6.6]
+
+SECONDARY survival pairs (Holm over 5):
+  easy           RD   4.9 pts  raw p = 0.112  Holm = 0.112
+  hard_severe    RD   5.3 pts  raw p = 6.12e-06  Holm = 1.84e-05
+  hard_nobody    RD  12.2 pts  raw p = 1.7e-12  Holm = 8.49e-12
+  hard_nolag     RD   5.6 pts  raw p = 0.0083  Holm = 0.0166
+  hard_noseason  RD  10.2 pts  raw p = 3.07e-12  Holm = 1.23e-11
+
+DESCRIPTIVE in the hard world (uncorrected; FULL vs NO_SELF):
+  comfort fraction               FULL 0.287 vs NO_SELF 0.151   p = 1.64e-16
+  mean energy banked             FULL 1.386 vs NO_SELF 0.525   p = 1.19e-27
+  fraction of life on shelter    FULL 0.180 vs NO_SELF 0.173   p = 0.295
+  investment acts                FULL 51.978 vs NO_SELF 36.362   p = 0.000157
+  life steps                     FULL 301.880 vs NO_SELF 165.998   p = 3.63e-18
+  controller battery error       FULL 0.033 vs NO_SELF 0.204   p = 1.19e-148
+  winters survived               FULL 1.380 vs NO_SELF 0.642   p = 4.08e-20
+  HOLD plans adopted             FULL 0.847 vs NO_SELF 0.673   p = 1.48e-07
+  battery at 1st winter onset    FULL 0.792 vs NO_SELF 0.772   p = 0.801
+  reserve at 1st winter onset    FULL 2.186 vs NO_SELF 1.431   p = 8.66e-48
+  thriving: FULL 18.9% [15.5, 22.8] vs NO_SELF 3.8% [2.4, 6.0]; p = 2.65e-13
+
+Deaths by cause in the hard world: FULL: {'survived': 35, 'battery': 414, 'temperature': 1, 'damage': 0}; NO_SELF: {'survived': 1, 'battery': 447, 'temperature': 2, 'damage': 0}
+By temperament (hard, survival %): Scout: FULL 5.3 vs NO_SELF 0.0; Guardian: FULL 12.0 vs NO_SELF 0.7; Buddy: FULL 6.0 vs NO_SELF 0.0
+
+EXPLORATORY (not pre-registered; interaction vs easy for each ablated hard world, odds-ratio scale and risk-difference scale):
+  hard_nobody    OR 7.01, z = 4.74, p = 2.18e-06;  DiD 7.3 pts, CI [0.6, 14.0]
+  hard_nolag     OR 1.44, z = 1.32, p = 0.185;  DiD 0.7 pts, CI [-6.3, 7.7]
+  hard_noseason  OR 14.18, z = 4.29, p = 1.77e-05;  DiD 5.3 pts, CI [-1.1, 11.8]

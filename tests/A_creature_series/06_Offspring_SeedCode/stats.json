@@ -1,0 +1,1150 @@
+{
+ "tests": [
+  {
+   "family": "TRANSFER",
+   "label": "A vs B, gens 1-2: survival",
+   "metric": "survival",
+   "test": "Mann-Whitney (lineage means)",
+   "mean_1": 0.9791666666666666,
+   "mean_2": 0.7875,
+   "median_1": 1.0,
+   "median_2": 0.8125,
+   "diff": 0.19166666666666665,
+   "p_raw": 4.849944636949852e-05,
+   "n": 15,
+   "name_1": "A",
+   "name_2": "B",
+   "p_paired_sensitivity": 0.0014057202057531713,
+   "creature_counts_1": [
+    235,
+    5
+   ],
+   "creature_counts_2": [
+    189,
+    51
+   ],
+   "fisher_creature_level_p": 1.0073944313587837e-11,
+   "p_holm": 0.0005334939100644837
+  },
+  {
+   "family": "TRANSFER",
+   "label": "A vs B, gens 1-2: time-to-competence",
+   "metric": "time-to-competence",
+   "test": "Mann-Whitney (lineage means)",
+   "mean_1": 44.72083333333333,
+   "mean_2": 92.02083333333333,
+   "median_1": 41.5,
+   "median_2": 86.0625,
+   "diff": -47.3,
+   "p_raw": 0.0002617547195372892,
+   "n": 15,
+   "name_1": "A",
+   "name_2": "B",
+   "p_paired_sensitivity": 0.00030517578125,
+   "p_holm": 0.0023557924758356025
+  },
+  {
+   "family": "IMPROVEMENT",
+   "label": "A gen 4 vs gen 1: survival",
+   "metric": "survival",
+   "test": "Wilcoxon signed-rank (paired lineages)",
+   "mean_1": 0.9916666666666667,
+   "mean_2": 0.975,
+   "median_1": 1.0,
+   "median_2": 1.0,
+   "diff": 0.01666666666666672,
+   "p_raw": 0.15729920705028502,
+   "n": 15,
+   "name_1": "A gen4",
+   "name_2": "A gen1",
+   "p_holm": 0.7864960352514251
+  },
+  {
+   "family": "IMPROVEMENT",
+   "label": "A gen 4 vs gen 1: time-to-competence",
+   "metric": "time-to-competence",
+   "test": "Wilcoxon signed-rank (paired lineages)",
+   "mean_1": 40.86666666666667,
+   "mean_2": 44.59166666666667,
+   "median_1": 40.75,
+   "median_2": 39.75,
+   "diff": -3.7250000000000014,
+   "p_raw": 0.52447509765625,
+   "n": 15,
+   "name_1": "A gen4",
+   "name_2": "A gen1",
+   "p_holm": 1.0
+  },
+  {
+   "family": "IMPROVEMENT",
+   "label": "A offspring (gens 1-4) vs their parents: survival",
+   "metric": "survival",
+   "test": "Wilcoxon signed-rank (paired lineages)",
+   "mean_1": 0.9854166666666667,
+   "mean_2": 1.0,
+   "median_1": 1.0,
+   "median_2": 1.0,
+   "diff": -0.014583333333333282,
+   "p_raw": 0.019630657257290667,
+   "n": 15,
+   "name_1": "A offspring",
+   "name_2": "A parents",
+   "p_holm": 0.117783943543744
+  },
+  {
+   "family": "IMPROVEMENT",
+   "label": "A offspring (gens 1-4) vs their parents: time-to-competence",
+   "metric": "time-to-competence",
+   "test": "Wilcoxon signed-rank (paired lineages)",
+   "mean_1": 43.05,
+   "mean_2": 37.425,
+   "median_1": 41.84375,
+   "median_2": 37.75,
+   "diff": 5.625,
+   "p_raw": 0.00335693359375,
+   "n": 15,
+   "name_1": "A offspring",
+   "name_2": "A parents",
+   "p_holm": 0.02685546875
+  },
+  {
+   "family": "IMPROVEMENT",
+   "label": "A vs C, gens 5-6 (after shift): survival",
+   "metric": "survival",
+   "test": "Mann-Whitney (lineage means)",
+   "mean_1": 0.9291666666666667,
+   "mean_2": 0.9125,
+   "median_1": 1.0,
+   "median_2": 0.9375,
+   "diff": 0.01666666666666672,
+   "p_raw": 0.700445500143781,
+   "n": 15,
+   "name_1": "A",
+   "name_2": "C",
+   "p_paired_sensitivity": 0.7316005889599013,
+   "creature_counts_1": [
+    223,
+    17
+   ],
+   "creature_counts_2": [
+    219,
+    21
+   ],
+   "fisher_creature_level_p": 0.6125676946133292,
+   "p_holm": 1.0
+  },
+  {
+   "family": "IMPROVEMENT",
+   "label": "A vs C, gens 5-6 (after shift): time-to-competence",
+   "metric": "time-to-competence",
+   "test": "Mann-Whitney (lineage means)",
+   "mean_1": 55.141666666666666,
+   "mean_2": 60.729166666666664,
+   "median_1": 40.4375,
+   "median_2": 45.625,
+   "diff": -5.587499999999999,
+   "p_raw": 0.5202360544447003,
+   "n": 15,
+   "name_1": "A",
+   "name_2": "C",
+   "p_paired_sensitivity": 0.5614013671875,
+   "p_holm": 1.0
+  },
+  {
+   "family": "A_vs_D",
+   "label": "A vs D, gens 1-4 (before shift): survival",
+   "metric": "survival",
+   "test": "Mann-Whitney (lineage means)",
+   "mean_1": 0.9854166666666667,
+   "mean_2": 0.94375,
+   "median_1": 1.0,
+   "median_2": 0.9375,
+   "diff": 0.04166666666666674,
+   "p_raw": 0.011732817100429888,
+   "n": 15,
+   "name_1": "A",
+   "name_2": "D",
+   "p_paired_sensitivity": 0.014450912777533754,
+   "creature_counts_1": [
+    473,
+    7
+   ],
+   "creature_counts_2": [
+    453,
+    27
+   ],
+   "fisher_creature_level_p": 0.0006651856826688949,
+   "p_holm": 0.08212971970300921
+  },
+  {
+   "family": "A_vs_D",
+   "label": "A vs D, gens 1-4 (before shift): time-to-competence",
+   "metric": "time-to-competence",
+   "test": "Mann-Whitney (lineage means)",
+   "mean_1": 43.05,
+   "mean_2": 45.2,
+   "median_1": 41.84375,
+   "median_2": 44.25,
+   "diff": -2.1500000000000057,
+   "p_raw": 0.5897385933186072,
+   "n": 15,
+   "name_1": "A",
+   "name_2": "D",
+   "p_paired_sensitivity": 0.803955078125,
+   "p_holm": 1.0
+  },
+  {
+   "family": "A_vs_D",
+   "label": "A vs D, gens 5-6 (after shift): survival",
+   "metric": "survival",
+   "test": "Mann-Whitney (lineage means)",
+   "mean_1": 0.9291666666666667,
+   "mean_2": 0.16666666666666666,
+   "median_1": 1.0,
+   "median_2": 0.0,
+   "diff": 0.7625000000000001,
+   "p_raw": 6.663148674618449e-06,
+   "n": 15,
+   "name_1": "A",
+   "name_2": "D",
+   "p_paired_sensitivity": 0.000605204125698665,
+   "creature_counts_1": [
+    223,
+    17
+   ],
+   "creature_counts_2": [
+    40,
+    200
+   ],
+   "fisher_creature_level_p": 4.680386189038621e-71,
+   "p_holm": 7.99577840954214e-05
+  },
+  {
+   "family": "A_vs_D",
+   "label": "A vs D, gens 5-6 (after shift): time-to-competence",
+   "metric": "time-to-competence",
+   "test": "Mann-Whitney (lineage means)",
+   "mean_1": 55.141666666666666,
+   "mean_2": 160.65416666666667,
+   "median_1": 40.4375,
+   "median_2": 161.9375,
+   "diff": -105.5125,
+   "p_raw": 9.644244860572254e-05,
+   "n": 15,
+   "name_1": "A",
+   "name_2": "D",
+   "p_paired_sensitivity": 6.103515625e-05,
+   "p_holm": 0.0009644244860572254
+  }
+ ],
+ "exploratory": [
+  {
+   "label": "E vs B gens 1-2 survival",
+   "mean_1": 0.8291666666666667,
+   "mean_2": 0.7875,
+   "p_raw": 0.28329050581954995,
+   "test": "mw"
+  },
+  {
+   "label": "A vs E gens 1-2 survival",
+   "mean_1": 0.9791666666666666,
+   "mean_2": 0.8291666666666667,
+   "p_raw": 0.0005047137953852593,
+   "test": "mw"
+  },
+  {
+   "label": "A vs E gens 5-6 survival",
+   "mean_1": 0.9291666666666667,
+   "mean_2": 0.8,
+   "p_raw": 0.09306425047100612,
+   "test": "mw"
+  },
+  {
+   "label": "A vs B gens 5-6 survival",
+   "mean_1": 0.9291666666666667,
+   "mean_2": 0.7,
+   "p_raw": 0.005470640551549178,
+   "test": "mw"
+  },
+  {
+   "label": "A vs B gens 1-4 survival",
+   "mean_1": 0.9854166666666667,
+   "mean_2": 0.79375,
+   "p_raw": 5.7683299572301024e-05,
+   "test": "mw"
+  },
+  {
+   "label": "C vs B gens 1-2 survival",
+   "mean_1": 1.0,
+   "mean_2": 0.7875,
+   "p_raw": 2.456356768820322e-06,
+   "test": "mw"
+  },
+  {
+   "label": "A vs C gens 1-4 survival",
+   "mean_1": 0.9854166666666667,
+   "mean_2": 1.0,
+   "p_raw": 0.007966948168774505,
+   "test": "mw"
+  },
+  {
+   "label": "A vs C gens 7-8 survival",
+   "mean_1": 0.9791666666666666,
+   "mean_2": 1.0,
+   "p_raw": 0.017491599749621257,
+   "test": "mw"
+  },
+  {
+   "label": "A gen 8 vs gen 4 survival (paired)",
+   "mean_1": 0.975,
+   "mean_2": 0.9916666666666667,
+   "p_raw": 0.31731050786291415,
+   "test": "wil"
+  },
+  {
+   "label": "A gen 5 vs gen 4 survival (shift drop, paired)",
+   "mean_1": 0.8666666666666667,
+   "mean_2": 0.9916666666666667,
+   "p_raw": 0.03300625766123253,
+   "test": "wil"
+  },
+  {
+   "label": "B gen 4 vs gen 1 survival (paired)",
+   "mean_1": 0.8,
+   "mean_2": 0.75,
+   "p_raw": 0.31327766284519865,
+   "test": "wil"
+  },
+  {
+   "label": "E vs B gens 1-2 TTC",
+   "mean_1": 81.35416666666667,
+   "mean_2": 92.02083333333333,
+   "p_raw": 0.2997046058214359,
+   "test": "mw"
+  },
+  {
+   "label": "A vs E gens 1-2 TTC",
+   "mean_1": 44.72083333333333,
+   "mean_2": 81.35416666666667,
+   "p_raw": 0.006189824426537995,
+   "test": "mw"
+  },
+  {
+   "label": "A vs E gens 5-6 TTC",
+   "mean_1": 55.141666666666666,
+   "mean_2": 88.15416666666667,
+   "p_raw": 0.22902896662469463,
+   "test": "mw"
+  },
+  {
+   "label": "A vs B gens 5-6 TTC",
+   "mean_1": 55.141666666666666,
+   "mean_2": 112.7875,
+   "p_raw": 0.01806662299891238,
+   "test": "mw"
+  },
+  {
+   "label": "A vs B gens 1-4 TTC",
+   "mean_1": 43.05,
+   "mean_2": 90.95833333333333,
+   "p_raw": 0.00018919298065443355,
+   "test": "mw"
+  },
+  {
+   "label": "C vs B gens 1-2 TTC",
+   "mean_1": 38.1375,
+   "mean_2": 92.02083333333333,
+   "p_raw": 3.659540745819252e-05,
+   "test": "mw"
+  },
+  {
+   "label": "A vs C gens 1-4 TTC",
+   "mean_1": 43.05,
+   "mean_2": 39.225,
+   "p_raw": 0.2539112447991283,
+   "test": "mw"
+  },
+  {
+   "label": "A vs C gens 7-8 TTC",
+   "mean_1": 41.875,
+   "mean_2": 38.7625,
+   "p_raw": 0.38373262766250305,
+   "test": "mw"
+  },
+  {
+   "label": "A gen 8 vs gen 4 TTC (paired)",
+   "mean_1": 42.65833333333333,
+   "mean_2": 40.86666666666667,
+   "p_raw": 0.8870649234635408,
+   "test": "wil"
+  },
+  {
+   "label": "A gen 5 vs gen 4 TTC (shift drop, paired)",
+   "mean_1": 71.28333333333333,
+   "mean_2": 40.86666666666667,
+   "p_raw": 0.27685546875,
+   "test": "wil"
+  },
+  {
+   "label": "B gen 4 vs gen 1 TTC (paired)",
+   "mean_1": 88.86666666666666,
+   "mean_2": 102.60833333333333,
+   "p_raw": 0.33026123046875,
+   "test": "wil"
+  },
+  {
+   "label": "A gen 1 vs founders (gen 0) survival (paired)",
+   "mean_1": 0.975,
+   "mean_2": 0.8833333333333333,
+   "p_raw": 0.0639650620946166,
+   "test": "wil"
+  },
+  {
+   "label": "B gen 1 vs founders (gen 0) survival (paired)",
+   "mean_1": 0.75,
+   "mean_2": 0.8833333333333333,
+   "p_raw": 0.038388146739653205,
+   "test": "wil"
+  },
+  {
+   "label": "A gen 4 vs founders (gen 0) survival (paired)",
+   "mean_1": 0.9916666666666667,
+   "mean_2": 0.8833333333333333,
+   "p_raw": 0.027198399577616782,
+   "test": "wil"
+  },
+  {
+   "label": "A gen 6 vs gen 4 survival (recovery after shift, paired)",
+   "mean_1": 0.9916666666666667,
+   "mean_2": 0.9916666666666667,
+   "p_raw": 1.0,
+   "test": "wil"
+  },
+  {
+   "label": "A gen 1 vs founders (gen 0) TTC (paired)",
+   "mean_1": 44.59166666666667,
+   "mean_2": 68.725,
+   "p_raw": 0.11823851673577485,
+   "test": "wil"
+  },
+  {
+   "label": "B gen 1 vs founders (gen 0) TTC (paired)",
+   "mean_1": 102.60833333333333,
+   "mean_2": 68.725,
+   "p_raw": 0.04791259765625,
+   "test": "wil"
+  },
+  {
+   "label": "A gen 4 vs founders (gen 0) TTC (paired)",
+   "mean_1": 40.86666666666667,
+   "mean_2": 68.725,
+   "p_raw": 0.041259765625,
+   "test": "wil"
+  },
+  {
+   "label": "A gen 6 vs gen 4 TTC (recovery after shift, paired)",
+   "mean_1": 39.0,
+   "mean_2": 40.86666666666667,
+   "p_raw": 0.27685546875,
+   "test": "wil"
+  }
+ ],
+ "per_gen": {
+  "A": {
+   "1": {
+    "surv": 0.975,
+    "eats": 62.90833333333333,
+    "ttc": 44.59166666666667,
+    "competent": 0.975,
+    "surv_n": 117,
+    "n": 120
+   },
+   "2": {
+    "surv": 0.9833333333333333,
+    "eats": 64.98333333333333,
+    "ttc": 44.85,
+    "competent": 0.9833333333333333,
+    "surv_n": 118,
+    "n": 120
+   },
+   "3": {
+    "surv": 0.9916666666666667,
+    "eats": 66.89166666666667,
+    "ttc": 41.891666666666666,
+    "competent": 0.9916666666666667,
+    "surv_n": 119,
+    "n": 120
+   },
+   "4": {
+    "surv": 0.9916666666666667,
+    "eats": 70.03333333333333,
+    "ttc": 40.86666666666667,
+    "competent": 0.9916666666666667,
+    "surv_n": 119,
+    "n": 120
+   },
+   "5": {
+    "surv": 0.8666666666666667,
+    "eats": 59.025,
+    "ttc": 71.28333333333333,
+    "competent": 0.8666666666666667,
+    "surv_n": 104,
+    "n": 120
+   },
+   "6": {
+    "surv": 0.9916666666666667,
+    "eats": 71.04166666666667,
+    "ttc": 39.0,
+    "competent": 0.9916666666666667,
+    "surv_n": 119,
+    "n": 120
+   },
+   "7": {
+    "surv": 0.9833333333333333,
+    "eats": 68.825,
+    "ttc": 41.09166666666667,
+    "competent": 0.9833333333333333,
+    "surv_n": 118,
+    "n": 120
+   },
+   "8": {
+    "surv": 0.975,
+    "eats": 71.25833333333334,
+    "ttc": 42.65833333333333,
+    "competent": 0.9833333333333333,
+    "surv_n": 117,
+    "n": 120
+   }
+  },
+  "B": {
+   "1": {
+    "surv": 0.75,
+    "eats": 49.88333333333333,
+    "ttc": 102.60833333333333,
+    "competent": 0.75,
+    "surv_n": 90,
+    "n": 120
+   },
+   "2": {
+    "surv": 0.825,
+    "eats": 54.391666666666666,
+    "ttc": 81.43333333333334,
+    "competent": 0.825,
+    "surv_n": 99,
+    "n": 120
+   },
+   "3": {
+    "surv": 0.8,
+    "eats": 50.63333333333333,
+    "ttc": 90.925,
+    "competent": 0.8,
+    "surv_n": 96,
+    "n": 120
+   },
+   "4": {
+    "surv": 0.8,
+    "eats": 50.925,
+    "ttc": 88.86666666666666,
+    "competent": 0.8,
+    "surv_n": 96,
+    "n": 120
+   },
+   "5": {
+    "surv": 0.675,
+    "eats": 49.333333333333336,
+    "ttc": 119.85833333333333,
+    "competent": 0.675,
+    "surv_n": 81,
+    "n": 120
+   },
+   "6": {
+    "surv": 0.725,
+    "eats": 50.4,
+    "ttc": 105.71666666666667,
+    "competent": 0.725,
+    "surv_n": 87,
+    "n": 120
+   },
+   "7": {
+    "surv": 0.75,
+    "eats": 55.84166666666667,
+    "ttc": 98.18333333333334,
+    "competent": 0.75,
+    "surv_n": 90,
+    "n": 120
+   },
+   "8": {
+    "surv": 0.7333333333333333,
+    "eats": 53.15833333333333,
+    "ttc": 104.48333333333333,
+    "competent": 0.7333333333333333,
+    "surv_n": 88,
+    "n": 120
+   }
+  },
+  "C": {
+   "1": {
+    "surv": 1.0,
+    "eats": 65.11666666666666,
+    "ttc": 39.61666666666667,
+    "competent": 1.0,
+    "surv_n": 120,
+    "n": 120
+   },
+   "2": {
+    "surv": 1.0,
+    "eats": 67.375,
+    "ttc": 36.65833333333333,
+    "competent": 1.0,
+    "surv_n": 120,
+    "n": 120
+   },
+   "3": {
+    "surv": 1.0,
+    "eats": 64.41666666666667,
+    "ttc": 41.325,
+    "competent": 1.0,
+    "surv_n": 120,
+    "n": 120
+   },
+   "4": {
+    "surv": 1.0,
+    "eats": 63.78333333333333,
+    "ttc": 39.3,
+    "competent": 1.0,
+    "surv_n": 120,
+    "n": 120
+   },
+   "5": {
+    "surv": 0.825,
+    "eats": 55.1,
+    "ttc": 85.475,
+    "competent": 0.825,
+    "surv_n": 99,
+    "n": 120
+   },
+   "6": {
+    "surv": 1.0,
+    "eats": 65.78333333333333,
+    "ttc": 35.983333333333334,
+    "competent": 1.0,
+    "surv_n": 120,
+    "n": 120
+   },
+   "7": {
+    "surv": 1.0,
+    "eats": 65.84166666666667,
+    "ttc": 37.483333333333334,
+    "competent": 1.0,
+    "surv_n": 120,
+    "n": 120
+   },
+   "8": {
+    "surv": 1.0,
+    "eats": 65.75,
+    "ttc": 40.041666666666664,
+    "competent": 1.0,
+    "surv_n": 120,
+    "n": 120
+   }
+  },
+  "D": {
+   "1": {
+    "surv": 0.9416666666666667,
+    "eats": 44.925,
+    "ttc": 42.86666666666667,
+    "competent": 0.975,
+    "surv_n": 113,
+    "n": 120
+   },
+   "2": {
+    "surv": 0.9583333333333334,
+    "eats": 48.35,
+    "ttc": 44.24166666666667,
+    "competent": 0.975,
+    "surv_n": 115,
+    "n": 120
+   },
+   "3": {
+    "surv": 0.9333333333333333,
+    "eats": 49.00833333333333,
+    "ttc": 45.625,
+    "competent": 0.9666666666666667,
+    "surv_n": 112,
+    "n": 120
+   },
+   "4": {
+    "surv": 0.9416666666666667,
+    "eats": 53.275,
+    "ttc": 48.06666666666667,
+    "competent": 0.9583333333333334,
+    "surv_n": 113,
+    "n": 120
+   },
+   "5": {
+    "surv": 0.14166666666666666,
+    "eats": 15.766666666666667,
+    "ttc": 162.48333333333332,
+    "competent": 0.5083333333333333,
+    "surv_n": 17,
+    "n": 120
+   },
+   "6": {
+    "surv": 0.19166666666666668,
+    "eats": 20.558333333333334,
+    "ttc": 158.825,
+    "competent": 0.525,
+    "surv_n": 23,
+    "n": 120
+   },
+   "7": {
+    "surv": 0.2,
+    "eats": 24.216666666666665,
+    "ttc": 149.775,
+    "competent": 0.5583333333333333,
+    "surv_n": 24,
+    "n": 120
+   },
+   "8": {
+    "surv": 0.225,
+    "eats": 25.316666666666666,
+    "ttc": 157.775,
+    "competent": 0.525,
+    "surv_n": 27,
+    "n": 120
+   }
+  },
+  "E": {
+   "1": {
+    "surv": 0.8333333333333334,
+    "eats": 53.358333333333334,
+    "ttc": 82.84166666666667,
+    "competent": 0.8333333333333334,
+    "surv_n": 100,
+    "n": 120
+   },
+   "2": {
+    "surv": 0.825,
+    "eats": 53.958333333333336,
+    "ttc": 79.86666666666666,
+    "competent": 0.825,
+    "surv_n": 99,
+    "n": 120
+   },
+   "3": {
+    "surv": 0.8833333333333333,
+    "eats": 62.69166666666667,
+    "ttc": 65.55,
+    "competent": 0.8833333333333333,
+    "surv_n": 106,
+    "n": 120
+   },
+   "4": {
+    "surv": 0.8333333333333334,
+    "eats": 61.225,
+    "ttc": 79.85,
+    "competent": 0.8333333333333334,
+    "surv_n": 100,
+    "n": 120
+   },
+   "5": {
+    "surv": 0.8166666666666667,
+    "eats": 58.34166666666667,
+    "ttc": 83.28333333333333,
+    "competent": 0.8166666666666667,
+    "surv_n": 98,
+    "n": 120
+   },
+   "6": {
+    "surv": 0.7833333333333333,
+    "eats": 58.61666666666667,
+    "ttc": 93.025,
+    "competent": 0.7916666666666666,
+    "surv_n": 94,
+    "n": 120
+   },
+   "7": {
+    "surv": 0.8083333333333333,
+    "eats": 63.125,
+    "ttc": 84.85,
+    "competent": 0.8083333333333333,
+    "surv_n": 97,
+    "n": 120
+   },
+   "8": {
+    "surv": 0.7833333333333333,
+    "eats": 60.00833333333333,
+    "ttc": 93.88333333333334,
+    "competent": 0.7833333333333333,
+    "surv_n": 94,
+    "n": 120
+   }
+  }
+ },
+ "founders": {
+  "surv": 0.8833333333333333,
+  "ttc": 68.725,
+  "eats": 58.78333333333333,
+  "competent": 0.8833333333333333,
+  "n": 120
+ },
+ "parents_A": {
+  "1": {
+   "surv": 1.0,
+   "ttc": 37.733333333333334
+  },
+  "2": {
+   "surv": 1.0,
+   "ttc": 35.5
+  },
+  "3": {
+   "surv": 1.0,
+   "ttc": 37.86666666666667
+  },
+  "4": {
+   "surv": 1.0,
+   "ttc": 38.6
+  },
+  "5": {
+   "surv": 1.0,
+   "ttc": 34.833333333333336
+  },
+  "6": {
+   "surv": 1.0,
+   "ttc": 31.633333333333333
+  },
+  "7": {
+   "surv": 1.0,
+   "ttc": 34.666666666666664
+  },
+  "8": {
+   "surv": 1.0,
+   "ttc": 33.36666666666667
+  }
+ },
+ "diversity": {
+  "A": {
+   "1": {
+    "dial_sd": 0.057212372098805565,
+    "weight_dist": 0.011233349509444176,
+    "mean_curiosity": 0.8923333205019264,
+    "mean_caution": 0.20624017739497635,
+    "mean_sociability": 0.2567282596260336
+   },
+   "2": {
+    "dial_sd": 0.06359400519807067,
+    "weight_dist": 0.01115928439471469,
+    "mean_curiosity": 0.8709775519586369,
+    "mean_caution": 0.21061303001746404,
+    "mean_sociability": 0.23490877908127447
+   },
+   "3": {
+    "dial_sd": 0.06118450152100579,
+    "weight_dist": 0.01105432194667328,
+    "mean_curiosity": 0.8426626519853759,
+    "mean_caution": 0.22014863195680023,
+    "mean_sociability": 0.2123953246919767
+   },
+   "4": {
+    "dial_sd": 0.060026141901795116,
+    "weight_dist": 0.011038886297640316,
+    "mean_curiosity": 0.8407491181008517,
+    "mean_caution": 0.22505158458727628,
+    "mean_sociability": 0.18982744862745976
+   },
+   "5": {
+    "dial_sd": 0.053542360096793265,
+    "weight_dist": 0.011104252354346226,
+    "mean_curiosity": 0.8339613919060707,
+    "mean_caution": 0.23236598289091184,
+    "mean_sociability": 0.19402179189396174
+   },
+   "6": {
+    "dial_sd": 0.06189229165606029,
+    "weight_dist": 0.011043765611214142,
+    "mean_curiosity": 0.8052330482001027,
+    "mean_caution": 0.24410753548464423,
+    "mean_sociability": 0.20704818189680643
+   },
+   "7": {
+    "dial_sd": 0.05918824669275844,
+    "weight_dist": 0.011041078978103141,
+    "mean_curiosity": 0.7900932088571656,
+    "mean_caution": 0.24498337008673715,
+    "mean_sociability": 0.1897194338633117
+   },
+   "8": {
+    "dial_sd": 0.06072410453229958,
+    "weight_dist": 0.01102540774918132,
+    "mean_curiosity": 0.7721549966047825,
+    "mean_caution": 0.24084111408808206,
+    "mean_sociability": 0.20054960367627556
+   }
+  },
+  "B": {
+   "1": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.35400061822587414,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "2": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.3543843626018698,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "3": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.35332468071791195,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "4": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.35377174301320763,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "5": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.3522378528057312,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "6": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.35345083549155254,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "7": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.35522032941575427,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "8": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.35281685475947655,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   }
+  },
+  "C": {
+   "1": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.0,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "2": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.0,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "3": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.0,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "4": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.0,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "5": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.0,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "6": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.0,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "7": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.0,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   },
+   "8": {
+    "dial_sd": 4.625929269271487e-17,
+    "weight_dist": 0.0,
+    "mean_curiosity": 0.9000000000000001,
+    "mean_caution": 0.20000000000000007,
+    "mean_sociability": 0.25
+   }
+  },
+  "D": {
+   "1": {
+    "dial_sd": 0.06019225011130168,
+    "weight_dist": 0.011209327891949452,
+    "mean_curiosity": 0.8881869579994814,
+    "mean_caution": 0.19045212757320912,
+    "mean_sociability": 0.24976665486547
+   },
+   "2": {
+    "dial_sd": 0.06034290669460991,
+    "weight_dist": 0.011213937274713646,
+    "mean_curiosity": 0.8594937170539586,
+    "mean_caution": 0.17723918116840479,
+    "mean_sociability": 0.23855921813135295
+   },
+   "3": {
+    "dial_sd": 0.06685962088265578,
+    "weight_dist": 0.01128649265392976,
+    "mean_curiosity": 0.8324314221491743,
+    "mean_caution": 0.1962722693708362,
+    "mean_sociability": 0.21830827338970465
+   },
+   "4": {
+    "dial_sd": 0.060778679683233236,
+    "weight_dist": 0.011232327422177345,
+    "mean_curiosity": 0.8189325520675733,
+    "mean_caution": 0.19147784447468383,
+    "mean_sociability": 0.2061120331315451
+   },
+   "5": {
+    "dial_sd": 0.06638034937804335,
+    "weight_dist": 0.011243773119124856,
+    "mean_curiosity": 0.7978334717680692,
+    "mean_caution": 0.20478930338454612,
+    "mean_sociability": 0.19534590266149585
+   },
+   "6": {
+    "dial_sd": 0.06091381399731128,
+    "weight_dist": 0.011231752370640157,
+    "mean_curiosity": 0.7692070152321093,
+    "mean_caution": 0.20382391549114823,
+    "mean_sociability": 0.16946421529086494
+   },
+   "7": {
+    "dial_sd": 0.06442322248861239,
+    "weight_dist": 0.011241540385931647,
+    "mean_curiosity": 0.7525449704123621,
+    "mean_caution": 0.20934667119409836,
+    "mean_sociability": 0.17272747729651675
+   },
+   "8": {
+    "dial_sd": 0.06110668915930908,
+    "weight_dist": 0.011232492502145868,
+    "mean_curiosity": 0.7376469059978982,
+    "mean_caution": 0.20878658745135684,
+    "mean_sociability": 0.180664240691098
+   }
+  },
+  "E": {
+   "1": {
+    "dial_sd": 0.06210635399797671,
+    "weight_dist": 0.011281674313100374,
+    "mean_curiosity": 0.8964321802196294,
+    "mean_caution": 0.2090609408321079,
+    "mean_sociability": 0.24134834108826625
+   },
+   "2": {
+    "dial_sd": 0.05952897067723552,
+    "weight_dist": 0.011199416781757905,
+    "mean_curiosity": 0.8864528989802293,
+    "mean_caution": 0.2270235310163508,
+    "mean_sociability": 0.23506553916861017
+   },
+   "3": {
+    "dial_sd": 0.05585177149357694,
+    "weight_dist": 0.011098000430794114,
+    "mean_curiosity": 0.899938716158914,
+    "mean_caution": 0.22448373418499135,
+    "mean_sociability": 0.2111283996130688
+   },
+   "4": {
+    "dial_sd": 0.05995065811721981,
+    "weight_dist": 0.011141678474900213,
+    "mean_curiosity": 0.8893975789682503,
+    "mean_caution": 0.22115103388816637,
+    "mean_sociability": 0.20270723709414037
+   },
+   "5": {
+    "dial_sd": 0.05621785958609431,
+    "weight_dist": 0.011135612033693761,
+    "mean_curiosity": 0.8687114526264356,
+    "mean_caution": 0.22964438491881792,
+    "mean_sociability": 0.19142130357023926
+   },
+   "6": {
+    "dial_sd": 0.059989609745974934,
+    "weight_dist": 0.011043433687291954,
+    "mean_curiosity": 0.8501905989621144,
+    "mean_caution": 0.23394152437162732,
+    "mean_sociability": 0.19707897051954923
+   },
+   "7": {
+    "dial_sd": 0.058837998401598854,
+    "weight_dist": 0.01104509292062929,
+    "mean_curiosity": 0.8270165426451814,
+    "mean_caution": 0.2593700947713549,
+    "mean_sociability": 0.19178005757477865
+   },
+   "8": {
+    "dial_sd": 0.05979328756934831,
+    "weight_dist": 0.0110789988049688,
+    "mean_curiosity": 0.8064415029530468,
+    "mean_caution": 0.2558849330911332,
+    "mean_sociability": 0.20444026627982204
+   }
+  }
+ },
+ "cap": 300,
+ "config": {
+  "N_GEN": 8,
+  "POP": 8,
+  "SHIFT_GEN": 5,
+  "EP_LEN": 300,
+  "MUT_SD": 0.07,
+  "DIAL_SD": 0.07,
+  "N_FOOD": 2,
+  "MAP_KEEP": 0.8,
+  "CP_FRAC": 0.12,
+  "CP_LR": 0.08,
+  "NORMAL_LR": 0.02,
+  "PUSH_P": 0.02,
+  "lineages": [
+   101,
+   114,
+   127,
+   140,
+   153,
+   166,
+   179,
+   192,
+   205,
+   218,
+   231,
+   244,
+   257,
+   270,
+   283
+  ],
+  "pilot": false
+ }
+}

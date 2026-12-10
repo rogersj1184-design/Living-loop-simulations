@@ -1,0 +1,248 @@
+A: DO-LOOP vs SO-LOOP, mean population: a=6.669, b=6.078, n=12, p=0.4238, holm=1
+A: DO-LOOP vs SS-LOOP, mean population: a=6.669, b=7.375, n=12, p=0.1763, holm=0.8813
+A: SS-LOOP vs SO-LOOP, mean population: a=7.375, b=6.078, n=12, p=0.07715, holm=0.4629
+A: DO-LOOP vs SO-LOOP, newborn survival: a=0.8483, b=0.8271, n=12, p=0.791, holm=1
+A: DO-LOOP vs SS-LOOP, newborn survival: a=0.8483, b=0.8679, n=12, p=0.7002, holm=1
+A: SS-LOOP vs SO-LOOP, newborn survival: a=0.8679, b=0.8271, n=12, p=0.2661, holm=1
+B: DO-LOOP vs DO-OPEN, mean population: a=6.669, b=1.842, n=12, p=0.0004883, holm=0.0009766
+B: DO-LOOP vs DO-OPEN, newborn survival: a=0.8483, b=0.5602, n=12, p=0.06396, holm=0.06396
+C: steal attempts/creature/100t (1500-3000) DO vs SO: a=1.384, b=1.172, n=12, p=0.4238, holm=0.8477
+C: same, DO vs SS: a=1.384, b=1.289, n=12, p=0.6772, holm=0.8477
+C: DO-LOOP steal rate late(2000-3000) vs early(500-1500): a=1.507, b=1.377, n=12, p=0.2334, holm=0.7002
+D: DO-LOOP generosity at end vs 0.5: mean=0.4613, n=11, p=0.7002, holm=1
+D: DO-LOOP trust at end vs 0.5: mean=0.5469, n=11, p=0.4131, holm=1
+D: DO-LOOP kin_bias at end vs 0.5: mean=0.4529, n=11, p=0.4131, holm=1
+D: DO-LOOP punitiveness at end vs 0.5: mean=0.4711, n=11, p=0.8311, holm=1
+D: DO-LOOP conformity at end vs 0.5: mean=0.5077, n=11, p=0.9658, holm=1
+D: DO-LOOP greed at end vs 0.5: mean=0.611, n=11, p=0.1016, holm=0.7109
+D: DO-LOOP protectiveness/vigilance at end vs 0.5: mean=0.4717, n=11, p=0.5195, holm=1
+E: DO-LOOP protectiveness dial vs offspring (per-village Spearman): mean=0.07913, n=12, p=0.1763, holm=1
+E: DO-LOOP protectiveness dial vs lifespan (per-village Spearman): mean=0.004893, n=12, p=0.9097, holm=1
+E: DO-LOOP generosity dial vs offspring (per-village Spearman): mean=-0.01693, n=12, p=0.8501, holm=1
+E: DO-LOOP generosity dial vs lifespan (per-village Spearman): mean=-0.07734, n=12, p=0.4238, holm=1
+E: DO-LOOP greed dial vs offspring (per-village Spearman): mean=-0.07153, n=12, p=0.3804, holm=1
+E: DO-LOOP greed dial vs lifespan (per-village Spearman): mean=-0.06569, n=12, p=0.2661, holm=1
+F: DO-LOOP share of steals on generous minus baseline: mean=-0.001154, n=12, p=0.9658, holm=1
+F: DO-LOOP share of steals on recent defenders minus baseline: mean=-0.02018, n=12, p=0.0004883, holm=0.001953
+F: DO-LOOP share of punishes on generous minus baseline: mean=-0.002944, n=12, p=0.6377, holm=1
+F: DO-LOOP share of punishes on recent defenders minus baseline: mean=-0.008097, n=12, p=0.2661, holm=0.7983
+{
+ "DO-LOOP": {
+  "mean_pop": 6.668749999999999,
+  "extinct": 1,
+  "newborn": 0.8482990357855852,
+  "thirds": 0.9077666291309301,
+  "births": 24.25,
+  "steal_rate_early": 1.3774539397407626,
+  "steal_rate_late": 1.384014586700687,
+  "steals_per_village": 267.3333333333333,
+  "steal_success_share": 0.7761845386533666,
+  "defends_per_village": 147.83333333333334
+ },
+ "SS-LOOP": {
+  "mean_pop": 7.375,
+  "extinct": 0,
+  "newborn": 0.8679101134478708,
+  "thirds": 0.9144378990896304,
+  "births": 28.833333333333332,
+  "steal_rate_early": 1.1509197424503907,
+  "steal_rate_late": 1.2890842829936033,
+  "steals_per_village": 267.1666666666667,
+  "steal_success_share": 0.8094198378041173,
+  "defends_per_village": 332.0833333333333
+ },
+ "SO-LOOP": {
+  "mean_pop": 6.077777777777777,
+  "extinct": 0,
+  "newborn": 0.827077458612068,
+  "thirds": 0.7161737854116774,
+  "births": 20.0,
+  "steal_rate_early": 1.4425135276498091,
+  "steal_rate_late": 1.1716895450933718,
+  "steals_per_village": 238.66666666666666,
+  "steal_success_share": 1.0,
+  "defends_per_village": 0.0
+ },
+ "DO-OPEN": {
+  "mean_pop": 1.8423611111111107,
+  "extinct": 10,
+  "newborn": 0.5602182539682539,
+  "thirds": 0.11055617326464284,
+  "births": 4.083333333333333,
+  "steal_rate_early": 0.20448609463514786,
+  "steal_rate_late": 0.13756613756613756,
+  "steals_per_village": 31.666666666666668,
+  "steal_success_share": 0.8342105263157895,
+  "defends_per_village": 13.5
+ },
+ "OFF-LOOP": {
+  "mean_pop": 8.592361111111112,
+  "extinct": 0,
+  "newborn": 0.8207257645239592,
+  "thirds": 1.0569713403332857,
+  "births": 38.25,
+  "steal_rate_early": 0.0,
+  "steal_rate_late": 0.0,
+  "steals_per_village": 0.0,
+  "steal_success_share": null,
+  "defends_per_village": 0.0
+ },
+ "SOC-LOOP": {
+  "mean_pop": 8.302777777777779,
+  "extinct": 0,
+  "newborn": 0.8807803096447175,
+  "thirds": 1.0371904352749972,
+  "births": 35.833333333333336,
+  "steal_rate_early": 0.0,
+  "steal_rate_late": 0.0,
+  "steals_per_village": 0.0,
+  "steal_success_share": null,
+  "defends_per_village": 0.0
+ }
+}
+{
+ "DO-LOOP": {
+  "steal_attempts": 3208,
+  "any_defender": 0.408354114713217,
+  "coalition_ge2": 0.11159600997506235,
+  "ge3": 0.02649625935162095,
+  "blocked": 0.2238154613466334,
+  "blocked_by_n": {
+   "0": 0.0,
+   "1": 0.46218487394957986,
+   "2": 0.7472527472527473,
+   "3": 0.8382352941176471,
+   "4": 1.0
+  },
+  "n_by": {
+   "0": 1898,
+   "1": 952,
+   "2": 273,
+   "3": 68,
+   "4": 13
+  },
+  "interventions": 1774,
+  "kin_or_partner_share": 0.5552423900789177,
+  "victim_pos_standing": 0.7795941375422774
+ },
+ "DO-OPEN": {
+  "steal_attempts": 380,
+  "any_defender": 0.32105263157894737,
+  "coalition_ge2": 0.0868421052631579,
+  "ge3": 0.018421052631578946,
+  "blocked": 0.16578947368421051,
+  "blocked_by_n": {
+   "0": 0.0,
+   "1": 0.42696629213483145,
+   "2": 0.7307692307692307,
+   "3": 0.8571428571428571,
+   "4": null
+  },
+  "n_by": {
+   "0": 258,
+   "1": 89,
+   "2": 26,
+   "3": 7,
+   "4": 0
+  },
+  "interventions": 162,
+  "kin_or_partner_share": 0.14814814814814814,
+  "victim_pos_standing": 0.0
+ }
+}
+steal rate per 500t {"DO-LOOP": [0.9162523973282496, 1.2606429314556262, 1.496505754938804, 1.1049096745630533, 1.364711878097349, 1.6938116037531665], "SS-LOOP": [0.7475419241253701, 0.9676908658406815, 1.3440662393242562, 1.4657456091568821, 1.1251848197956333, 1.1797389579979274], "SO-LOOP": [0.8066463914497759, 1.6314468120431744, 1.202847004906641, 1.2488371496145285, 1.142098528731371, 1.0411592353872652], "DO-OPEN": [0.8739442050171374, 0.22972907552748778, 0.15433758571389186, 0.1497454327643007, 0.07272727272727272, 0.0]}
+coalition tc [{"n": 477, "any": 0.40461215932914046, "coal": 0.11320754716981132, "blocked": 0.23060796645702306}, {"n": 426, "any": 0.3544600938967136, "coal": 0.05868544600938967, "blocked": 0.1643192488262911}, {"n": 536, "any": 0.34888059701492535, "coal": 0.13059701492537312, "blocked": 0.21828358208955223}, {"n": 459, "any": 0.4444444444444444, "coal": 0.10675381263616558, "blocked": 0.24836601307189543}, {"n": 600, "any": 0.41833333333333333, "coal": 0.11833333333333333, "blocked": 0.23}, {"n": 710, "any": 0.4563380281690141, "coal": 0.12535211267605634, "blocked": 0.2380281690140845}]
+{
+ "DO-LOOP": {
+  "thief(S>=5)": {
+   "n": 36,
+   "offspring": 1.5277777777777777,
+   "age": 784.1944444444445,
+   "off_per_100t": 0.2071295143923591
+  },
+  "protector(D>=5)": {
+   "n": 53,
+   "offspring": 1.5660377358490567,
+   "age": 622.1698113207547,
+   "off_per_100t": 0.2754420540988437
+  },
+  "both": {
+   "n": 89,
+   "offspring": 3.5168539325842696,
+   "age": 1361.3258426966293,
+   "off_per_100t": 0.2816504678074548
+  },
+  "neither": {
+   "n": 100,
+   "offspring": 0.98,
+   "age": 421.47,
+   "off_per_100t": 0.24440728502387712
+  }
+ },
+ "SS-LOOP": {
+  "thief(S>=5)": {
+   "n": 53,
+   "offspring": 2.3207547169811322,
+   "age": 731.9433962264151,
+   "off_per_100t": 0.32532160655752207
+  },
+  "protector(D>=5)": {
+   "n": 65,
+   "offspring": 1.8615384615384616,
+   "age": 718.1692307692308,
+   "off_per_100t": 0.2702563392347016
+  },
+  "both": {
+   "n": 87,
+   "offspring": 3.4367816091954024,
+   "age": 1397.2413793103449,
+   "off_per_100t": 0.2558257730533052
+  },
+  "neither": {
+   "n": 110,
+   "offspring": 1.0,
+   "age": 376.9,
+   "off_per_100t": 0.2744857077412114
+  }
+ },
+ "SO-LOOP": {
+  "thief(S>=5)": {
+   "n": 111,
+   "offspring": 2.7027027027027026,
+   "age": 1203.7927927927929,
+   "off_per_100t": 0.24017164776238561
+  },
+  "protector(D>=5)": {
+   "n": 0,
+   "offspring": null,
+   "age": null,
+   "off_per_100t": null
+  },
+  "both": {
+   "n": 0,
+   "offspring": null,
+   "age": null,
+   "off_per_100t": null
+  },
+  "neither": {
+   "n": 138,
+   "offspring": 1.1666666666666667,
+   "age": 516.4855072463768,
+   "off_per_100t": 0.2395728548945691
+  }
+ }
+}
+retaliation {'post_fine_harm_acts': 2174, 'aimed_at_fining_defender': 795, 'share': 0.3656853725850966, 'rough_chance': 0.9292241643667588}
+DO-LOOP 500 67 Exploiter:0.01, Occasional thief:0.40, Defender:0.19, Punisher:0.09, Giver:0.30, Loner:0.00
+DO-LOOP 1500 68 Exploiter:0.18, Occasional thief:0.38, Defender:0.10, Punisher:0.10, Giver:0.22, Loner:0.01
+DO-LOOP 2500 81 Exploiter:0.12, Occasional thief:0.44, Defender:0.15, Punisher:0.02, Giver:0.21, Loner:0.05
+DO-LOOP 3000 71 Exploiter:0.21, Occasional thief:0.32, Defender:0.27, Punisher:0.00, Giver:0.17, Loner:0.03
+SS-LOOP 500 84 Exploiter:0.01, Occasional thief:0.32, Defender:0.36, Punisher:0.00, Giver:0.26, Loner:0.05
+SS-LOOP 1500 80 Exploiter:0.16, Occasional thief:0.33, Defender:0.23, Punisher:0.04, Giver:0.23, Loner:0.03
+SS-LOOP 2500 84 Exploiter:0.15, Occasional thief:0.32, Defender:0.24, Punisher:0.04, Giver:0.23, Loner:0.02
+SS-LOOP 3000 78 Exploiter:0.14, Occasional thief:0.41, Defender:0.18, Punisher:0.01, Giver:0.21, Loner:0.05
+SO-LOOP 500 80 Exploiter:0.01, Occasional thief:0.38, Defender:0.00, Punisher:0.05, Giver:0.54, Loner:0.03
+SO-LOOP 1500 61 Exploiter:0.20, Occasional thief:0.28, Defender:0.00, Punisher:0.11, Giver:0.38, Loner:0.03
+SO-LOOP 2500 60 Exploiter:0.17, Occasional thief:0.40, Defender:0.00, Punisher:0.03, Giver:0.33, Loner:0.07
+SO-LOOP 3000 59 Exploiter:0.19, Occasional thief:0.29, Defender:0.00, Punisher:0.14, Giver:0.31, Loner:0.08
+dials end {"DO-LOOP": [0.46133146912419565, 0.5469303640609181, 0.4528891749880675, 0.471098947897296, 0.507693873295705, 0.610976532702191, 0.4717343032038798], "SS-LOOP": [0.351454873600169, 0.523641717125377, 0.5063766454698965, 0.5840882698948383, 0.5477167930483091, 0.5453280364944378, 0.5340497997134038], "SO-LOOP": [0.42640007324046364, 0.4811049564784948, 0.4328009948970199, 0.4795277638622999, 0.5421103200080867, 0.5735731856073519, 0.5691909790843875]}

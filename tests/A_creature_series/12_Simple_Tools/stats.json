@@ -1,0 +1,443 @@
+{
+ "A": [
+  {
+   "name": "A: TOOL-LOOP vs NOTOOL-LOOP, mean population",
+   "a": 7.317222222222222,
+   "b": 6.514444444444446,
+   "n": 15,
+   "p": 0.33026123046875,
+   "holm": 0.99078369140625
+  },
+  {
+   "name": "A: TOOL-LOOP vs NOTOOL-LOOP, newborn survival",
+   "a": 0.8245771493511661,
+   "b": 0.8427435296911115,
+   "n": 15,
+   "p": 0.8260910288588201,
+   "holm": 1.0
+  },
+  {
+   "name": "A: TOOL-LOOP vs NOTOOL-LOOP, pop last/first third",
+   "a": 0.8364083653558547,
+   "b": 0.8067056718080325,
+   "n": 15,
+   "p": 0.93408203125,
+   "holm": 1.0
+  },
+  {
+   "name": "A: TOOL-LOOP vs TOOL-OPEN, mean population",
+   "a": 7.317222222222222,
+   "b": 1.3016666666666665,
+   "n": 15,
+   "p": 6.103515625e-05,
+   "holm": 0.00030517578125
+  },
+  {
+   "name": "A: TOOL-LOOP vs TOOL-OPEN, newborn survival",
+   "a": 0.8222510273660454,
+   "b": 0.5953514739229026,
+   "n": 14,
+   "p": 0.0579833984375,
+   "holm": 0.23193359375
+  }
+ ],
+ "B": [
+  {
+   "name": "B: share of villages with \u22651 tool meal, TOOL-LOOP vs TOOL-OPEN",
+   "a": 15,
+   "b": 3,
+   "n": 15,
+   "p": 1.0521055261842763e-05,
+   "holm": 2.1042110523685526e-05
+  },
+  {
+   "name": "B: share of villages with sustained (\u226520 tool meals), TOOL-LOOP vs TOOL-OPEN",
+   "a": 11,
+   "b": 0,
+   "n": 15,
+   "p": 4.997501249375312e-05,
+   "holm": 4.997501249375312e-05
+  }
+ ],
+ "C": [
+  {
+   "name": "C: tool meals/creature/100t, TOOL-LOOP vs TOOL-LOOP-NOIMIT",
+   "a": 1.542016668472367,
+   "b": 0.6015401089856248,
+   "n": 15,
+   "p": 0.03546470751403722,
+   "holm": 0.14185883005614888
+  },
+  {
+   "name": "C: tool meals/creature/100t, TOOL-LOOP vs TOOL-LOOP-NOINH",
+   "a": 1.542016668472367,
+   "b": 1.0626306347123928,
+   "n": 15,
+   "p": 0.42120361328125,
+   "holm": 0.9916070181235237
+  },
+  {
+   "name": "C: mean population, TOOL-LOOP vs TOOL-LOOP-NOIMIT",
+   "a": 7.317222222222222,
+   "b": 6.862777777777778,
+   "n": 15,
+   "p": 0.33053567270784123,
+   "holm": 0.9916070181235237
+  },
+  {
+   "name": "C: mean population, TOOL-LOOP vs TOOL-LOOP-NOINH",
+   "a": 7.317222222222222,
+   "b": 7.058888888888888,
+   "n": 15,
+   "p": 0.67877197265625,
+   "holm": 0.9916070181235237
+  }
+ ],
+ "D": [
+  {
+   "name": "D: TOOL-LOOP imitation dial at end vs 0.5",
+   "mean": 0.5606552871328624,
+   "n": 12,
+   "p": 0.30126953125,
+   "holm": 0.30126953125
+  }
+ ],
+ "table": {
+  "TOOL-LOOP": {
+   "n": 15,
+   "mean_pop": 7.317222222222222,
+   "extinct": 3,
+   "newborn": 0.8245771493511661,
+   "thirds": 0.8364083653558547,
+   "made": 15,
+   "any_meal": 15,
+   "sustained": 11,
+   "first_made_median": 99.0,
+   "first_meal_median": 541.0,
+   "tools_made_per_village": 13.533333333333333,
+   "tool_meals_per_village": 399.6666666666667,
+   "tool_meal_share": 0.08654915038907417,
+   "users_per_village": 7.133333333333334,
+   "users_median_sustained": 11.0,
+   "origins": {
+    "self": 23,
+    "imitated": 20,
+    "inherited": 64
+   }
+  },
+  "TOOL-OPEN": {
+   "n": 15,
+   "mean_pop": 1.3016666666666665,
+   "extinct": 13,
+   "newborn": 0.5953514739229026,
+   "thirds": 0.030797822912518254,
+   "made": 10,
+   "any_meal": 3,
+   "sustained": 0,
+   "first_made_median": 148.5,
+   "first_meal_median": 190.0,
+   "tools_made_per_village": 1.1333333333333333,
+   "tool_meals_per_village": 0.4666666666666667,
+   "tool_meal_share": 0.0006817296455005844,
+   "users_per_village": 0.2,
+   "users_median_sustained": null,
+   "origins": {
+    "self": 3,
+    "imitated": 0,
+    "inherited": 0
+   }
+  },
+  "NOTOOL-LOOP": {
+   "n": 15,
+   "mean_pop": 6.514444444444446,
+   "extinct": 0,
+   "newborn": 0.8427435296911115,
+   "thirds": 0.8067056718080325,
+   "made": 0,
+   "any_meal": 0,
+   "sustained": 0,
+   "first_made_median": null,
+   "first_meal_median": null,
+   "tools_made_per_village": 0.0,
+   "tool_meals_per_village": 0.0,
+   "tool_meal_share": 0.0,
+   "users_per_village": 0.0,
+   "users_median_sustained": null,
+   "origins": {
+    "self": 0,
+    "imitated": 0,
+    "inherited": 0
+   }
+  },
+  "TOOL-LOOP-NOIMIT": {
+   "n": 15,
+   "mean_pop": 6.862777777777778,
+   "extinct": 4,
+   "newborn": 0.7671188680983573,
+   "thirds": 0.6953514148303521,
+   "made": 15,
+   "any_meal": 15,
+   "sustained": 8,
+   "first_made_median": 99.0,
+   "first_meal_median": 413.0,
+   "tools_made_per_village": 12.666666666666666,
+   "tool_meals_per_village": 151.13333333333333,
+   "tool_meal_share": 0.036814498449146624,
+   "users_per_village": 4.4,
+   "users_median_sustained": 6.0,
+   "origins": {
+    "self": 48,
+    "imitated": 0,
+    "inherited": 18
+   }
+  },
+  "TOOL-LOOP-NOINH": {
+   "n": 15,
+   "mean_pop": 7.058888888888888,
+   "extinct": 1,
+   "newborn": 0.8466679263493706,
+   "thirds": 0.7834440935256525,
+   "made": 15,
+   "any_meal": 15,
+   "sustained": 11,
+   "first_made_median": 99.0,
+   "first_meal_median": 510.0,
+   "tools_made_per_village": 13.6,
+   "tool_meals_per_village": 245.73333333333332,
+   "tool_meal_share": 0.05708268161615536,
+   "users_per_village": 5.866666666666666,
+   "users_median_sustained": 7.0,
+   "origins": {
+    "self": 36,
+    "imitated": 52,
+    "inherited": 0
+   }
+  }
+ },
+ "curve": {
+  "TOOL-LOOP": {
+   "meal": [
+    0.0,
+    0.26666666666666666,
+    0.4666666666666667,
+    0.7333333333333333,
+    0.8666666666666667,
+    0.9333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "made": [
+    0.0,
+    0.8666666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "TOOL-OPEN": {
+   "meal": [
+    0.0,
+    0.13333333333333333,
+    0.13333333333333333,
+    0.13333333333333333,
+    0.13333333333333333,
+    0.13333333333333333,
+    0.13333333333333333,
+    0.13333333333333333,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "made": [
+    0.0,
+    0.4666666666666667,
+    0.6,
+    0.6666666666666666,
+    0.6666666666666666,
+    0.6666666666666666,
+    0.6666666666666666,
+    0.6666666666666666,
+    0.6666666666666666,
+    0.6666666666666666,
+    0.6666666666666666,
+    0.6666666666666666,
+    0.6666666666666666
+   ]
+  },
+  "NOTOOL-LOOP": {
+   "meal": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "made": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "TOOL-LOOP-NOIMIT": {
+   "meal": [
+    0.0,
+    0.26666666666666666,
+    0.5333333333333333,
+    0.8,
+    0.8666666666666667,
+    0.9333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "made": [
+    0.0,
+    0.8666666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "TOOL-LOOP-NOINH": {
+   "meal": [
+    0.0,
+    0.26666666666666666,
+    0.4666666666666667,
+    0.8,
+    0.9333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "made": [
+    0.0,
+    0.9333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "spread_end": {
+  "TOOL-LOOP": 0.2582679010308357,
+  "TOOL-OPEN": NaN,
+  "NOTOOL-LOOP": 0.0,
+  "TOOL-LOOP-NOIMIT": 0.18511478657156608,
+  "TOOL-LOOP-NOINH": 0.18354266211146464
+ },
+ "origin_by_time": {
+  "TOOL-LOOP 0-1000": {
+   "self": 18,
+   "imitated": 10,
+   "inherited": 1
+  },
+  "TOOL-LOOP 1000-2000": {
+   "self": 4,
+   "imitated": 9,
+   "inherited": 25
+  },
+  "TOOL-LOOP 2000-3000": {
+   "self": 1,
+   "imitated": 1,
+   "inherited": 38
+  },
+  "TOOL-LOOP-NOIMIT 0-1000": {
+   "self": 24,
+   "imitated": 0,
+   "inherited": 0
+  },
+  "TOOL-LOOP-NOIMIT 1000-2000": {
+   "self": 17,
+   "imitated": 0,
+   "inherited": 7
+  },
+  "TOOL-LOOP-NOIMIT 2000-3000": {
+   "self": 7,
+   "imitated": 0,
+   "inherited": 11
+  },
+  "TOOL-LOOP-NOINH 0-1000": {
+   "self": 21,
+   "imitated": 5,
+   "inherited": 0
+  },
+  "TOOL-LOOP-NOINH 1000-2000": {
+   "self": 7,
+   "imitated": 23,
+   "inherited": 0
+  },
+  "TOOL-LOOP-NOINH 2000-3000": {
+   "self": 8,
+   "imitated": 24,
+   "inherited": 0
+  }
+ },
+ "users_vs_nonusers": {
+  "n_users": 105,
+  "n_non": 317,
+  "imit_users": 0.5124990835916086,
+  "imit_non": 0.49551009830350173,
+  "off_users": 3.2666666666666666,
+  "off_non": 1.7350157728706626,
+  "age_users": 1047.895238095238,
+  "age_non": 623.4605678233438
+ }
+}

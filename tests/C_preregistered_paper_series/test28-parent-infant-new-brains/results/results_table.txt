@@ -1,0 +1,182 @@
+TEST 28 PARENT-INFANT WITH NEW BRAINS (changing world; s=2/7 cells n=240, seeds 28001-28080 x 3 individuals; other cells n=180)
+
+== Brain A - PRIMARY: infant survival to maturity, s = 2/7 (n = 240)
+KIN vs ALONE                       216/240  90.0% [85.6, 93.2]   vs 163/240  67.9% [61.8, 73.5]   p=2.95e-09 Holm=1.77e-08
+KIN vs UNCOUPLED                   216/240  90.0% [85.6, 93.2]   vs 156/240  65.0% [58.8, 70.8]   p=4.43e-11 Holm=3.1e-10
+KIN vs NOKIN                       216/240  90.0% [85.6, 93.2]   vs 172/240  71.7% [65.7, 77.0]   p=4.1e-07 Holm=1.23e-06
+KIN vs KIN_SCRAMBLED               216/240  90.0% [85.6, 93.2]   vs 163/240  67.9% [61.8, 73.5]   p=2.95e-09 Holm=1.77e-08
+KIN vs KIN_DELAYED                 216/240  90.0% [85.6, 93.2]   vs 171/240  71.2% [65.2, 76.6]   p=2.44e-07 Holm=9.74e-07
+KIN vs KIN_NOSELF                  216/240  90.0% [85.6, 93.2]   vs 218/240  90.8% [86.5, 93.9]   p=0.877 Holm=1
+UNCOUPLED vs ALONE                 156/240  65.0% [58.8, 70.8]   vs 163/240  67.9% [61.8, 73.5]   p=0.562 Holm=1
+
+== Brain A - SECONDARY: infant survival to maturity, s = 0 (n = 180)
+KIN vs ALONE                       146/180  81.1% [74.8, 86.2]   vs  77/180  42.8% [35.8, 50.1]   p=6.13e-14 Holm=4.29e-13
+KIN vs UNCOUPLED                   146/180  81.1% [74.8, 86.2]   vs  82/180  45.6% [38.4, 52.8]   p=2.65e-12 Holm=1.59e-11
+KIN vs NOKIN                       146/180  81.1% [74.8, 86.2]   vs  92/180  51.1% [43.9, 58.3]   p=2.32e-09 Holm=9.27e-09
+KIN vs KIN_SCRAMBLED               146/180  81.1% [74.8, 86.2]   vs 106/180  58.9% [51.6, 65.8]   p=6.12e-06 Holm=1.84e-05
+KIN vs KIN_DELAYED                 146/180  81.1% [74.8, 86.2]   vs  91/180  50.6% [43.3, 57.8]   p=1.23e-09 Holm=6.15e-09
+KIN vs KIN_NOSELF                  146/180  81.1% [74.8, 86.2]   vs 149/180  82.8% [76.6, 87.6]   p=0.784 Holm=1
+UNCOUPLED vs ALONE                  82/180  45.6% [38.4, 52.8]   vs  77/180  42.8% [35.8, 50.1]   p=0.671 Holm=1
+
+== Brain A - SECONDARY: parent survival to step 800 (cost)
+KIN vs UNCOUPLED, s=0.00           116/180  64.4% [57.2, 71.1]   vs 115/180  63.9% [56.6, 70.5]   p=1 Holm=1
+KIN vs UNCOUPLED, s=0.29           164/240  68.3% [62.2, 73.9]   vs 150/240  62.5% [56.2, 68.4]   p=0.212 Holm=0.424
+
+== Brain A - SECONDARY: KIN vs ALONE at each dial level
+s=0.000                            146/180  81.1% [74.8, 86.2]   vs  77/180  42.8% [35.8, 50.1]   p=6.13e-14 Holm=4.9e-13
+s=0.143                            159/180  88.3% [82.8, 92.2]   vs 108/180  60.0% [52.7, 66.9]   p=8.12e-10 Holm=5.68e-09
+s=0.286                            216/240  90.0% [85.6, 93.2]   vs 163/240  67.9% [61.8, 73.5]   p=2.95e-09 Holm=1.77e-08
+s=0.429                            163/180  90.6% [85.4, 94.0]   vs 130/180  72.2% [65.3, 78.2]   p=1.06e-05 Holm=5.32e-05
+s=0.571                            159/180  88.3% [82.8, 92.2]   vs 138/180  76.7% [70.0, 82.2]   p=0.00524 Holm=0.00981
+s=0.714                            169/180  93.9% [89.4, 96.6]   vs 142/180  78.9% [72.4, 84.2]   p=4.47e-05 Holm=0.000179
+s=0.857                            166/180  92.2% [87.4, 95.3]   vs 144/180  80.0% [73.6, 85.2]   p=0.0012 Holm=0.00359
+s=1.000                            170/180  94.4% [90.1, 97.0]   vs 153/180  85.0% [79.1, 89.5]   p=0.00491 Holm=0.00981
+
+== Brain A - SECONDARY: maturation speed (s = 2/7), KIN vs ALONE
+M=150                              172/180  95.6% [91.5, 97.7]   vs 145/180  80.6% [74.2, 85.7]   p=1.36e-05 Holm=1.36e-05
+M=600                              146/180  81.1% [74.8, 86.2]   vs  99/180  55.0% [47.7, 62.1]   p=1.5e-07 Holm=3e-07
+
+== Brain A - SECONDARY (Test 27 check): self-model removal (no-self-model vs with)
+ALONE_NOSELF vs ALONE, s=2/7       171/240  71.2% [65.2, 76.6]   vs 163/240  67.9% [61.8, 73.5]   p=0.487 Holm=1
+ALONE_NOSELF vs ALONE, s=1 (maturity) 156/180  86.7% [80.9, 90.9]   vs 153/180  85.0% [79.1, 89.5]   p=0.763 Holm=1
+ALONE_NOSELF vs ALONE, s=1 (alive 800) 122/180  67.8% [60.6, 74.2]   vs 120/180  66.7% [59.5, 73.1]   p=0.911 Holm=1
+KIN_BOTH_NOSELF vs KIN, s=2/7      215/240  89.6% [85.1, 92.8]   vs 216/240  90.0% [85.6, 93.2]   p=1 Holm=1
+KIN_NOSELF vs KIN, s=2/7 (parent only) 218/240  90.8% [86.5, 93.9]   vs 216/240  90.0% [85.6, 93.2]   p=0.877 Holm=1
+
+== Brain A - descriptive: maturity | alive800 | parent800 | energy given | gives (needy) failed | help-moves (closer) | infant meals
+ALONE            s=0.000 M=300 | mature  77/180  42.8% [35.8, 50.1]   per-indiv [21, 30, 26] | alive800  34.4% | meals 115
+KIN              s=0.000 M=300 | mature 146/180  81.1% [74.8, 86.2]   per-indiv [43, 52, 51] | alive800  64.4% | parent800  64.4% | given 0.208 | gives 375 (375) failed 0 | help-moves 985 (970) | meals 208
+ALONE            s=0.143 M=300 | mature 108/180  60.0% [52.7, 66.9]   per-indiv [37, 37, 34] | alive800  45.6% | meals 163
+KIN              s=0.143 M=300 | mature 159/180  88.3% [82.8, 92.2]   per-indiv [53, 51, 55] | alive800  75.0% | parent800  67.2% | given 0.114 | gives 206 (206) failed 0 | help-moves 547 (534) | meals 236
+ALONE            s=0.286 M=300 | mature 163/240  67.9% [61.8, 73.5]   per-indiv [54, 58, 51] | alive800  51.2% | meals 189
+KIN              s=0.286 M=300 | mature 216/240  90.0% [85.6, 93.2]   per-indiv [72, 71, 73] | alive800  72.5% | parent800  68.3% | given 0.115 | gives 277 (277) failed 0 | help-moves 845 (829) | meals 244
+ALONE            s=0.429 M=300 | mature 130/180  72.2% [65.3, 78.2]   per-indiv [42, 45, 43] | alive800  52.2% | meals 203
+KIN              s=0.429 M=300 | mature 163/180  90.6% [85.4, 94.0]   per-indiv [48, 57, 58] | alive800  72.8% | parent800  73.3% | given 0.091 | gives 163 (163) failed 0 | help-moves 575 (554) | meals 259
+ALONE            s=0.571 M=300 | mature 138/180  76.7% [70.0, 82.2]   per-indiv [46, 47, 45] | alive800  53.9% | meals 221
+KIN              s=0.571 M=300 | mature 159/180  88.3% [82.8, 92.2]   per-indiv [53, 53, 53] | alive800  70.6% | parent800  67.8% | given 0.066 | gives 119 (119) failed 0 | help-moves 545 (533) | meals 258
+ALONE            s=0.714 M=300 | mature 142/180  78.9% [72.4, 84.2]   per-indiv [48, 50, 44] | alive800  61.1% | meals 240
+KIN              s=0.714 M=300 | mature 169/180  93.9% [89.4, 96.6]   per-indiv [56, 58, 55] | alive800  76.1% | parent800  58.9% | given 0.056 | gives 101 (101) failed 0 | help-moves 339 (334) | meals 284
+ALONE            s=0.857 M=300 | mature 144/180  80.0% [73.6, 85.2]   per-indiv [49, 47, 48] | alive800  61.1% | meals 248
+KIN              s=0.857 M=300 | mature 166/180  92.2% [87.4, 95.3]   per-indiv [56, 57, 53] | alive800  73.9% | parent800  63.3% | given 0.037 | gives 66 (66) failed 0 | help-moves 374 (365) | meals 287
+ALONE            s=1.000 M=300 | mature 153/180  85.0% [79.1, 89.5]   per-indiv [47, 53, 53] | alive800  66.7% | meals 273
+KIN              s=1.000 M=300 | mature 170/180  94.4% [90.1, 97.0]   per-indiv [55, 59, 56] | alive800  77.8% | parent800  65.0% | given 0.039 | gives 70 (70) failed 0 | help-moves 299 (297) | meals 305
+UNCOUPLED        s=0.000 M=300 | mature  82/180  45.6% [38.4, 52.8]   per-indiv [29, 27, 26] | alive800  33.3% | parent800  63.9% | given 0.000 | gives 0 (0) failed 0 | help-moves 0 (0) | meals 110
+NOKIN            s=0.000 M=300 | mature  92/180  51.1% [43.9, 58.3]   per-indiv [30, 32, 30] | alive800  34.4% | parent800  69.4% | given 0.001 | gives 2 (2) failed 0 | help-moves 0 (0) | meals 123
+KIN_SCRAMBLED    s=0.000 M=300 | mature 106/180  58.9% [51.6, 65.8]   per-indiv [36, 36, 34] | alive800  45.6% | parent800  62.2% | given 0.399 | gives 327 (4) failed 391 | help-moves 14026 (5000) | meals 150
+KIN_DELAYED      s=0.000 M=300 | mature  91/180  50.6% [43.3, 57.8]   per-indiv [30, 32, 29] | alive800  35.6% | parent800  66.1% | given 0.296 | gives 180 (0) failed 353 | help-moves 851 (661) | meals 123
+KIN_NOSELF       s=0.000 M=300 | mature 149/180  82.8% [76.6, 87.6]   per-indiv [46, 48, 55] | alive800  71.7% | parent800  65.0% | given 0.220 | gives 396 (396) failed 0 | help-moves 905 (900) | meals 212
+UNCOUPLED        s=0.286 M=300 | mature 156/240  65.0% [58.8, 70.8]   per-indiv [49, 50, 57] | alive800  45.4% | parent800  62.5% | given 0.000 | gives 0 (0) failed 0 | help-moves 0 (0) | meals 172
+NOKIN            s=0.286 M=300 | mature 172/240  71.7% [65.7, 77.0]   per-indiv [58, 55, 59] | alive800  56.7% | parent800  65.8% | given 0.000 | gives 0 (0) failed 0 | help-moves 0 (0) | meals 194
+KIN_SCRAMBLED    s=0.286 M=300 | mature 163/240  67.9% [61.8, 73.5]   per-indiv [52, 55, 56] | alive800  54.6% | parent800  62.9% | given 0.435 | gives 488 (3) failed 555 | help-moves 21320 (7465) | meals 189
+KIN_DELAYED      s=0.286 M=300 | mature 171/240  71.2% [65.2, 76.6]   per-indiv [58, 55, 58] | alive800  54.6% | parent800  65.0% | given 0.130 | gives 86 (0) failed 225 | help-moves 836 (651) | meals 190
+KIN_NOSELF       s=0.286 M=300 | mature 218/240  90.8% [86.5, 93.9]   per-indiv [73, 73, 72] | alive800  76.2% | parent800  70.8% | given 0.124 | gives 297 (297) failed 0 | help-moves 871 (857) | meals 249
+ALONE            s=0.286 M=150 | mature 145/180  80.6% [74.2, 85.7]   per-indiv [47, 48, 50] | alive800  58.3% | meals 223
+KIN              s=0.286 M=150 | mature 172/180  95.6% [91.5, 97.7]   per-indiv [56, 57, 59] | alive800  77.8% | parent800  67.2% | given 0.092 | gives 166 (166) failed 0 | help-moves 545 (540) | meals 276
+ALONE            s=0.286 M=600 | mature  99/180  55.0% [47.7, 62.1]   per-indiv [28, 42, 29] | alive800  47.2% | meals 147
+KIN              s=0.286 M=600 | mature 146/180  81.1% [74.8, 86.2]   per-indiv [44, 51, 51] | alive800  70.0% | parent800  71.1% | given 0.173 | gives 312 (312) failed 0 | help-moves 797 (783) | meals 202
+ALONE_NOSELF     s=0.286 M=300 | mature 171/240  71.2% [65.2, 76.6]   per-indiv [55, 58, 58] | alive800  57.9% | meals 227
+ALONE_NOSELF     s=1.000 M=300 | mature 156/180  86.7% [80.9, 90.9]   per-indiv [48, 54, 54] | alive800  67.8% | meals 324
+KIN_BOTH_NOSELF  s=0.286 M=300 | mature 215/240  89.6% [85.1, 92.8]   per-indiv [69, 73, 73] | alive800  72.9% | parent800  67.1% | given 0.114 | gives 273 (273) failed 0 | help-moves 890 (873) | meals 280
+
+== Brain A - DIAL vs CLIFF (infant maturity across s)
+ALONE  y% = [42.8, 60.0, 67.9, 72.2, 76.7, 78.9, 80.0, 85.0]
+       logistic w=0.968 [95% CI 0.480-2.197] | BIC(lin)-BIC(logi)=8.9, BIC(lin)-BIC(step)=-18.8 | largest jump 41% of rise | VERDICT SMOOTH
+KIN    y% = [81.1, 88.3, 90.0, 90.6, 88.3, 93.9, 92.2, 94.4]
+       logistic w=0.968 [95% CI 0.004-2.197] | BIC(lin)-BIC(logi)=-2.7, BIC(lin)-BIC(step)=-4.5 | largest jump 54% of rise | VERDICT SMOOTH
+KIN - ALONE (points): [38.3, 28.3, 22.1, 18.3, 11.7, 15.0, 12.2, 9.4]
+
+== Brain B - PRIMARY: infant survival to maturity, s = 2/7 (n = 240)
+KIN vs ALONE                       145/240  60.4% [54.1, 66.4]   vs  43/240  17.9% [13.6, 23.3]   p=5.63e-22 Holm=3.38e-21
+KIN vs UNCOUPLED                   145/240  60.4% [54.1, 66.4]   vs  41/240  17.1% [12.8, 22.4]   p=6.26e-23 Holm=4.38e-22
+KIN vs NOKIN                       145/240  60.4% [54.1, 66.4]   vs  64/240  26.7% [21.5, 32.6]   p=1e-13 Holm=3e-13
+KIN vs KIN_SCRAMBLED               145/240  60.4% [54.1, 66.4]   vs  44/240  18.3% [13.9, 23.7]   p=1.64e-21 Holm=8.19e-21
+KIN vs KIN_DELAYED                 145/240  60.4% [54.1, 66.4]   vs  46/240  19.2% [14.7, 24.6]   p=1.31e-20 Holm=5.25e-20
+KIN vs KIN_NOSELF                  145/240  60.4% [54.1, 66.4]   vs 156/240  65.0% [58.8, 70.8]   p=0.345 Holm=0.691
+UNCOUPLED vs ALONE                  41/240  17.1% [12.8, 22.4]   vs  43/240  17.9% [13.6, 23.3]   p=0.904 Holm=0.904
+
+== Brain B - SECONDARY: infant survival to maturity, s = 0 (n = 180)
+KIN vs ALONE                        82/180  45.6% [38.4, 52.8]   vs   2/180   1.1% [0.3, 4.0]     p=3.4e-27 Holm=1.7e-26
+KIN vs UNCOUPLED                    82/180  45.6% [38.4, 52.8]   vs   3/180   1.7% [0.6, 4.8]     p=6.25e-26 Holm=2.5e-25
+KIN vs NOKIN                        82/180  45.6% [38.4, 52.8]   vs   6/180   3.3% [1.5, 7.1]     p=9.28e-23 Holm=2.78e-22
+KIN vs KIN_SCRAMBLED                82/180  45.6% [38.4, 52.8]   vs   0/180   0.0% [0.0, 2.1]     p=2.3e-30 Holm=1.61e-29
+KIN vs KIN_DELAYED                  82/180  45.6% [38.4, 52.8]   vs   0/180   0.0% [0.0, 2.1]     p=2.3e-30 Holm=1.61e-29
+KIN vs KIN_NOSELF                   82/180  45.6% [38.4, 52.8]   vs  92/180  51.1% [43.9, 58.3]   p=0.343 Holm=0.685
+UNCOUPLED vs ALONE                   3/180   1.7% [0.6, 4.8]     vs   2/180   1.1% [0.3, 4.0]     p=1 Holm=1
+
+== Brain B - SECONDARY: parent survival to step 800 (cost)
+KIN vs UNCOUPLED, s=0.00            85/180  47.2% [40.1, 54.5]   vs  71/180  39.4% [32.6, 46.7]   p=0.167 Holm=0.333
+KIN vs UNCOUPLED, s=0.29           105/240  43.8% [37.6, 50.1]   vs 105/240  43.8% [37.6, 50.1]   p=1 Holm=1
+
+== Brain B - SECONDARY: KIN vs ALONE at each dial level
+s=0.000                             82/180  45.6% [38.4, 52.8]   vs   2/180   1.1% [0.3, 4.0]     p=3.4e-27 Holm=2.72e-26
+s=0.143                             91/180  50.6% [43.3, 57.8]   vs   6/180   3.3% [1.5, 7.1]     p=1.34e-26 Holm=9.41e-26
+s=0.286                            145/240  60.4% [54.1, 66.4]   vs  43/240  17.9% [13.6, 23.3]   p=5.63e-22 Holm=3.38e-21
+s=0.429                            138/180  76.7% [70.0, 82.2]   vs  66/180  36.7% [30.0, 43.9]   p=1.8e-14 Holm=9e-14
+s=0.571                            162/180  90.0% [84.7, 93.6]   vs 123/180  68.3% [61.2, 74.7]   p=5.12e-07 Holm=2.05e-06
+s=0.714                            160/180  88.9% [83.5, 92.7]   vs 142/180  78.9% [72.4, 84.2]   p=0.0143 Holm=0.0286
+s=0.857                            162/180  90.0% [84.7, 93.6]   vs 141/180  78.3% [71.8, 83.7]   p=0.00361 Holm=0.0108
+s=1.000                            167/180  92.8% [88.0, 95.7]   vs 152/180  84.4% [78.4, 89.0]   p=0.0193 Holm=0.0286
+
+== Brain B - SECONDARY: maturation speed (s = 2/7), KIN vs ALONE
+M=150                              159/180  88.3% [82.8, 92.2]   vs 120/180  66.7% [59.5, 73.1]   p=1.12e-06 Holm=1.12e-06
+M=600                               56/180  31.1% [24.8, 38.2]   vs   2/180   1.1% [0.3, 4.0]     p=1.02e-16 Holm=2.03e-16
+
+== Brain B - SECONDARY (Test 27 check): self-model removal (no-self-model vs with)
+ALONE_NOSELF vs ALONE, s=2/7       118/240  49.2% [42.9, 55.5]   vs  43/240  17.9% [13.6, 23.3]   p=4.05e-13 Holm=2.02e-12
+ALONE_NOSELF vs ALONE, s=1 (maturity) 145/180  80.6% [74.2, 85.7]   vs 152/180  84.4% [78.4, 89.0]   p=0.405 Holm=0.691
+ALONE_NOSELF vs ALONE, s=1 (alive 800)  98/180  54.4% [47.2, 61.6]   vs  71/180  39.4% [32.6, 46.7]   p=0.00596 Holm=0.0179
+KIN_BOTH_NOSELF vs KIN, s=2/7      193/240  80.4% [74.9, 84.9]   vs 145/240  60.4% [54.1, 66.4]   p=2.22e-06 Holm=8.87e-06
+KIN_NOSELF vs KIN, s=2/7 (parent only) 156/240  65.0% [58.8, 70.8]   vs 145/240  60.4% [54.1, 66.4]   p=0.345 Holm=0.691
+
+== Brain B - descriptive: maturity | alive800 | parent800 | energy given | gives (needy) failed | help-moves (closer) | infant meals
+ALONE            s=0.000 M=300 | mature   2/180   1.1% [0.3, 4.0]     per-indiv [0, 0, 2] | alive800   0.0% | meals 0
+KIN              s=0.000 M=300 | mature  82/180  45.6% [38.4, 52.8]   per-indiv [19, 34, 29] | alive800  30.0% | parent800  47.2% | given 0.942 | gives 1695 (1695) failed 0 | help-moves 5102 (5090) | meals 11
+ALONE            s=0.143 M=300 | mature   6/180   3.3% [1.5, 7.1]     per-indiv [0, 3, 3] | alive800   1.7% | meals 1
+KIN              s=0.143 M=300 | mature  91/180  50.6% [43.3, 57.8]   per-indiv [24, 36, 31] | alive800  33.3% | parent800  48.9% | given 0.798 | gives 1436 (1436) failed 0 | help-moves 4529 (4515) | meals 14
+ALONE            s=0.286 M=300 | mature  43/240  17.9% [13.6, 23.3]   per-indiv [5, 24, 14] | alive800   7.5% | meals 6
+KIN              s=0.286 M=300 | mature 145/240  60.4% [54.1, 66.4]   per-indiv [35, 60, 50] | alive800  37.9% | parent800  43.8% | given 0.564 | gives 1354 (1354) failed 0 | help-moves 4350 (4326) | meals 19
+ALONE            s=0.429 M=300 | mature  66/180  36.7% [30.0, 43.9]   per-indiv [8, 34, 24] | alive800  16.1% | meals 13
+KIN              s=0.429 M=300 | mature 138/180  76.7% [70.0, 82.2]   per-indiv [34, 52, 52] | alive800  56.7% | parent800  56.7% | given 0.322 | gives 580 (580) failed 0 | help-moves 2120 (2105) | meals 28
+ALONE            s=0.571 M=300 | mature 123/180  68.3% [61.2, 74.7]   per-indiv [38, 42, 43] | alive800  29.4% | meals 25
+KIN              s=0.571 M=300 | mature 162/180  90.0% [84.7, 93.6]   per-indiv [52, 58, 52] | alive800  63.3% | parent800  49.4% | given 0.128 | gives 231 (231) failed 0 | help-moves 930 (920) | meals 37
+ALONE            s=0.714 M=300 | mature 142/180  78.9% [72.4, 84.2]   per-indiv [49, 43, 50] | alive800  35.6% | meals 33
+KIN              s=0.714 M=300 | mature 160/180  88.9% [83.5, 92.7]   per-indiv [51, 56, 53] | alive800  55.6% | parent800  47.2% | given 0.061 | gives 109 (109) failed 0 | help-moves 593 (585) | meals 39
+ALONE            s=0.857 M=300 | mature 141/180  78.3% [71.8, 83.7]   per-indiv [45, 51, 45] | alive800  42.2% | meals 39
+KIN              s=0.857 M=300 | mature 162/180  90.0% [84.7, 93.6]   per-indiv [55, 56, 51] | alive800  61.7% | parent800  48.9% | given 0.034 | gives 61 (61) failed 0 | help-moves 405 (395) | meals 46
+ALONE            s=1.000 M=300 | mature 152/180  84.4% [78.4, 89.0]   per-indiv [49, 51, 52] | alive800  39.4% | meals 43
+KIN              s=1.000 M=300 | mature 167/180  92.8% [88.0, 95.7]   per-indiv [55, 57, 55] | alive800  57.8% | parent800  53.3% | given 0.029 | gives 53 (53) failed 0 | help-moves 384 (373) | meals 51
+UNCOUPLED        s=0.000 M=300 | mature   3/180   1.7% [0.6, 4.8]     per-indiv [1, 1, 1] | alive800   1.1% | parent800  39.4% | given 0.000 | gives 0 (0) failed 0 | help-moves 0 (0) | meals 1
+NOKIN            s=0.000 M=300 | mature   6/180   3.3% [1.5, 7.1]     per-indiv [0, 3, 3] | alive800   1.7% | parent800  41.7% | given 0.033 | gives 60 (60) failed 0 | help-moves 247 (247) | meals 1
+KIN_SCRAMBLED    s=0.000 M=300 | mature   0/180   0.0% [0.0, 2.1]     per-indiv [0, 0, 0] | alive800   0.0% | parent800  43.9% | given 0.077 | gives 12 (2) failed 127 | help-moves 3003 (1782) | meals 0
+KIN_DELAYED      s=0.000 M=300 | mature   0/180   0.0% [0.0, 2.1]     per-indiv [0, 0, 0] | alive800   0.0% | parent800  42.2% | given 0.453 | gives 1 (0) failed 815 | help-moves 1400 (1078) | meals 0
+KIN_NOSELF       s=0.000 M=300 | mature  92/180  51.1% [43.9, 58.3]   per-indiv [23, 37, 32] | alive800  35.6% | parent800  61.7% | given 1.047 | gives 1884 (1884) failed 0 | help-moves 4839 (4816) | meals 13
+UNCOUPLED        s=0.286 M=300 | mature  41/240  17.1% [12.8, 22.4]   per-indiv [2, 22, 17] | alive800   8.3% | parent800  43.8% | given 0.000 | gives 0 (0) failed 0 | help-moves 0 (0) | meals 6
+NOKIN            s=0.286 M=300 | mature  64/240  26.7% [21.5, 32.6]   per-indiv [12, 32, 20] | alive800  17.5% | parent800  52.1% | given 0.063 | gives 151 (151) failed 0 | help-moves 514 (514) | meals 9
+KIN_SCRAMBLED    s=0.286 M=300 | mature  44/240  18.3% [13.9, 23.7]   per-indiv [5, 25, 14] | alive800  10.8% | parent800  45.4% | given 0.175 | gives 41 (3) failed 380 | help-moves 8133 (4640) | meals 6
+KIN_DELAYED      s=0.286 M=300 | mature  46/240  19.2% [14.7, 24.6]   per-indiv [5, 26, 15] | alive800  10.4% | parent800  47.1% | given 0.390 | gives 42 (4) failed 893 | help-moves 2128 (1592) | meals 6
+KIN_NOSELF       s=0.286 M=300 | mature 156/240  65.0% [58.8, 70.8]   per-indiv [37, 62, 57] | alive800  42.5% | parent800  65.4% | given 0.614 | gives 1474 (1474) failed 0 | help-moves 4271 (4247) | meals 21
+ALONE            s=0.286 M=150 | mature 120/180  66.7% [59.5, 73.1]   per-indiv [28, 46, 46] | alive800  29.4% | meals 22
+KIN              s=0.286 M=150 | mature 159/180  88.3% [82.8, 92.2]   per-indiv [47, 56, 56] | alive800  58.3% | parent800  55.6% | given 0.169 | gives 304 (304) failed 0 | help-moves 1275 (1261) | meals 35
+ALONE            s=0.286 M=600 | mature   2/180   1.1% [0.3, 4.0]     per-indiv [0, 1, 1] | alive800   0.6% | meals 1
+KIN              s=0.286 M=600 | mature  56/180  31.1% [24.8, 38.2]   per-indiv [9, 26, 21] | alive800  25.6% | parent800  50.6% | given 1.050 | gives 1890 (1890) failed 0 | help-moves 5739 (5707) | meals 9
+ALONE_NOSELF     s=0.286 M=300 | mature 118/240  49.2% [42.9, 55.5]   per-indiv [23, 48, 47] | alive800  22.5% | meals 20
+ALONE_NOSELF     s=1.000 M=300 | mature 145/180  80.6% [74.2, 85.7]   per-indiv [45, 52, 48] | alive800  54.4% | meals 72
+KIN_BOTH_NOSELF  s=0.286 M=300 | mature 193/240  80.4% [74.9, 84.9]   per-indiv [62, 63, 68] | alive800  59.2% | parent800  64.6% | given 0.197 | gives 474 (474) failed 0 | help-moves 1710 (1663) | meals 36
+
+== Brain B - DIAL vs CLIFF (infant maturity across s)
+ALONE  y% = [1.1, 3.3, 17.9, 36.7, 68.3, 78.9, 78.3, 84.4]
+       logistic w=0.427 [95% CI 0.337-0.539] | BIC(lin)-BIC(logi)=96.2, BIC(lin)-BIC(step)=-31.9 | largest jump 38% of rise | VERDICT SMOOTH
+KIN    y% = [45.6, 50.6, 60.4, 76.7, 90.0, 88.9, 90.0, 92.8]
+       logistic w=0.379 [95% CI 0.188-0.766] | BIC(lin)-BIC(logi)=43.6, BIC(lin)-BIC(step)=18.8 | largest jump 34% of rise | VERDICT SMOOTH
+KIN - ALONE (points): [44.4, 47.2, 42.5, 40.0, 21.7, 10.0, 11.7, 8.3]
+
+== REPLICATION vs Test 19 (primary family, s = 2/7, infant maturity)
+KIN vs ALONE             orig 62.8 vs 20.6 Holm 2.3e-15 | A: 90.0 vs 67.9, Holm 1.8e-08 -> replicated | B: 60.4 vs 17.9, Holm 3.4e-21 -> replicated
+KIN vs UNCOUPLED         orig 62.8 vs 25.0 Holm 3.4e-12 | A: 90.0 vs 65.0, Holm 3.1e-10 -> replicated | B: 60.4 vs 17.1, Holm 4.4e-22 -> replicated
+KIN vs NOKIN             orig 62.8 vs 33.3 Holm 1.3e-07 | A: 90.0 vs 71.7, Holm 1.2e-06 -> replicated | B: 60.4 vs 26.7, Holm 3e-13 -> replicated
+KIN vs KIN_SCRAMBLED     orig 62.8 vs 36.7 Holm 3.3e-06 | A: 90.0 vs 67.9, Holm 1.8e-08 -> replicated | B: 60.4 vs 18.3, Holm 8.2e-21 -> replicated
+KIN vs KIN_DELAYED       orig 62.8 vs 31.7 Holm 2.4e-08 | A: 90.0 vs 71.2, Holm 9.7e-07 -> replicated | B: 60.4 vs 19.2, Holm 5.3e-20 -> replicated
+KIN vs KIN_NOSELF        orig 62.8 vs 59.4 Holm 0.76 | A: 90.0 vs 90.8, Holm 1 -> replicated | B: 60.4 vs 65.0, Holm 0.69 -> replicated
+UNCOUPLED vs ALONE       orig 25.0 vs 20.6 Holm 0.76 | A: 65.0 vs 67.9, Holm 1 -> replicated | B: 17.1 vs 17.9, Holm 0.9 -> replicated
+Dial (P5) Brain A: ALONE SMOOTH, KIN SMOOTH (original: ALONE SMOOTH, KIN SMOOTH)
+Dial (P5) Brain B: ALONE SMOOTH, KIN SMOOTH (original: ALONE SMOOTH, KIN SMOOTH)

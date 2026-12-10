@@ -1,0 +1,5 @@
+ALONE 0.0 {'infant_mature': 0, 'infant_alive_800': 0, 'infant_life': 96, 'infant_blocked_acts': 79, 'parent_alive_800': '', 'parent_energy_given': '', 'gives': '', 'needy_gives': '', 'failed_gives': '', 'help_moves': ''}
+KIN 0.0 {'infant_mature': 1, 'infant_alive_800': 1, 'infant_life': 800, 'infant_blocked_acts': 142, 'parent_alive_800': 1, 'parent_energy_given': 0.0, 'gives': 0, 'needy_gives': 0, 'failed_gives': 0, 'help_moves': 0}
+NOKIN 0.0 {'infant_mature': 1, 'infant_alive_800': 1, 'infant_life': 800, 'infant_blocked_acts': 142, 'parent_alive_800': 1, 'parent_energy_given': 0.0, 'gives': 0, 'needy_gives': 0, 'failed_gives': 0, 'help_moves': 0}
+KIN_SCRAMBLED 0.29 {'infant_mature': 1, 'infant_alive_800': 1, 'infant_life': 800, 'infant_blocked_acts': 109, 'parent_alive_800': 1, 'parent_energy_given': 0.8, 'gives': 5, 'needy_gives': 0, 'failed_gives': 3, 'help_moves': 134}
+ALONE 1.0 {'infant_mature': 1, 'infant_alive_800': 1, 'infant_life': 800, 'infant_blocked_acts': 0, 'parent_alive_800': '', 'parent_energy_given': '', 'gives': '', 'needy_gives': '', 'failed_gives': '', 'help_moves': ''}

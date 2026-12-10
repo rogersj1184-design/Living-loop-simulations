@@ -1,0 +1,1124 @@
+{
+ "Q1": [
+  {
+   "label": "Q1 fresh-period newborn survival: BM vs MO (body effect | full mind)",
+   "mean_1": 0.8574019607843139,
+   "mean_2": 0.8649134199134199,
+   "p_raw": 0.950061548156899,
+   "n": "15/15",
+   "p_sens": 0.8065346360113491,
+   "p_holm": 0.950061548156899
+  },
+  {
+   "label": "Q1 fresh-period newborn survival: BO vs NO (body effect | blank mind)",
+   "mean_1": 0.8123544973544975,
+   "mean_2": 0.7368119975262831,
+   "p_raw": 0.14105301478277152,
+   "n": "15/14",
+   "p_sens": 0.08686008151624075,
+   "p_holm": 0.42315904434831453
+  },
+  {
+   "label": "Q1 fresh-period newborn survival: BM vs BO (mind effect | inherited body)",
+   "mean_1": 0.8574019607843139,
+   "mean_2": 0.8123544973544975,
+   "p_raw": 0.4277552625748118,
+   "n": "15/15",
+   "p_sens": 0.4428630039324313,
+   "p_holm": 0.8555105251496236
+  },
+  {
+   "label": "Q1 fresh-period newborn survival: MO vs NO (mind effect | random body)",
+   "mean_1": 0.8649134199134199,
+   "mean_2": 0.7368119975262831,
+   "p_raw": 0.004422873935532183,
+   "n": "15/14",
+   "p_sens": 0.0052490234375,
+   "p_holm": 0.01769149574212873
+  }
+ ],
+ "Q2a": [
+  {
+   "label": "Q2a BM-LOOP: metab gene, living at end vs founders' mean",
+   "mean_1": 0.6691587435236188,
+   "mean_2": 0.5,
+   "p_raw": 0.0008544921875,
+   "n": "15",
+   "p_holm": 0.0076904296875
+  },
+  {
+   "label": "Q2a BM-LOOP: reserve gene, living at end vs founders' mean",
+   "mean_1": 0.4676441985188687,
+   "mean_2": 0.5,
+   "p_raw": 0.27685546875,
+   "n": "15",
+   "p_holm": 0.5537109375
+  },
+  {
+   "label": "Q2a BM-LOOP: heart gene, living at end vs founders' mean",
+   "mean_1": 0.4006558182646634,
+   "mean_2": 0.5,
+   "p_raw": 0.12054443359375,
+   "n": "15",
+   "p_holm": 0.36163330078125
+  },
+  {
+   "label": "Q2a BM-LOOP: speed gene, living at end vs founders' mean",
+   "mean_1": 0.35611534662451766,
+   "mean_2": 0.5,
+   "p_raw": 0.00335693359375,
+   "n": "15",
+   "p_holm": 0.02349853515625
+  },
+  {
+   "label": "Q2a BM-LOOP: sense gene, living at end vs founders' mean",
+   "mean_1": 0.6430276918452855,
+   "mean_2": 0.5,
+   "p_raw": 0.00201416015625,
+   "n": "15",
+   "p_holm": 0.01611328125
+  },
+  {
+   "label": "Q2a BO-LOOP: metab gene, living at end vs founders' mean",
+   "mean_1": 0.6965854973042586,
+   "mean_2": 0.5,
+   "p_raw": 0.00042724609375,
+   "n": "15",
+   "p_holm": 0.0042724609375
+  },
+  {
+   "label": "Q2a BO-LOOP: reserve gene, living at end vs founders' mean",
+   "mean_1": 0.4855952894571229,
+   "mean_2": 0.5,
+   "p_raw": 0.93408203125,
+   "n": "15",
+   "p_holm": 0.93408203125
+  },
+  {
+   "label": "Q2a BO-LOOP: heart gene, living at end vs founders' mean",
+   "mean_1": 0.3885387897546607,
+   "mean_2": 0.5,
+   "p_raw": 0.02154541015625,
+   "n": "15",
+   "p_holm": 0.086181640625
+  },
+  {
+   "label": "Q2a BO-LOOP: speed gene, living at end vs founders' mean",
+   "mean_1": 0.3791723092622128,
+   "mean_2": 0.5,
+   "p_raw": 0.01025390625,
+   "n": "15",
+   "p_holm": 0.05126953125
+  },
+  {
+   "label": "Q2a BO-LOOP: sense gene, living at end vs founders' mean",
+   "mean_1": 0.6225771586803858,
+   "mean_2": 0.5,
+   "p_raw": 0.0067138671875,
+   "n": "15",
+   "p_holm": 0.040283203125
+  }
+ ],
+ "Q2b": [
+  {
+   "label": "Q2b population last third / first third: BM vs MO (body effect | full mind)",
+   "mean_1": 1.1778544036336238,
+   "mean_2": 0.8946980163780052,
+   "p_raw": 0.03101661143801677,
+   "n": "15/15",
+   "p_sens": 0.05535888671875,
+   "p_holm": 0.09304983431405031
+  },
+  {
+   "label": "Q2b population last third / first third: BO vs NO (body effect | blank mind)",
+   "mean_1": 0.8719363197943975,
+   "mean_2": 0.8148959899437647,
+   "p_raw": 0.6482039260122094,
+   "n": "15/15",
+   "p_sens": 0.52447509765625,
+   "p_holm": 1.0
+  },
+  {
+   "label": "Q2b population last third / first third: BM vs BO (mind effect | inherited body)",
+   "mean_1": 1.1778544036336238,
+   "mean_2": 0.8719363197943975,
+   "p_raw": 0.01140098291155517,
+   "n": "15/15",
+   "p_sens": 0.012451171875,
+   "p_holm": 0.04560393164622068
+  },
+  {
+   "label": "Q2b population last third / first third: MO vs NO (mind effect | random body)",
+   "mean_1": 0.8946980163780052,
+   "mean_2": 0.8148959899437647,
+   "p_raw": 0.9338864180775845,
+   "n": "15/15",
+   "p_sens": 0.803955078125,
+   "p_holm": 1.0
+  }
+ ],
+ "Q2c": [
+  {
+   "label": "Q2c BM-LOOP newborn survival, births in last third vs first third",
+   "mean_1": 0.8487833172637095,
+   "mean_2": 0.830371884450832,
+   "p_raw": 0.5300566762898097,
+   "n": "15",
+   "p_holm": 1.0
+  },
+  {
+   "label": "Q2c BO-LOOP newborn survival, births in last third vs first third",
+   "mean_1": 0.8399659863945577,
+   "mean_2": 0.7787704887704888,
+   "p_raw": 0.27182951833584557,
+   "n": "14",
+   "p_holm": 1.0
+  },
+  {
+   "label": "Q2c MO-LOOP newborn survival, births in last third vs first third",
+   "mean_1": 0.8223373567503123,
+   "mean_2": 0.8272249536955419,
+   "p_raw": 0.83935546875,
+   "n": "13",
+   "p_holm": 1.0
+  },
+  {
+   "label": "Q2c NO-LOOP newborn survival, births in last third vs first third",
+   "mean_1": 0.7630036630036631,
+   "mean_2": 0.7264835164835166,
+   "p_raw": 0.575927734375,
+   "n": "13",
+   "p_holm": 1.0
+  }
+ ],
+ "Q3": [
+  {
+   "label": "Q3 mean population: BM vs BO",
+   "mean_1": 8.733888888888888,
+   "mean_2": 7.370555555555557,
+   "p_raw": 0.07446342917424748,
+   "n": "15/15",
+   "p_sens": 0.028735658718421504,
+   "p_holm": 0.4079745026104147
+  },
+  {
+   "label": "Q3 mean population: BM vs MO",
+   "mean_1": 8.733888888888888,
+   "mean_2": 7.37,
+   "p_raw": 0.06799575043506911,
+   "n": "15/15",
+   "p_sens": 0.12054443359375,
+   "p_holm": 0.4079745026104147
+  },
+  {
+   "label": "Q3 MIX-LOOP: end share of body-inheriting families (BM+BO) vs 1/2",
+   "mean_1": 0.6364021164021165,
+   "mean_2": 0.5,
+   "p_raw": 0.2484562979190189,
+   "n": "15",
+   "p_holm": 0.9938251916760756
+  },
+  {
+   "label": "Q3 MIX-LOOP: end share of BODY+MIND vs 1/4",
+   "mean_1": 0.4014814814814815,
+   "mean_2": 0.25,
+   "p_raw": 0.3579043545479582,
+   "n": "15",
+   "p_holm": 1.0
+  },
+  {
+   "label": "Q3 MIX-OPEN: end share of body-inheriting families (BM+BO) vs 1/2",
+   "mean_1": 0.6428571428571429,
+   "mean_2": 0.5,
+   "p_raw": 0.6875,
+   "n": "7",
+   "p_holm": 1.0
+  },
+  {
+   "label": "Q3 MIX-OPEN: end share of BODY+MIND vs 1/4",
+   "mean_1": 0.21428571428571427,
+   "mean_2": 0.25,
+   "p_raw": 0.765625,
+   "n": "7",
+   "p_holm": 1.0
+  }
+ ],
+ "Q4": [
+  {
+   "label": "Q4 BM: LOOP vs OPEN mean population",
+   "mean_1": 8.733888888888888,
+   "mean_2": 1.9938888888888888,
+   "p_raw": 3.3833394126542183e-06,
+   "n": "15/15",
+   "p_sens": 6.103515625e-05,
+   "p_holm": 5.062312433787275e-05
+  },
+  {
+   "label": "Q4 BM: LOOP vs OPEN newborn survival to 100",
+   "mean_1": 0.8637021509706322,
+   "mean_2": 0.43714285714285717,
+   "p_raw": 0.00023226650581617883,
+   "n": "15/15",
+   "p_sens": 0.0006103515625,
+   "p_holm": 0.0016258655407132517
+  },
+  {
+   "label": "Q4 BM: LOOP vs OPEN recovery ratio (+200/at change)",
+   "mean_1": 1.0501277611277613,
+   "mean_2": 0.6850000000000002,
+   "p_raw": 0.0003064370798548389,
+   "n": "15/15",
+   "p_sens": 0.00115966796875,
+   "p_holm": 0.0018386224791290334
+  },
+  {
+   "label": "Q4 BO: LOOP vs OPEN mean population",
+   "mean_1": 7.370555555555557,
+   "mean_2": 1.6755555555555555,
+   "p_raw": 3.3748749558581833e-06,
+   "n": "15/15",
+   "p_sens": 6.103515625e-05,
+   "p_holm": 5.062312433787275e-05
+  },
+  {
+   "label": "Q4 BO: LOOP vs OPEN newborn survival to 100",
+   "mean_1": 0.8281547074883238,
+   "mean_2": 0.48000000000000004,
+   "p_raw": 9.219543156981646e-05,
+   "n": "15/15",
+   "p_sens": 0.00018310546875,
+   "p_holm": 0.0009219543156981646
+  },
+  {
+   "label": "Q4 BO: LOOP vs OPEN recovery ratio (+200/at change)",
+   "mean_1": 0.9837383357383358,
+   "mean_2": 0.628095238095238,
+   "p_raw": 0.0012206569723479993,
+   "n": "15/14",
+   "p_sens": 0.001220703125,
+   "p_holm": 0.004882627889391997
+  },
+  {
+   "label": "Q4 MO: LOOP vs OPEN mean population",
+   "mean_1": 7.37,
+   "mean_2": 1.7066666666666666,
+   "p_raw": 3.3918213908250945e-06,
+   "n": "15/15",
+   "p_sens": 6.103515625e-05,
+   "p_holm": 5.062312433787275e-05
+  },
+  {
+   "label": "Q4 MO: LOOP vs OPEN newborn survival to 100",
+   "mean_1": 0.8296328622065426,
+   "mean_2": 0.4944444444444444,
+   "p_raw": 0.0002007413546679006,
+   "n": "15/15",
+   "p_sens": 0.00030517578125,
+   "p_holm": 0.0016059308373432047
+  },
+  {
+   "label": "Q4 MO: LOOP vs OPEN recovery ratio (+200/at change)",
+   "mean_1": 0.9977205387205388,
+   "mean_2": 0.7749999999999999,
+   "p_raw": 0.006489688669885754,
+   "n": "15/13",
+   "p_sens": 0.013427734375,
+   "p_holm": 0.012979377339771508
+  },
+  {
+   "label": "Q4 NO: LOOP vs OPEN mean population",
+   "mean_1": 6.4961111111111105,
+   "mean_2": 1.7894444444444444,
+   "p_raw": 3.3833394126542183e-06,
+   "n": "15/15",
+   "p_sens": 6.103515625e-05,
+   "p_holm": 5.062312433787275e-05
+  },
+  {
+   "label": "Q4 NO: LOOP vs OPEN newborn survival to 100",
+   "mean_1": 0.7399029258910913,
+   "mean_2": 0.4944444444444444,
+   "p_raw": 0.00014928089849773396,
+   "n": "15/15",
+   "p_sens": 6.103515625e-05,
+   "p_holm": 0.0013435280864796057
+  },
+  {
+   "label": "Q4 NO: LOOP vs OPEN recovery ratio (+200/at change)",
+   "mean_1": 1.0321322751322752,
+   "mean_2": 0.853525641025641,
+   "p_raw": 0.0008801447619337657,
+   "n": "15/13",
+   "p_sens": 0.004638671875,
+   "p_holm": 0.004400723809668828
+  },
+  {
+   "label": "Q4 MIX: LOOP vs OPEN mean population",
+   "mean_1": 6.7522222222222235,
+   "mean_2": 2.188888888888889,
+   "p_raw": 7.477207640048691e-06,
+   "n": "15/15",
+   "p_sens": 6.103515625e-05,
+   "p_holm": 8.22492840405356e-05
+  },
+  {
+   "label": "Q4 MIX: LOOP vs OPEN newborn survival to 100",
+   "mean_1": 0.7774428011013377,
+   "mean_2": 0.5225396825396825,
+   "p_raw": 0.002244725787465962,
+   "n": "15/15",
+   "p_sens": 0.00201416015625,
+   "p_holm": 0.006734177362397887
+  },
+  {
+   "label": "Q4 MIX: LOOP vs OPEN recovery ratio (+200/at change)",
+   "mean_1": 0.9665355385355384,
+   "mean_2": 0.8274999999999999,
+   "p_raw": 0.7932789032313571,
+   "n": "15/14",
+   "p_sens": 0.3575439453125,
+   "p_holm": 0.7932789032313571
+  }
+ ],
+ "exploratory": [
+  {
+   "label": "settled-period newborn survival: BM vs MO (body effect | full mind)",
+   "mean_1": 0.869008285723972,
+   "mean_2": 0.810455835318388,
+   "p_raw": 0.10099968811606613,
+   "n": "15/15"
+  },
+  {
+   "label": "newborn survival, all births: BM vs MO (body effect | full mind)",
+   "mean_1": 0.8637021509706322,
+   "mean_2": 0.8296328622065426,
+   "p_raw": 0.19116487558126083,
+   "n": "15/15"
+  },
+  {
+   "label": "mean population: BM vs MO (body effect | full mind)",
+   "mean_1": 8.733888888888888,
+   "mean_2": 7.37,
+   "p_raw": 0.06799575043506911,
+   "n": "15/15"
+  },
+  {
+   "label": "settled-period newborn survival: BO vs NO (body effect | blank mind)",
+   "mean_1": 0.8449743230625584,
+   "mean_2": 0.7292093092093093,
+   "p_raw": 0.0021157624338793606,
+   "n": "15/15"
+  },
+  {
+   "label": "newborn survival, all births: BO vs NO (body effect | blank mind)",
+   "mean_1": 0.8281547074883238,
+   "mean_2": 0.7399029258910913,
+   "p_raw": 0.0030071873372567335,
+   "n": "15/15"
+  },
+  {
+   "label": "mean population: BO vs NO (body effect | blank mind)",
+   "mean_1": 7.370555555555557,
+   "mean_2": 6.4961111111111105,
+   "p_raw": 0.06796511812064768,
+   "n": "15/15"
+  },
+  {
+   "label": "settled-period newborn survival: BM vs BO (mind effect | inherited body)",
+   "mean_1": 0.869008285723972,
+   "mean_2": 0.8449743230625584,
+   "p_raw": 0.25338233529438503,
+   "n": "15/15"
+  },
+  {
+   "label": "newborn survival, all births: BM vs BO (mind effect | inherited body)",
+   "mean_1": 0.8637021509706322,
+   "mean_2": 0.8281547074883238,
+   "p_raw": 0.09694233572226763,
+   "n": "15/15"
+  },
+  {
+   "label": "mean population: BM vs BO (mind effect | inherited body)",
+   "mean_1": 8.733888888888888,
+   "mean_2": 7.370555555555557,
+   "p_raw": 0.07446342917424748,
+   "n": "15/15"
+  },
+  {
+   "label": "settled-period newborn survival: MO vs NO (mind effect | random body)",
+   "mean_1": 0.810455835318388,
+   "mean_2": 0.7292093092093093,
+   "p_raw": 0.056145561452595354,
+   "n": "15/15"
+  },
+  {
+   "label": "newborn survival, all births: MO vs NO (mind effect | random body)",
+   "mean_1": 0.8296328622065426,
+   "mean_2": 0.7399029258910913,
+   "p_raw": 0.008420257855538195,
+   "n": "15/15"
+  },
+  {
+   "label": "mean population: MO vs NO (mind effect | random body)",
+   "mean_1": 7.37,
+   "mean_2": 6.4961111111111105,
+   "p_raw": 0.12486035998214667,
+   "n": "15/15"
+  },
+  {
+   "label": "MO-LOOP (body NOT inherited): metab gene of the living at end vs 0.5 (survival selection only)",
+   "mean_1": 0.5764041115714348,
+   "mean_2": 0.5,
+   "p_raw": 0.02154541015625,
+   "n": "15"
+  },
+  {
+   "label": "MO-LOOP (body NOT inherited): reserve gene of the living at end vs 0.5 (survival selection only)",
+   "mean_1": 0.552959440892229,
+   "mean_2": 0.5,
+   "p_raw": 0.05535888671875,
+   "n": "15"
+  },
+  {
+   "label": "MO-LOOP (body NOT inherited): heart gene of the living at end vs 0.5 (survival selection only)",
+   "mean_1": 0.5064641987186953,
+   "mean_2": 0.5,
+   "p_raw": 0.93408203125,
+   "n": "15"
+  },
+  {
+   "label": "MO-LOOP (body NOT inherited): speed gene of the living at end vs 0.5 (survival selection only)",
+   "mean_1": 0.3819644074119749,
+   "mean_2": 0.5,
+   "p_raw": 0.0008544921875,
+   "n": "15"
+  },
+  {
+   "label": "MO-LOOP (body NOT inherited): sense gene of the living at end vs 0.5 (survival selection only)",
+   "mean_1": 0.6097673308078118,
+   "mean_2": 0.5,
+   "p_raw": 0.0006103515625,
+   "n": "15"
+  },
+  {
+   "label": "NO-LOOP (body NOT inherited): metab gene of the living at end vs 0.5 (survival selection only)",
+   "mean_1": 0.5456148290701062,
+   "mean_2": 0.5,
+   "p_raw": 0.04791259765625,
+   "n": "15"
+  },
+  {
+   "label": "NO-LOOP (body NOT inherited): reserve gene of the living at end vs 0.5 (survival selection only)",
+   "mean_1": 0.5384457737116263,
+   "mean_2": 0.5,
+   "p_raw": 0.22930908203125,
+   "n": "15"
+  },
+  {
+   "label": "NO-LOOP (body NOT inherited): heart gene of the living at end vs 0.5 (survival selection only)",
+   "mean_1": 0.4891830357222716,
+   "mean_2": 0.5,
+   "p_raw": 0.48870849609375,
+   "n": "15"
+  },
+  {
+   "label": "NO-LOOP (body NOT inherited): speed gene of the living at end vs 0.5 (survival selection only)",
+   "mean_1": 0.4285649025606562,
+   "mean_2": 0.5,
+   "p_raw": 0.0067138671875,
+   "n": "15"
+  },
+  {
+   "label": "NO-LOOP (body NOT inherited): sense gene of the living at end vs 0.5 (survival selection only)",
+   "mean_1": 0.6185759579179144,
+   "mean_2": 0.5,
+   "p_raw": 0.0001220703125,
+   "n": "15"
+  },
+  {
+   "label": "BM-LOOP: metab gene, first-third mean of living vs last-third mean of living (paired)",
+   "mean_1": 0.5548793725926507,
+   "mean_2": 0.6550327685306282,
+   "p_raw": 0.0008544921875,
+   "n": "15"
+  },
+  {
+   "label": "BM-LOOP: reserve gene, first-third mean of living vs last-third mean of living (paired)",
+   "mean_1": 0.49741966881414734,
+   "mean_2": 0.47905366793646753,
+   "p_raw": 0.67877197265625,
+   "n": "15"
+  },
+  {
+   "label": "BM-LOOP: heart gene, first-third mean of living vs last-third mean of living (paired)",
+   "mean_1": 0.4743277329745074,
+   "mean_2": 0.4061023266852076,
+   "p_raw": 0.1876220703125,
+   "n": "15"
+  },
+  {
+   "label": "BM-LOOP: speed gene, first-third mean of living vs last-third mean of living (paired)",
+   "mean_1": 0.43134303360388926,
+   "mean_2": 0.36700668923061364,
+   "p_raw": 0.05535888671875,
+   "n": "15"
+  },
+  {
+   "label": "BM-LOOP: sense gene, first-third mean of living vs last-third mean of living (paired)",
+   "mean_1": 0.5606335612832307,
+   "mean_2": 0.6401800082559072,
+   "p_raw": 0.0042724609375,
+   "n": "15"
+  },
+  {
+   "label": "BO-LOOP: metab gene, first-third mean of living vs last-third mean of living (paired)",
+   "mean_1": 0.5705799631473369,
+   "mean_2": 0.6890446237819098,
+   "p_raw": 0.00201416015625,
+   "n": "15"
+  },
+  {
+   "label": "BO-LOOP: reserve gene, first-third mean of living vs last-third mean of living (paired)",
+   "mean_1": 0.5066531458822686,
+   "mean_2": 0.4769432399742047,
+   "p_raw": 0.389404296875,
+   "n": "15"
+  },
+  {
+   "label": "BO-LOOP: heart gene, first-third mean of living vs last-third mean of living (paired)",
+   "mean_1": 0.4341927052581314,
+   "mean_2": 0.3812323377174877,
+   "p_raw": 0.083251953125,
+   "n": "15"
+  },
+  {
+   "label": "BO-LOOP: speed gene, first-third mean of living vs last-third mean of living (paired)",
+   "mean_1": 0.43647105319087504,
+   "mean_2": 0.3828323845667478,
+   "p_raw": 0.02154541015625,
+   "n": "15"
+  },
+  {
+   "label": "BO-LOOP: sense gene, first-third mean of living vs last-third mean of living (paired)",
+   "mean_1": 0.5462223463513042,
+   "mean_2": 0.6170781177354938,
+   "p_raw": 0.02154541015625,
+   "n": "15"
+  },
+  {
+   "label": "END GENE inheritance effect: BM-LOOP vs MO-LOOP, metab gene of the living at end (inherited body vs random-body survival filtering)",
+   "mean_1": 0.6691587435236188,
+   "mean_2": 0.5764041115714348,
+   "p_raw": 0.11498741920155964,
+   "n": "15/15"
+  },
+  {
+   "label": "END GENE inheritance effect: BM-LOOP vs MO-LOOP, reserve gene of the living at end (inherited body vs random-body survival filtering)",
+   "mean_1": 0.4676441985188687,
+   "mean_2": 0.552959440892229,
+   "p_raw": 0.05123941919274439,
+   "n": "15/15"
+  },
+  {
+   "label": "END GENE inheritance effect: BM-LOOP vs MO-LOOP, heart gene of the living at end (inherited body vs random-body survival filtering)",
+   "mean_1": 0.4006558182646634,
+   "mean_2": 0.5064641987186953,
+   "p_raw": 0.1985058531538877,
+   "n": "15/15"
+  },
+  {
+   "label": "END GENE inheritance effect: BM-LOOP vs MO-LOOP, speed gene of the living at end (inherited body vs random-body survival filtering)",
+   "mean_1": 0.35611534662451766,
+   "mean_2": 0.3819644074119749,
+   "p_raw": 0.2997583700887151,
+   "n": "15/15"
+  },
+  {
+   "label": "END GENE inheritance effect: BM-LOOP vs MO-LOOP, sense gene of the living at end (inherited body vs random-body survival filtering)",
+   "mean_1": 0.6430276918452855,
+   "mean_2": 0.6097673308078118,
+   "p_raw": 0.17106923105635186,
+   "n": "15/15"
+  },
+  {
+   "label": "END GENE inheritance effect: BO-LOOP vs NO-LOOP, metab gene of the living at end (inherited body vs random-body survival filtering)",
+   "mean_1": 0.6965854973042586,
+   "mean_2": 0.5456148290701062,
+   "p_raw": 0.007016199234239618,
+   "n": "15/15"
+  },
+  {
+   "label": "END GENE inheritance effect: BO-LOOP vs NO-LOOP, reserve gene of the living at end (inherited body vs random-body survival filtering)",
+   "mean_1": 0.4855952894571229,
+   "mean_2": 0.5384457737116263,
+   "p_raw": 0.5614474146848649,
+   "n": "15/15"
+  },
+  {
+   "label": "END GENE inheritance effect: BO-LOOP vs NO-LOOP, heart gene of the living at end (inherited body vs random-body survival filtering)",
+   "mean_1": 0.3885387897546607,
+   "mean_2": 0.4891830357222716,
+   "p_raw": 0.08149464839345506,
+   "n": "15/15"
+  },
+  {
+   "label": "END GENE inheritance effect: BO-LOOP vs NO-LOOP, speed gene of the living at end (inherited body vs random-body survival filtering)",
+   "mean_1": 0.3791723092622128,
+   "mean_2": 0.4285649025606562,
+   "p_raw": 0.21337370709311831,
+   "n": "15/15"
+  },
+  {
+   "label": "END GENE inheritance effect: BO-LOOP vs NO-LOOP, sense gene of the living at end (inherited body vs random-body survival filtering)",
+   "mean_1": 0.6225771586803858,
+   "mean_2": 0.6185759579179144,
+   "p_raw": 0.6482039260122094,
+   "n": "15/15"
+  }
+ ],
+ "selection": {
+  "BM": {
+   "metab": {
+    "rho": 0.1259773350444117,
+    "p": 0.001141689446169799,
+    "n": 664
+   },
+   "reserve": {
+    "rho": -0.019179424074108147,
+    "p": 0.6217770492238228,
+    "n": 664
+   },
+   "heart": {
+    "rho": -0.09930186275082863,
+    "p": 0.010456992618801985,
+    "n": 664
+   },
+   "speed": {
+    "rho": -0.13455895112569835,
+    "p": 0.0005077550323868204,
+    "n": 664
+   },
+   "sense": {
+    "rho": 0.09307989737379871,
+    "p": 0.016431277323234447,
+    "n": 664
+   }
+  },
+  "BO": {
+   "metab": {
+    "rho": 0.13541147095990375,
+    "p": 0.0034376973460341527,
+    "n": 465
+   },
+   "reserve": {
+    "rho": 0.04452406899813933,
+    "p": 0.33806188447214314,
+    "n": 465
+   },
+   "heart": {
+    "rho": -0.11509618994464893,
+    "p": 0.013009973184390114,
+    "n": 465
+   },
+   "speed": {
+    "rho": -0.1288711486632015,
+    "p": 0.005384329207771006,
+    "n": 465
+   },
+   "sense": {
+    "rho": 0.12188970481239676,
+    "p": 0.008509514700865924,
+    "n": 465
+   }
+  },
+  "MO": {
+   "metab": {
+    "rho": 0.14694616849789566,
+    "p": 0.0005395882515752463,
+    "n": 551
+   },
+   "reserve": {
+    "rho": 0.09835033888916069,
+    "p": 0.02094506778560918,
+    "n": 551
+   },
+   "heart": {
+    "rho": -0.15209711879601598,
+    "p": 0.00033967903834475284,
+    "n": 551
+   },
+   "speed": {
+    "rho": -0.18878336252899133,
+    "p": 8.138787784479107e-06,
+    "n": 551
+   },
+   "sense": {
+    "rho": 0.17949249779846457,
+    "p": 2.2532231129350163e-05,
+    "n": 551
+   }
+  },
+  "NO": {
+   "metab": {
+    "rho": 0.18893966438721807,
+    "p": 8.394063263566014e-05,
+    "n": 428
+   },
+   "reserve": {
+    "rho": 0.043324691920034866,
+    "p": 0.3712647372988139,
+    "n": 428
+   },
+   "heart": {
+    "rho": -0.0440986616683339,
+    "p": 0.3627724464561478,
+    "n": 428
+   },
+   "speed": {
+    "rho": -0.14473001048645637,
+    "p": 0.0026886656337532294,
+    "n": 428
+   },
+   "sense": {
+    "rho": 0.14829656088846951,
+    "p": 0.0020977261426854245,
+    "n": 428
+   }
+  }
+ },
+ "descriptive": {
+  "BM-LOOP": {
+   "mean_pop": 8.733888888888888,
+   "end_pop": 10.0,
+   "extinct": 0,
+   "median_extinct": null,
+   "births": 38.06666666666667,
+   "nb_settled": 0.869008285723972,
+   "nb_fresh": 0.8574019607843139,
+   "recovery": 1.0501277611277613,
+   "ratio_thirds": 1.1778544036336238,
+   "pop_first": 8.534999999999998,
+   "pop_last": 10.033333333333333,
+   "never": [
+    210,
+    664
+   ],
+   "end_traits": {
+    "metab": 0.6691587435236188,
+    "reserve": 0.4676441985188687,
+    "heart": 0.4006558182646634,
+    "speed": 0.35611534662451766,
+    "sense": 0.6430276918452855
+   },
+   "mix_end": null
+  },
+  "BM-OPEN": {
+   "mean_pop": 1.9938888888888888,
+   "end_pop": 0.26666666666666666,
+   "extinct": 12,
+   "median_extinct": 1290.5,
+   "births": 3.7333333333333334,
+   "nb_settled": 0.5349999999999999,
+   "nb_fresh": 0.42777777777777776,
+   "recovery": 0.6850000000000002,
+   "ratio_thirds": 0.1129563918660918,
+   "pop_first": 4.298333333333333,
+   "pop_last": 0.555,
+   "never": [
+    131,
+    216
+   ],
+   "end_traits": {
+    "metab": 0.802024154290781,
+    "reserve": 0.6439327477708151,
+    "heart": 0.2594378306165723,
+    "speed": 0.47214931917146125,
+    "sense": 0.7758969949369773
+   },
+   "mix_end": null
+  },
+  "BO-LOOP": {
+   "mean_pop": 7.370555555555557,
+   "end_pop": 7.733333333333333,
+   "extinct": 0,
+   "median_extinct": null,
+   "births": 23.333333333333332,
+   "nb_settled": 0.8449743230625584,
+   "nb_fresh": 0.8123544973544975,
+   "recovery": 0.9837383357383358,
+   "ratio_thirds": 0.8719363197943975,
+   "pop_first": 8.445,
+   "pop_last": 7.16,
+   "never": [
+    187,
+    465
+   ],
+   "end_traits": {
+    "metab": 0.6965854973042586,
+    "reserve": 0.4855952894571229,
+    "heart": 0.3885387897546607,
+    "speed": 0.3791723092622128,
+    "sense": 0.6225771586803858
+   },
+   "mix_end": null
+  },
+  "BO-OPEN": {
+   "mean_pop": 1.6755555555555555,
+   "end_pop": 0.26666666666666666,
+   "extinct": 11,
+   "median_extinct": 826.0,
+   "births": 3.6666666666666665,
+   "nb_settled": 0.6212121212121212,
+   "nb_fresh": 0.45,
+   "recovery": 0.628095238095238,
+   "ratio_thirds": 0.08965879704285933,
+   "pop_first": 3.9833333333333334,
+   "pop_last": 0.41333333333333333,
+   "never": [
+    123,
+    211
+   ],
+   "end_traits": {
+    "metab": 0.7000000000000001,
+    "reserve": 0.28181818181818186,
+    "heart": 0.5363636363636364,
+    "speed": 0.4454545454545455,
+    "sense": 0.8090909090909091
+   },
+   "mix_end": null
+  },
+  "MO-LOOP": {
+   "mean_pop": 7.37,
+   "end_pop": 6.2,
+   "extinct": 0,
+   "median_extinct": null,
+   "births": 29.866666666666667,
+   "nb_settled": 0.810455835318388,
+   "nb_fresh": 0.8649134199134199,
+   "recovery": 0.9977205387205388,
+   "ratio_thirds": 0.8946980163780052,
+   "pop_first": 8.113333333333335,
+   "pop_last": 6.898333333333332,
+   "never": [
+    192,
+    551
+   ],
+   "end_traits": {
+    "metab": 0.5764041115714348,
+    "reserve": 0.552959440892229,
+    "heart": 0.5064641987186953,
+    "speed": 0.3819644074119749,
+    "sense": 0.6097673308078118
+   },
+   "mix_end": null
+  },
+  "MO-OPEN": {
+   "mean_pop": 1.7066666666666666,
+   "end_pop": 0.2,
+   "extinct": 12,
+   "median_extinct": 1049.5,
+   "births": 3.933333333333333,
+   "nb_settled": 0.6333333333333333,
+   "nb_fresh": 0.46111111111111114,
+   "recovery": 0.7749999999999999,
+   "ratio_thirds": 0.046071695015094755,
+   "pop_first": 4.3566666666666665,
+   "pop_last": 0.235,
+   "never": [
+    128,
+    219
+   ],
+   "end_traits": {
+    "metab": 0.8704287646228098,
+    "reserve": 0.5991557264255067,
+    "heart": 0.6066978405471438,
+    "speed": 0.242383444037963,
+    "sense": 0.7980714772263195
+   },
+   "mix_end": null
+  },
+  "NO-LOOP": {
+   "mean_pop": 6.4961111111111105,
+   "end_pop": 5.933333333333334,
+   "extinct": 0,
+   "median_extinct": null,
+   "births": 21.733333333333334,
+   "nb_settled": 0.7292093092093093,
+   "nb_fresh": 0.7368119975262831,
+   "recovery": 1.0321322751322752,
+   "ratio_thirds": 0.8148959899437647,
+   "pop_first": 7.636666666666667,
+   "pop_last": 6.239999999999999,
+   "never": [
+    181,
+    428
+   ],
+   "end_traits": {
+    "metab": 0.5456148290701062,
+    "reserve": 0.5384457737116263,
+    "heart": 0.4891830357222716,
+    "speed": 0.4285649025606562,
+    "sense": 0.6185759579179144
+   },
+   "mix_end": null
+  },
+  "NO-OPEN": {
+   "mean_pop": 1.7894444444444444,
+   "end_pop": 0.13333333333333333,
+   "extinct": 13,
+   "median_extinct": 1411.0,
+   "births": 4.133333333333334,
+   "nb_settled": 0.5384615384615384,
+   "nb_fresh": 0.4944444444444444,
+   "recovery": 0.853525641025641,
+   "ratio_thirds": 0.05992469418126599,
+   "pop_first": 4.3100000000000005,
+   "pop_last": 0.2733333333333333,
+   "never": [
+    129,
+    219
+   ],
+   "end_traits": {
+    "metab": 0.9,
+    "reserve": 0.13636363636363635,
+    "heart": 0.28181818181818186,
+    "speed": 0.4272727272727273,
+    "sense": 0.790909090909091
+   },
+   "mix_end": null
+  },
+  "MIX-LOOP": {
+   "mean_pop": 6.7522222222222235,
+   "end_pop": 6.866666666666666,
+   "extinct": 0,
+   "median_extinct": null,
+   "births": 24.333333333333332,
+   "nb_settled": 0.7310148173001809,
+   "nb_fresh": 0.8280503226931799,
+   "recovery": 0.9665355385355384,
+   "ratio_thirds": 0.8054295466870361,
+   "pop_first": 8.013333333333332,
+   "pop_last": 6.241666666666666,
+   "never": [
+    184,
+    477
+   ],
+   "end_traits": {
+    "metab": 0.6021610274303352,
+    "reserve": 0.5515034745527251,
+    "heart": 0.5051432798955471,
+    "speed": 0.3761781949006062,
+    "sense": 0.5937356305003587
+   },
+   "mix_end": {
+    "BM": 0.4014814814814815,
+    "BO": 0.23492063492063492,
+    "MO": 0.14804232804232806,
+    "NO": 0.21555555555555556
+   }
+  },
+  "MIX-OPEN": {
+   "mean_pop": 2.188888888888889,
+   "end_pop": 0.6666666666666666,
+   "extinct": 8,
+   "median_extinct": 1027.5,
+   "births": 5.4,
+   "nb_settled": 0.626068376068376,
+   "nb_fresh": 0.430952380952381,
+   "recovery": 0.8274999999999999,
+   "ratio_thirds": 0.17378981608634175,
+   "pop_first": 4.6066666666666665,
+   "pop_last": 0.8716666666666666,
+   "never": [
+    129,
+    231
+   ],
+   "end_traits": {
+    "metab": 0.7472333921013815,
+    "reserve": 0.47951740661453834,
+    "heart": 0.4180360474621364,
+    "speed": 0.4402107782193007,
+    "sense": 0.6898005789326715
+   },
+   "mix_end": {
+    "BM": 0.21428571428571427,
+    "BO": 0.42857142857142855,
+    "MO": 0.14285714285714285,
+    "NO": 0.21428571428571427
+   }
+  }
+ },
+ "config": {
+  "FOOD": 1,
+  "HAZARD": 4,
+  "HEAT": 2,
+  "COLD": 3,
+  "WALL": 5,
+  "EMPTY": 0,
+  "SIZE": 12,
+  "GESTATION_STEPS": 180,
+  "EPISODE_CAP": 80,
+  "IN_DIM": 39,
+  "OUT_DIM": 7,
+  "HIDDEN_START": 28,
+  "T_END": 3000,
+  "CHANGE_EVERY": 500,
+  "N_FOUNDERS": 12,
+  "POP_MAX": 60,
+  "N_FOOD_PATCH": 8,
+  "PATCH_STOCK": 10,
+  "REGROW": 20,
+  "N_HEAT": 4,
+  "N_COLD": 4,
+  "N_HAZ": 4,
+  "PUSH_P": 0.02,
+  "APPRENTICE": 150,
+  "MATURE": 80,
+  "COOLDOWN": 100,
+  "B_ELIGIBLE": 0.55,
+  "REPRO_RATE": 0.3,
+  "REPRO_COST": 0.22,
+  "CHILD_ENERGY": 0.44,
+  "MATE_DIST": 2,
+  "CP_STEPS": 60,
+  "CP_LR": 0.08,
+  "NORMAL_LR": 0.02,
+  "MUT_SD": 0.07,
+  "DIAL_SD": 0.07,
+  "EPI_KEEP": 30,
+  "FRESH_WINDOW": 150,
+  "NEWBORN_AGE": 100,
+  "LOG_EVERY": 25,
+  "BODY_MUT_SD": 0.05,
+  "G_LO": 0.1,
+  "G_HI": 0.9,
+  "SPEED_EXTRA_P": 0.5,
+  "SPEED_EXTRA_COST": 0.03,
+  "SENSE_COST": 0.003,
+  "seeds": [
+   4001,
+   4032,
+   4063,
+   4094,
+   4125,
+   4156,
+   4187,
+   4218,
+   4249,
+   4280,
+   4311,
+   4342,
+   4373,
+   4404,
+   4435
+  ],
+  "pilot": false,
+  "traits": [
+   "metab",
+   "reserve",
+   "heart",
+   "speed",
+   "sense"
+  ]
+ }
+}

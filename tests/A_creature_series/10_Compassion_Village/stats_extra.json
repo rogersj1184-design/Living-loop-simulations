@@ -1,0 +1,64 @@
+{
+ "spearman_generosity_vs_gives_rate": [
+  0.09150492139624726,
+  0.0740449567171758
+ ],
+ "spearman_punitiveness_vs_punish_rate": [
+  0.61705454490863,
+  1.8763378944305017e-41
+ ],
+ "spearman_kinbias_vs_kin_share_of_gives": [
+  -0.029791559133499537,
+  0.5615833377669827,
+  382
+ ],
+ "n_creatures": 382,
+ "gives_per_100_ticks_quantiles": [
+  4.549361812972129,
+  6.172166386698175,
+  7.991349224863577,
+  9.484452024458006,
+  10.809421246439241
+ ],
+ "punishes_per_100_ticks_quantiles": [
+  0.0,
+  0.0,
+  0.1740655904595695,
+  0.5121708600247705,
+  1.5796863767074054
+ ],
+ "share_never_punish": 0.3586387434554974,
+ "share_never_give": 0.0,
+ "one_sided_by_relation": {
+  "partner": [
+   310,
+   121,
+   0.3903225806451613
+  ],
+  "kin": [
+   1150,
+   349,
+   0.3034782608695652
+  ],
+  "stranger": [
+   2371,
+   829,
+   0.3496415014761704
+  ]
+ },
+ "punish_on_kin_or_partner": 0.22595656670113753,
+ "give_on_kin_or_partner": 0.4309424581414053,
+ "spearman_gave_vs_recv": [
+  0.844279000538899,
+  5.468175008235069e-105
+ ],
+ "top10pct_givers_share_of_gifts": 0.23437582161850476,
+ "spearman_giving_rate_vs_lifespan": [
+  -0.13255359499742736,
+  0.004902748759878629
+ ],
+ "spearman_village_gives_vs_meanpop": [
+  0.9357142857142854,
+  3.010645621400809e-07
+ ]
+}

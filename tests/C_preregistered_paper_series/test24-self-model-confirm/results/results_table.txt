@@ -1,0 +1,20 @@
+TEST 24 — confirmatory rerun: self-model off vs full loop (seeds 9001-9120 x 3 temperaments; n = 360 per arm)
+
+PRIMARY survival: FULL 96/360 = 26.7% [22.4, 31.5] | NO_SELF 82/360 = 22.8% [18.7, 27.4]
+  Fisher exact two-sided p = 0.2614;  risk difference (FULL - NO_SELF) = 3.9 pts, 95% CI [-2.4, 10.2]
+  VERDICT: NOT REPLICATED
+  by temperament Scout: FULL 24.2% vs NO_SELF 26.7%
+  by temperament Guardian: FULL 29.2% vs NO_SELF 17.5%
+  by temperament Buddy: FULL 26.7% vs NO_SELF 24.2%
+
+SECONDARY (descriptive; raw p, Holm over 6 for reference)
+  thriving: FULL 38.6% [33.7, 43.7] vs NO_SELF 36.7% [31.9, 41.8]; p = 0.644; RD 1.9 pts [-5.1, 9.0]; Holm 1
+  comfort_frac           FULL mean 0.390 (median 0.373) vs NO_SELF 0.401 (median 0.403); p = 0.625; Holm 1
+  mean_banked            FULL mean 1.481 (median 1.639) vs NO_SELF 1.520 (median 1.706); p = 0.647; Holm 1
+  frac_life_on_shelter   FULL mean 0.165 (median 0.165) vs NO_SELF 0.193 (median 0.198); p = 0.0244; Holm 0.147
+  invest_acts            FULL mean 75.778 (median 78.000) vs NO_SELF 76.417 (median 78.000); p = 0.798; Holm 1
+  life_steps             FULL mean 408.406 (median 422.000) vs NO_SELF 409.153 (median 421.000); p = 0.826; Holm 1
+
+Test 23 recheck (seeds 8001-8060): FULL 26.7% vs NO_SELF 16.1%, p = 0.0203
+EXPLORATORY pooled Test 23 + Test 24 (540 per arm; NOT a confirmation): FULL 144/540 = 26.7% [23.1, 30.6] vs NO_SELF 111/540 = 20.6% [17.4, 24.2]; p = 0.0217; RD 6.1 pts [1.0, 11.1]
+EXPLORATORY pooled thriving: FULL 38.0% vs NO_SELF 36.1%, p = 0.571

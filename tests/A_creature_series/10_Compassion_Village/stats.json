@@ -1,0 +1,762 @@
+{
+ "types": {
+  "SOC-LOOP": {
+   "500": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 2,
+    "Other punisher": 15,
+    "Free-rider": 0,
+    "Reciprocator": 78,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 0,
+    "Loner": 4
+   },
+   "750": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 12,
+    "Free-rider": 0,
+    "Reciprocator": 76,
+    "Kin-only giver": 1,
+    "Stranger-giver": 1,
+    "Unconditional/mixed giver": 0,
+    "Loner": 3
+   },
+   "1000": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 19,
+    "Free-rider": 0,
+    "Reciprocator": 78,
+    "Kin-only giver": 0,
+    "Stranger-giver": 1,
+    "Unconditional/mixed giver": 1,
+    "Loner": 3
+   },
+   "1250": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 14,
+    "Free-rider": 0,
+    "Reciprocator": 86,
+    "Kin-only giver": 3,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 0,
+    "Loner": 2
+   },
+   "1500": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 12,
+    "Free-rider": 1,
+    "Reciprocator": 93,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 1,
+    "Loner": 5
+   },
+   "1750": {
+    "Anti-social punisher": 1,
+    "Punisher of cheaters": 0,
+    "Other punisher": 19,
+    "Free-rider": 0,
+    "Reciprocator": 90,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 3,
+    "Loner": 2
+   },
+   "2000": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 20,
+    "Free-rider": 0,
+    "Reciprocator": 91,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 1,
+    "Loner": 2
+   },
+   "2250": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 19,
+    "Free-rider": 1,
+    "Reciprocator": 91,
+    "Kin-only giver": 1,
+    "Stranger-giver": 2,
+    "Unconditional/mixed giver": 1,
+    "Loner": 1
+   },
+   "2500": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 23,
+    "Free-rider": 0,
+    "Reciprocator": 93,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 0,
+    "Loner": 4
+   },
+   "2750": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 1,
+    "Other punisher": 26,
+    "Free-rider": 0,
+    "Reciprocator": 89,
+    "Kin-only giver": 1,
+    "Stranger-giver": 1,
+    "Unconditional/mixed giver": 0,
+    "Loner": 5
+   },
+   "3000": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 30,
+    "Free-rider": 1,
+    "Reciprocator": 73,
+    "Kin-only giver": 2,
+    "Stranger-giver": 2,
+    "Unconditional/mixed giver": 2,
+    "Loner": 6
+   }
+  },
+  "SOC-OPEN": {
+   "500": {
+    "Anti-social punisher": 1,
+    "Punisher of cheaters": 0,
+    "Other punisher": 11,
+    "Free-rider": 0,
+    "Reciprocator": 0,
+    "Kin-only giver": 3,
+    "Stranger-giver": 9,
+    "Unconditional/mixed giver": 2,
+    "Loner": 1
+   },
+   "750": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 5,
+    "Free-rider": 1,
+    "Reciprocator": 0,
+    "Kin-only giver": 9,
+    "Stranger-giver": 3,
+    "Unconditional/mixed giver": 5,
+    "Loner": 0
+   },
+   "1000": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 3,
+    "Free-rider": 0,
+    "Reciprocator": 0,
+    "Kin-only giver": 7,
+    "Stranger-giver": 1,
+    "Unconditional/mixed giver": 2,
+    "Loner": 3
+   },
+   "1250": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 2,
+    "Free-rider": 0,
+    "Reciprocator": 0,
+    "Kin-only giver": 6,
+    "Stranger-giver": 1,
+    "Unconditional/mixed giver": 1,
+    "Loner": 2
+   },
+   "1500": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 0,
+    "Kin-only giver": 3,
+    "Stranger-giver": 1,
+    "Unconditional/mixed giver": 1,
+    "Loner": 3
+   },
+   "1750": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 0,
+    "Kin-only giver": 2,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 1,
+    "Loner": 3
+   },
+   "2000": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 0,
+    "Kin-only giver": 1,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 0,
+    "Loner": 2
+   },
+   "2250": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 0,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 0,
+    "Loner": 2
+   },
+   "2500": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 0,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 0,
+    "Loner": 2
+   },
+   "2750": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 0,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 0,
+    "Loner": 1
+   },
+   "3000": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 0,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 0,
+    "Loner": 1
+   }
+  },
+  "GIVE-LOOP": {
+   "500": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 101,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 0,
+    "Loner": 2
+   },
+   "750": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 108,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 0,
+    "Loner": 3
+   },
+   "1000": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 99,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 3,
+    "Loner": 3
+   },
+   "1250": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 105,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 0,
+    "Loner": 3
+   },
+   "1500": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 103,
+    "Kin-only giver": 2,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 0,
+    "Loner": 2
+   },
+   "1750": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 118,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 1,
+    "Loner": 2
+   },
+   "2000": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 1,
+    "Reciprocator": 129,
+    "Kin-only giver": 1,
+    "Stranger-giver": 1,
+    "Unconditional/mixed giver": 2,
+    "Loner": 4
+   },
+   "2250": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 135,
+    "Kin-only giver": 0,
+    "Stranger-giver": 1,
+    "Unconditional/mixed giver": 0,
+    "Loner": 4
+   },
+   "2500": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 138,
+    "Kin-only giver": 0,
+    "Stranger-giver": 0,
+    "Unconditional/mixed giver": 0,
+    "Loner": 1
+   },
+   "2750": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 131,
+    "Kin-only giver": 1,
+    "Stranger-giver": 1,
+    "Unconditional/mixed giver": 0,
+    "Loner": 2
+   },
+   "3000": {
+    "Anti-social punisher": 0,
+    "Punisher of cheaters": 0,
+    "Other punisher": 0,
+    "Free-rider": 0,
+    "Reciprocator": 125,
+    "Kin-only giver": 0,
+    "Stranger-giver": 1,
+    "Unconditional/mixed giver": 1,
+    "Loner": 4
+   }
+  }
+ },
+ "asp_first": [
+  null,
+  null,
+  null,
+  1750,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "D_desc": {
+  "n_pun": 1934,
+  "n_give": 27354,
+  "pun_on_generous": 0.8841778697001034,
+  "baseline_generous": 0.8900206825232678,
+  "pun_on_cheater": 0.01499482936918304,
+  "baseline_cheater": 0.014968976215098241
+ },
+ "D_period": [
+  [
+   0,
+   237,
+   -0.00914205344585095,
+   0.002812939521800282
+  ],
+  [
+   500,
+   212,
+   -0.004166666666666652,
+   -0.0031446540880503103
+  ],
+  [
+   1000,
+   229,
+   0.00909752547307141,
+   0.002911208151382824
+  ],
+  [
+   1500,
+   392,
+   0.004549319727891299,
+   -0.0025510204081632647
+  ],
+  [
+   2000,
+   349,
+   -0.011365807067812872,
+   -0.0016714422158548205
+  ],
+  [
+   2500,
+   515,
+   -0.015825242718446653,
+   0.0018770226537216834
+  ]
+ ],
+ "retaliation_share": 0.29472595656670114,
+ "pun_standing": {
+  "pos": 0.546535677352637,
+  "neg": 0.2450879007238883,
+  "zero": 0.20837642192347472
+ },
+ "E_generosity_dial_coef": {
+  "m": -0.356891497829565,
+  "n": 13,
+  "p": 0.09423828125
+ },
+ "E_open_n": 0,
+ "pairs": {
+  "n_pairs": 310,
+  "one_sided": 121,
+  "share": 0.3903225806451613,
+  "recv_partner_creatures": 350,
+  "free_riding_creatures": 42
+ },
+ "family_flows": {
+  "parent_to_child": 242.21030000000022,
+  "child_to_parent": 245.74580000000006,
+  "sibling": 283.10269999999815,
+  "all_gives": 2089.8357000000274,
+  "kin_share_of_gives": 0.36895666008576095,
+  "partner_share": 0.07651531768662719
+ },
+ "desc": {
+  "SOC-LOOP": {
+   "gives": 27354,
+   "punishes": 1934,
+   "gives_per_village": 1823.6,
+   "to_pos_standing": 0.8479564231922205,
+   "kin_or_partner": 0.4309424581414053,
+   "mean_amount": 0.076399638078526
+  },
+  "SOC-OPEN": {
+   "gives": 2779,
+   "punishes": 348,
+   "gives_per_village": 185.26666666666668,
+   "to_pos_standing": 0.0,
+   "kin_or_partner": 0.2979489024829075,
+   "mean_amount": 0.09378485066570709
+  },
+  "GIVE-LOOP": {
+   "gives": 33433,
+   "punishes": 0,
+   "gives_per_village": 2228.866666666667,
+   "to_pos_standing": 0.8957616725989292,
+   "kin_or_partner": 0.4072323751981575,
+   "mean_amount": 0.07852238207758802
+  }
+ },
+ "table": {
+  "SOC-LOOP": {
+   "mean_pop": 8.214444444444446,
+   "extinct": 0,
+   "median_ext": null,
+   "newborn": 0.8884254442183052,
+   "thirds": 1.0526014069258351,
+   "recovery": 1.041926517926518,
+   "end_pop": 8.466666666666667,
+   "births": 35.4
+  },
+  "SOC-OPEN": {
+   "mean_pop": 1.4022222222222223,
+   "extinct": 14,
+   "median_ext": 755.5,
+   "newborn": 0.5976190476190476,
+   "thirds": 0.02578130504973685,
+   "recovery": 0.7216203703703702,
+   "end_pop": 0.06666666666666667,
+   "births": 3.6
+  },
+  "OFF-LOOP": {
+   "mean_pop": 8.842222222222222,
+   "extinct": 0,
+   "median_ext": null,
+   "newborn": 0.834423123182609,
+   "thirds": 1.069978369117527,
+   "recovery": 1.0384683094683094,
+   "end_pop": 9.4,
+   "births": 39.93333333333333
+  },
+  "OFF-OPEN": {
+   "mean_pop": 2.216666666666667,
+   "extinct": 9,
+   "median_ext": 1466.0,
+   "newborn": 0.530952380952381,
+   "thirds": 0.21446478607110017,
+   "recovery": 0.8234126984126983,
+   "end_pop": 0.8666666666666667,
+   "births": 5.533333333333333
+  },
+  "GIVE-LOOP": {
+   "mean_pop": 8.891666666666664,
+   "extinct": 0,
+   "median_ext": null,
+   "newborn": 0.8817542777383685,
+   "thirds": 1.1465014273776921,
+   "recovery": 1.0636808050337463,
+   "end_pop": 9.466666666666667,
+   "births": 34.13333333333333
+  }
+ },
+ "A": [
+  {
+   "a": 8.214444444444446,
+   "b": 8.842222222222222,
+   "n": 15,
+   "p": 0.30279541015625,
+   "name": "A: SOC-LOOP vs OFF-LOOP, mean population",
+   "holm": 1.0
+  },
+  {
+   "a": 8.891666666666664,
+   "b": 8.842222222222222,
+   "n": 15,
+   "p": 0.638671875,
+   "name": "A: GIVE-LOOP vs OFF-LOOP, mean population",
+   "holm": 1.0
+  },
+  {
+   "a": 0.8884254442183052,
+   "b": 0.834423123182609,
+   "n": 15,
+   "p": 0.05535888671875,
+   "name": "A: SOC-LOOP vs OFF-LOOP, newborn survival to 100",
+   "holm": 0.38751220703125
+  },
+  {
+   "a": 0.8817542777383685,
+   "b": 0.834423123182609,
+   "n": 15,
+   "p": 0.10699462890625,
+   "name": "A: GIVE-LOOP vs OFF-LOOP, newborn survival to 100",
+   "holm": 0.6419677734375
+  },
+  {
+   "a": 1.0526014069258351,
+   "b": 1.069978369117527,
+   "n": 15,
+   "p": 0.76153564453125,
+   "name": "A: SOC-LOOP vs OFF-LOOP, pop last third / first third",
+   "holm": 1.0
+  },
+  {
+   "a": 1.1465014273776921,
+   "b": 1.069978369117527,
+   "n": 15,
+   "p": 0.48870849609375,
+   "name": "A: GIVE-LOOP vs OFF-LOOP, pop last third / first third",
+   "holm": 1.0
+  },
+  {
+   "a": 8.214444444444446,
+   "b": 8.891666666666664,
+   "n": 15,
+   "p": 0.48870849609375,
+   "name": "A: SOC-LOOP vs GIVE-LOOP, mean population",
+   "holm": 1.0
+  }
+ ],
+ "B": [
+  {
+   "a": 8.214444444444446,
+   "b": 1.4022222222222223,
+   "n": 15,
+   "p": 6.103515625e-05,
+   "name": "B: SOC-LOOP vs SOC-OPEN, mean population",
+   "holm": 0.0003662109375
+  },
+  {
+   "a": 8.842222222222222,
+   "b": 2.216666666666667,
+   "n": 15,
+   "p": 6.103515625e-05,
+   "name": "B: OFF-LOOP vs OFF-OPEN, mean population",
+   "holm": 0.0003662109375
+  },
+  {
+   "a": 0.8885420864603135,
+   "b": 0.5976190476190476,
+   "n": 14,
+   "p": 0.007132413699395206,
+   "name": "B: SOC-LOOP vs SOC-OPEN, newborn survival to 100",
+   "holm": 0.028529654797580822
+  },
+  {
+   "a": 0.834423123182609,
+   "b": 0.530952380952381,
+   "n": 15,
+   "p": 0.03533935546875,
+   "name": "B: OFF-LOOP vs OFF-OPEN, newborn survival to 100",
+   "holm": 0.0537109375
+  },
+  {
+   "a": 1.0540225052725054,
+   "b": 0.7216203703703702,
+   "n": 12,
+   "p": 0.02685546875,
+   "name": "B: SOC-LOOP vs SOC-OPEN, recovery +200/at change",
+   "holm": 0.0537109375
+  },
+  {
+   "a": 1.0384683094683094,
+   "b": 0.8234126984126983,
+   "n": 15,
+   "p": 0.013150364234284668,
+   "name": "B: OFF-LOOP vs OFF-OPEN, recovery +200/at change",
+   "holm": 0.039451092702854004
+  }
+ ],
+ "C": [
+  {
+   "m": -0.17810274843840454,
+   "n": 15,
+   "p": 0.0006103515625,
+   "name": "C: SOC-LOOP generosity at end vs 0.5",
+   "mean": 0.32189725156159543,
+   "holm": 0.0054931640625
+  },
+  {
+   "m": -0.013760700581612877,
+   "n": 15,
+   "p": 0.638671875,
+   "name": "C: SOC-LOOP trust at end vs 0.5",
+   "mean": 0.4862392994183871,
+   "holm": 1.0
+  },
+  {
+   "m": -0.03035236111798301,
+   "n": 15,
+   "p": 0.5994873046875,
+   "name": "C: SOC-LOOP kin_bias at end vs 0.5",
+   "mean": 0.469647638882017,
+   "holm": 1.0
+  },
+  {
+   "m": -0.005789184378294609,
+   "n": 15,
+   "p": 0.97796630859375,
+   "name": "C: SOC-LOOP punitiveness at end vs 0.5",
+   "mean": 0.4942108156217054,
+   "holm": 1.0
+  },
+  {
+   "m": -0.07641303082030912,
+   "n": 15,
+   "p": 0.15142822265625,
+   "name": "C: SOC-LOOP conformity at end vs 0.5",
+   "mean": 0.42358696917969085,
+   "holm": 1.0
+  },
+  {
+   "m": -0.12394098191061348,
+   "n": 15,
+   "p": 0.012451171875,
+   "name": "C: GIVE-LOOP generosity at end vs 0.5",
+   "mean": 0.3760590180893865,
+   "holm": 0.099609375
+  },
+  {
+   "m": 0.058042088350361516,
+   "n": 15,
+   "p": 0.1876220703125,
+   "name": "C: GIVE-LOOP trust at end vs 0.5",
+   "mean": 0.5580420883503615,
+   "holm": 1.0
+  },
+  {
+   "m": -0.039855211740537314,
+   "n": 15,
+   "p": 0.39672623294506304,
+   "name": "C: GIVE-LOOP kin_bias at end vs 0.5",
+   "mean": 0.4601447882594627,
+   "holm": 1.0
+  },
+  {
+   "m": 0.045105650538993396,
+   "n": 15,
+   "p": 0.33026123046875,
+   "name": "C: GIVE-LOOP conformity at end vs 0.5",
+   "mean": 0.5451056505389934,
+   "holm": 1.0
+  }
+ ],
+ "D": [
+  {
+   "m": -0.02139858592773701,
+   "n": 15,
+   "p": 0.1005251728089838,
+   "name": "D: SOC-LOOP share of punishes on generous minus neighbour baseline",
+   "holm": 0.2010503456179676
+  },
+  {
+   "m": 0.003774819164237824,
+   "n": 15,
+   "p": 0.44126813332892967,
+   "name": "D: SOC-LOOP share of punishes on cheaters minus neighbour baseline",
+   "holm": 0.44126813332892967
+  }
+ ],
+ "E": [
+  {
+   "m": 1.1204496767846703,
+   "n": 13,
+   "p": 0.19091796875,
+   "name": "E: SOC-LOOP exposure (gives seen early) -> own giving [conformity route]",
+   "holm": 0.3818359375
+  },
+  {
+   "m": -0.30396220044331906,
+   "n": 13,
+   "p": 0.09423828125,
+   "name": "E: SOC-LOOP received early -> own giving [reciprocity route]",
+   "holm": 0.28271484375
+  },
+  {
+   "m": -0.1701793054904039,
+   "n": 13,
+   "p": 0.684814453125,
+   "name": "E: SOC-LOOP exposure x conformity dial",
+   "holm": 0.684814453125
+  }
+ ]
+}

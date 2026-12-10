@@ -1,0 +1,124 @@
+{
+ "seeds": [
+  8001,
+  8002,
+  8003,
+  8004,
+  8005,
+  8006,
+  8007,
+  8008,
+  8009,
+  8010,
+  8011,
+  8012,
+  8013,
+  8014,
+  8015,
+  8016,
+  8017,
+  8018,
+  8019,
+  8020,
+  8021,
+  8022,
+  8023,
+  8024,
+  8025,
+  8026,
+  8027,
+  8028,
+  8029,
+  8030,
+  8031,
+  8032,
+  8033,
+  8034,
+  8035,
+  8036,
+  8037,
+  8038,
+  8039,
+  8040,
+  8041,
+  8042,
+  8043,
+  8044,
+  8045,
+  8046,
+  8047,
+  8048,
+  8049,
+  8050,
+  8051,
+  8052,
+  8053,
+  8054,
+  8055,
+  8056,
+  8057,
+  8058,
+  8059,
+  8060
+ ],
+ "profiles": {
+  "Scout": [
+   0.9,
+   0.2,
+   0.25
+  ],
+  "Guardian": [
+   0.2,
+   0.9,
+   0.25
+  ],
+  "Buddy": [
+   0.4,
+   0.4,
+   0.9
+  ]
+ },
+ "conditions": {
+  "FULL": {},
+  "NO_PLANNER": {
+   "use_prediction": false
+  },
+  "NO_SELF": {
+   "use_self_model": false
+  },
+  "NO_FEEL": {
+   "feelings": false
+  },
+  "NO_DAMAGE_SENSE": {
+   "sense_damage": false
+  },
+  "FULL_NOBUILD": {
+   "build_world": false
+  },
+  "NO_AMBITION": {
+   "ambition": false
+  },
+  "OPEN": {
+   "closed_loop": false
+  },
+  "NO_MEMORY": {
+   "memory": false
+  },
+  "NO_ENERGY_SENSE": {
+   "sense_energy": false
+  },
+  "H10": {
+   "horizon": 10
+  },
+  "H50": {
+   "horizon": 50
+  },
+  "H200": {
+   "horizon": 200
+  }
+ },
+ "baseline": "REACTIVE (seeds x1, no temperament)",
+ "world": "survivable",
+ "life_steps": 800,
+ "elapsed_s": 174
+}

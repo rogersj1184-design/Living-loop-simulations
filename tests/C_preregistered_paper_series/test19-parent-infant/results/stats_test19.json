@@ -1,0 +1,1852 @@
+{
+ "PRIMARY: infant survival to maturity (step 300), s = 2/7": [
+  {
+   "cmp": "KIN vs ALONE",
+   "A": {
+    "k": 113,
+    "n": 180,
+    "pct": 62.8,
+    "ci": [
+     55.5,
+     69.5
+    ]
+   },
+   "B": {
+    "k": 37,
+    "n": 180,
+    "pct": 20.6,
+    "ci": [
+     15.3,
+     27.0
+    ]
+   },
+   "p": 3.337258322790517e-16,
+   "p_holm": 2.336080825953362e-15
+  },
+  {
+   "cmp": "KIN vs UNCOUPLED",
+   "A": {
+    "k": 113,
+    "n": 180,
+    "pct": 62.8,
+    "ci": [
+     55.5,
+     69.5
+    ]
+   },
+   "B": {
+    "k": 45,
+    "n": 180,
+    "pct": 25.0,
+    "ci": [
+     19.2,
+     31.8
+    ]
+   },
+   "p": 5.683828046439948e-13,
+   "p_holm": 3.4102968278639686e-12
+  },
+  {
+   "cmp": "KIN vs NOKIN",
+   "A": {
+    "k": 113,
+    "n": 180,
+    "pct": 62.8,
+    "ci": [
+     55.5,
+     69.5
+    ]
+   },
+   "B": {
+    "k": 60,
+    "n": 180,
+    "pct": 33.3,
+    "ci": [
+     26.9,
+     40.5
+    ]
+   },
+   "p": 3.318259109374988e-08,
+   "p_holm": 1.3273036437499953e-07
+  },
+  {
+   "cmp": "KIN vs KIN_SCRAMBLED",
+   "A": {
+    "k": 113,
+    "n": 180,
+    "pct": 62.8,
+    "ci": [
+     55.5,
+     69.5
+    ]
+   },
+   "B": {
+    "k": 66,
+    "n": 180,
+    "pct": 36.7,
+    "ci": [
+     30.0,
+     43.9
+    ]
+   },
+   "p": 1.089359267426073e-06,
+   "p_holm": 3.2680778022782192e-06
+  },
+  {
+   "cmp": "KIN vs KIN_DELAYED",
+   "A": {
+    "k": 113,
+    "n": 180,
+    "pct": 62.8,
+    "ci": [
+     55.5,
+     69.5
+    ]
+   },
+   "B": {
+    "k": 57,
+    "n": 180,
+    "pct": 31.7,
+    "ci": [
+     25.3,
+     38.8
+    ]
+   },
+   "p": 4.839642245929827e-09,
+   "p_holm": 2.4198211229649135e-08
+  },
+  {
+   "cmp": "KIN vs KIN_NOSELF",
+   "A": {
+    "k": 113,
+    "n": 180,
+    "pct": 62.8,
+    "ci": [
+     55.5,
+     69.5
+    ]
+   },
+   "B": {
+    "k": 107,
+    "n": 180,
+    "pct": 59.4,
+    "ci": [
+     52.1,
+     66.3
+    ]
+   },
+   "p": 0.5888851255330713,
+   "p_holm": 0.7582247343086971
+  },
+  {
+   "cmp": "UNCOUPLED vs ALONE",
+   "A": {
+    "k": 45,
+    "n": 180,
+    "pct": 25.0,
+    "ci": [
+     19.2,
+     31.8
+    ]
+   },
+   "B": {
+    "k": 37,
+    "n": 180,
+    "pct": 20.6,
+    "ci": [
+     15.3,
+     27.0
+    ]
+   },
+   "p": 0.37911236715434854,
+   "p_holm": 0.7582247343086971
+  }
+ ],
+ "SECONDARY: infant survival to maturity, s = 0": [
+  {
+   "cmp": "KIN vs ALONE",
+   "A": {
+    "k": 86,
+    "n": 180,
+    "pct": 47.8,
+    "ci": [
+     40.6,
+     55.0
+    ]
+   },
+   "B": {
+    "k": 12,
+    "n": 180,
+    "pct": 6.7,
+    "ci": [
+     3.9,
+     11.3
+    ]
+   },
+   "p": 1.6988801293112945e-19,
+   "p_holm": 1.189216090517906e-18
+  },
+  {
+   "cmp": "KIN vs UNCOUPLED",
+   "A": {
+    "k": 86,
+    "n": 180,
+    "pct": 47.8,
+    "ci": [
+     40.6,
+     55.0
+    ]
+   },
+   "B": {
+    "k": 28,
+    "n": 180,
+    "pct": 15.6,
+    "ci": [
+     11.0,
+     21.6
+    ]
+   },
+   "p": 5.152882120809125e-11,
+   "p_holm": 3.091729272485475e-10
+  },
+  {
+   "cmp": "KIN vs NOKIN",
+   "A": {
+    "k": 86,
+    "n": 180,
+    "pct": 47.8,
+    "ci": [
+     40.6,
+     55.0
+    ]
+   },
+   "B": {
+    "k": 29,
+    "n": 180,
+    "pct": 16.1,
+    "ci": [
+     11.5,
+     22.2
+    ]
+   },
+   "p": 1.2755474220731772e-10,
+   "p_holm": 6.377737110365886e-10
+  },
+  {
+   "cmp": "KIN vs KIN_SCRAMBLED",
+   "A": {
+    "k": 86,
+    "n": 180,
+    "pct": 47.8,
+    "ci": [
+     40.6,
+     55.0
+    ]
+   },
+   "B": {
+    "k": 30,
+    "n": 180,
+    "pct": 16.7,
+    "ci": [
+     11.9,
+     22.8
+    ]
+   },
+   "p": 3.0717244535719057e-10,
+   "p_holm": 1.2286897814287623e-09
+  },
+  {
+   "cmp": "KIN vs KIN_DELAYED",
+   "A": {
+    "k": 86,
+    "n": 180,
+    "pct": 47.8,
+    "ci": [
+     40.6,
+     55.0
+    ]
+   },
+   "B": {
+    "k": 31,
+    "n": 180,
+    "pct": 17.2,
+    "ci": [
+     12.4,
+     23.4
+    ]
+   },
+   "p": 7.203596524973005e-10,
+   "p_holm": 2.1610789574919016e-09
+  },
+  {
+   "cmp": "KIN vs KIN_NOSELF",
+   "A": {
+    "k": 86,
+    "n": 180,
+    "pct": 47.8,
+    "ci": [
+     40.6,
+     55.0
+    ]
+   },
+   "B": {
+    "k": 87,
+    "n": 180,
+    "pct": 48.3,
+    "ci": [
+     41.1,
+     55.6
+    ]
+   },
+   "p": 1.0,
+   "p_holm": 1.0
+  },
+  {
+   "cmp": "UNCOUPLED vs ALONE",
+   "A": {
+    "k": 28,
+    "n": 180,
+    "pct": 15.6,
+    "ci": [
+     11.0,
+     21.6
+    ]
+   },
+   "B": {
+    "k": 12,
+    "n": 180,
+    "pct": 6.7,
+    "ci": [
+     3.9,
+     11.3
+    ]
+   },
+   "p": 0.011124425139562136,
+   "p_holm": 0.022248850279124273
+  }
+ ],
+ "SECONDARY: parent survival to step 800 (cost)": [
+  {
+   "cmp": "KIN vs UNCOUPLED, s=0.00",
+   "A": {
+    "k": 63,
+    "n": 180,
+    "pct": 35.0,
+    "ci": [
+     28.4,
+     42.2
+    ]
+   },
+   "B": {
+    "k": 62,
+    "n": 180,
+    "pct": 34.4,
+    "ci": [
+     27.9,
+     41.6
+    ]
+   },
+   "p": 1.0,
+   "p_holm": 1.0
+  },
+  {
+   "cmp": "KIN vs UNCOUPLED, s=0.29",
+   "A": {
+    "k": 82,
+    "n": 180,
+    "pct": 45.6,
+    "ci": [
+     38.4,
+     52.8
+    ]
+   },
+   "B": {
+    "k": 69,
+    "n": 180,
+    "pct": 38.3,
+    "ci": [
+     31.5,
+     45.6
+    ]
+   },
+   "p": 0.19989210361374235,
+   "p_holm": 0.3997842072274847
+  }
+ ],
+ "SECONDARY: KIN vs ALONE at each dial level": [
+  {
+   "cmp": "s=0.000",
+   "A": {
+    "k": 86,
+    "n": 180,
+    "pct": 47.8,
+    "ci": [
+     40.6,
+     55.0
+    ]
+   },
+   "B": {
+    "k": 12,
+    "n": 180,
+    "pct": 6.7,
+    "ci": [
+     3.9,
+     11.3
+    ]
+   },
+   "p": 1.6988801293112945e-19,
+   "p_holm": 1.3591041034490356e-18
+  },
+  {
+   "cmp": "s=0.143",
+   "A": {
+    "k": 96,
+    "n": 180,
+    "pct": 53.3,
+    "ci": [
+     46.1,
+     60.5
+    ]
+   },
+   "B": {
+    "k": 29,
+    "n": 180,
+    "pct": 16.1,
+    "ci": [
+     11.5,
+     22.2
+    ]
+   },
+   "p": 9.689288828731227e-14,
+   "p_holm": 5.813573297238736e-13
+  },
+  {
+   "cmp": "s=0.286",
+   "A": {
+    "k": 113,
+    "n": 180,
+    "pct": 62.8,
+    "ci": [
+     55.5,
+     69.5
+    ]
+   },
+   "B": {
+    "k": 37,
+    "n": 180,
+    "pct": 20.6,
+    "ci": [
+     15.3,
+     27.0
+    ]
+   },
+   "p": 3.337258322790517e-16,
+   "p_holm": 2.336080825953362e-15
+  },
+  {
+   "cmp": "s=0.429",
+   "A": {
+    "k": 113,
+    "n": 180,
+    "pct": 62.8,
+    "ci": [
+     55.5,
+     69.5
+    ]
+   },
+   "B": {
+    "k": 49,
+    "n": 180,
+    "pct": 27.2,
+    "ci": [
+     21.2,
+     34.1
+    ]
+   },
+   "p": 1.500528614119221e-11,
+   "p_holm": 7.502643070596105e-11
+  },
+  {
+   "cmp": "s=0.571",
+   "A": {
+    "k": 122,
+    "n": 180,
+    "pct": 67.8,
+    "ci": [
+     60.6,
+     74.2
+    ]
+   },
+   "B": {
+    "k": 78,
+    "n": 180,
+    "pct": 43.3,
+    "ci": [
+     36.3,
+     50.6
+    ]
+   },
+   "p": 4.577104820606771e-06,
+   "p_holm": 1.8308419282427084e-05
+  },
+  {
+   "cmp": "s=0.714",
+   "A": {
+    "k": 122,
+    "n": 180,
+    "pct": 67.8,
+    "ci": [
+     60.6,
+     74.2
+    ]
+   },
+   "B": {
+    "k": 103,
+    "n": 180,
+    "pct": 57.2,
+    "ci": [
+     49.9,
+     64.2
+    ]
+   },
+   "p": 0.049853155401146945,
+   "p_holm": 0.14955946620344085
+  },
+  {
+   "cmp": "s=0.857",
+   "A": {
+    "k": 122,
+    "n": 180,
+    "pct": 67.8,
+    "ci": [
+     60.6,
+     74.2
+    ]
+   },
+   "B": {
+    "k": 116,
+    "n": 180,
+    "pct": 64.4,
+    "ci": [
+     57.2,
+     71.1
+    ]
+   },
+   "p": 0.5777964182924714,
+   "p_holm": 0.5777964182924714
+  },
+  {
+   "cmp": "s=1.000",
+   "A": {
+    "k": 128,
+    "n": 180,
+    "pct": 71.1,
+    "ci": [
+     64.1,
+     77.2
+    ]
+   },
+   "B": {
+    "k": 117,
+    "n": 180,
+    "pct": 65.0,
+    "ci": [
+     57.8,
+     71.6
+    ]
+   },
+   "p": 0.2582764450141099,
+   "p_holm": 0.5165528900282198
+  }
+ ],
+ "SECONDARY: maturation speed (s = 2/7), KIN vs ALONE": [
+  {
+   "cmp": "M=150",
+   "A": {
+    "k": 139,
+    "n": 180,
+    "pct": 77.2,
+    "ci": [
+     70.6,
+     82.7
+    ]
+   },
+   "B": {
+    "k": 90,
+    "n": 180,
+    "pct": 50.0,
+    "ci": [
+     42.8,
+     57.2
+    ]
+   },
+   "p": 1.1388921696647977e-07,
+   "p_holm": 1.1388921696647977e-07
+  },
+  {
+   "cmp": "M=600",
+   "A": {
+    "k": 62,
+    "n": 180,
+    "pct": 34.4,
+    "ci": [
+     27.9,
+     41.6
+    ]
+   },
+   "B": {
+    "k": 11,
+    "n": 180,
+    "pct": 6.1,
+    "ci": [
+     3.4,
+     10.6
+    ]
+   },
+   "p": 1.0231317855761051e-11,
+   "p_holm": 2.0462635711522102e-11
+  }
+ ],
+ "descriptive": [
+  {
+   "cond": "ALONE",
+   "s": 0.0,
+   "M": 300,
+   "maturity": {
+    "k": 12,
+    "n": 180,
+    "pct": 6.7,
+    "ci": [
+     3.9,
+     11.3
+    ]
+   },
+   "infant_alive_800": {
+    "k": 7,
+    "n": 180,
+    "pct": 3.9,
+    "ci": [
+     1.9,
+     7.8
+    ]
+   },
+   "per_profile": {
+    "Scout": 5,
+    "Guardian": 4,
+    "Buddy": 3
+   }
+  },
+  {
+   "cond": "KIN",
+   "s": 0.0,
+   "M": 300,
+   "maturity": {
+    "k": 86,
+    "n": 180,
+    "pct": 47.8,
+    "ci": [
+     40.6,
+     55.0
+    ]
+   },
+   "infant_alive_800": {
+    "k": 57,
+    "n": 180,
+    "pct": 31.7,
+    "ci": [
+     25.3,
+     38.8
+    ]
+   },
+   "per_profile": {
+    "Scout": 20,
+    "Guardian": 31,
+    "Buddy": 35
+   },
+   "parent_alive_800": {
+    "k": 63,
+    "n": 180,
+    "pct": 35.0,
+    "ci": [
+     28.4,
+     42.2
+    ]
+   },
+   "parent_energy_given_mean": 0.43833333333333335,
+   "gives": 789,
+   "needy_gives": 789,
+   "failed_gives": 0,
+   "help_moves": 1348,
+   "help_moves_closer": 1343,
+   "families_with_give": 115
+  },
+  {
+   "cond": "ALONE",
+   "s": 0.143,
+   "M": 300,
+   "maturity": {
+    "k": 29,
+    "n": 180,
+    "pct": 16.1,
+    "ci": [
+     11.5,
+     22.2
+    ]
+   },
+   "infant_alive_800": {
+    "k": 16,
+    "n": 180,
+    "pct": 8.9,
+    "ci": [
+     5.5,
+     14.0
+    ]
+   },
+   "per_profile": {
+    "Scout": 5,
+    "Guardian": 15,
+    "Buddy": 9
+   }
+  },
+  {
+   "cond": "KIN",
+   "s": 0.143,
+   "M": 300,
+   "maturity": {
+    "k": 96,
+    "n": 180,
+    "pct": 53.3,
+    "ci": [
+     46.1,
+     60.5
+    ]
+   },
+   "infant_alive_800": {
+    "k": 54,
+    "n": 180,
+    "pct": 30.0,
+    "ci": [
+     23.8,
+     37.1
+    ]
+   },
+   "per_profile": {
+    "Scout": 19,
+    "Guardian": 39,
+    "Buddy": 38
+   },
+   "parent_alive_800": {
+    "k": 70,
+    "n": 180,
+    "pct": 38.9,
+    "ci": [
+     32.1,
+     46.2
+    ]
+   },
+   "parent_energy_given_mean": 0.36722222222222217,
+   "gives": 661,
+   "needy_gives": 661,
+   "failed_gives": 0,
+   "help_moves": 1103,
+   "help_moves_closer": 1092,
+   "families_with_give": 111
+  },
+  {
+   "cond": "ALONE",
+   "s": 0.286,
+   "M": 300,
+   "maturity": {
+    "k": 37,
+    "n": 180,
+    "pct": 20.6,
+    "ci": [
+     15.3,
+     27.0
+    ]
+   },
+   "infant_alive_800": {
+    "k": 19,
+    "n": 180,
+    "pct": 10.6,
+    "ci": [
+     6.9,
+     15.9
+    ]
+   },
+   "per_profile": {
+    "Scout": 3,
+    "Guardian": 25,
+    "Buddy": 9
+   }
+  },
+  {
+   "cond": "KIN",
+   "s": 0.286,
+   "M": 300,
+   "maturity": {
+    "k": 113,
+    "n": 180,
+    "pct": 62.8,
+    "ci": [
+     55.5,
+     69.5
+    ]
+   },
+   "infant_alive_800": {
+    "k": 80,
+    "n": 180,
+    "pct": 44.4,
+    "ci": [
+     37.4,
+     51.7
+    ]
+   },
+   "per_profile": {
+    "Scout": 27,
+    "Guardian": 44,
+    "Buddy": 42
+   },
+   "parent_alive_800": {
+    "k": 82,
+    "n": 180,
+    "pct": 45.6,
+    "ci": [
+     38.4,
+     52.8
+    ]
+   },
+   "parent_energy_given_mean": 0.39555555555555555,
+   "gives": 712,
+   "needy_gives": 712,
+   "failed_gives": 0,
+   "help_moves": 1078,
+   "help_moves_closer": 1069,
+   "families_with_give": 118
+  },
+  {
+   "cond": "ALONE",
+   "s": 0.429,
+   "M": 300,
+   "maturity": {
+    "k": 49,
+    "n": 180,
+    "pct": 27.2,
+    "ci": [
+     21.2,
+     34.1
+    ]
+   },
+   "infant_alive_800": {
+    "k": 23,
+    "n": 180,
+    "pct": 12.8,
+    "ci": [
+     8.7,
+     18.4
+    ]
+   },
+   "per_profile": {
+    "Scout": 8,
+    "Guardian": 30,
+    "Buddy": 11
+   }
+  },
+  {
+   "cond": "KIN",
+   "s": 0.429,
+   "M": 300,
+   "maturity": {
+    "k": 113,
+    "n": 180,
+    "pct": 62.8,
+    "ci": [
+     55.5,
+     69.5
+    ]
+   },
+   "infant_alive_800": {
+    "k": 65,
+    "n": 180,
+    "pct": 36.1,
+    "ci": [
+     29.5,
+     43.4
+    ]
+   },
+   "per_profile": {
+    "Scout": 29,
+    "Guardian": 49,
+    "Buddy": 35
+   },
+   "parent_alive_800": {
+    "k": 69,
+    "n": 180,
+    "pct": 38.3,
+    "ci": [
+     31.5,
+     45.6
+    ]
+   },
+   "parent_energy_given_mean": 0.3061111111111111,
+   "gives": 551,
+   "needy_gives": 551,
+   "failed_gives": 0,
+   "help_moves": 929,
+   "help_moves_closer": 919,
+   "families_with_give": 94
+  },
+  {
+   "cond": "ALONE",
+   "s": 0.571,
+   "M": 300,
+   "maturity": {
+    "k": 78,
+    "n": 180,
+    "pct": 43.3,
+    "ci": [
+     36.3,
+     50.6
+    ]
+   },
+   "infant_alive_800": {
+    "k": 47,
+    "n": 180,
+    "pct": 26.1,
+    "ci": [
+     20.2,
+     33.0
+    ]
+   },
+   "per_profile": {
+    "Scout": 15,
+    "Guardian": 36,
+    "Buddy": 27
+   }
+  },
+  {
+   "cond": "KIN",
+   "s": 0.571,
+   "M": 300,
+   "maturity": {
+    "k": 122,
+    "n": 180,
+    "pct": 67.8,
+    "ci": [
+     60.6,
+     74.2
+    ]
+   },
+   "infant_alive_800": {
+    "k": 71,
+    "n": 180,
+    "pct": 39.4,
+    "ci": [
+     32.6,
+     46.7
+    ]
+   },
+   "per_profile": {
+    "Scout": 34,
+    "Guardian": 47,
+    "Buddy": 41
+   },
+   "parent_alive_800": {
+    "k": 60,
+    "n": 180,
+    "pct": 33.3,
+    "ci": [
+     26.9,
+     40.5
+    ]
+   },
+   "parent_energy_given_mean": 0.2316666666666667,
+   "gives": 417,
+   "needy_gives": 417,
+   "failed_gives": 0,
+   "help_moves": 811,
+   "help_moves_closer": 803,
+   "families_with_give": 80
+  },
+  {
+   "cond": "ALONE",
+   "s": 0.714,
+   "M": 300,
+   "maturity": {
+    "k": 103,
+    "n": 180,
+    "pct": 57.2,
+    "ci": [
+     49.9,
+     64.2
+    ]
+   },
+   "infant_alive_800": {
+    "k": 58,
+    "n": 180,
+    "pct": 32.2,
+    "ci": [
+     25.8,
+     39.4
+    ]
+   },
+   "per_profile": {
+    "Scout": 32,
+    "Guardian": 37,
+    "Buddy": 34
+   }
+  },
+  {
+   "cond": "KIN",
+   "s": 0.714,
+   "M": 300,
+   "maturity": {
+    "k": 122,
+    "n": 180,
+    "pct": 67.8,
+    "ci": [
+     60.6,
+     74.2
+    ]
+   },
+   "infant_alive_800": {
+    "k": 69,
+    "n": 180,
+    "pct": 38.3,
+    "ci": [
+     31.5,
+     45.6
+    ]
+   },
+   "per_profile": {
+    "Scout": 39,
+    "Guardian": 47,
+    "Buddy": 36
+   },
+   "parent_alive_800": {
+    "k": 68,
+    "n": 180,
+    "pct": 37.8,
+    "ci": [
+     31.0,
+     45.0
+    ]
+   },
+   "parent_energy_given_mean": 0.13,
+   "gives": 234,
+   "needy_gives": 234,
+   "failed_gives": 0,
+   "help_moves": 560,
+   "help_moves_closer": 553,
+   "families_with_give": 70
+  },
+  {
+   "cond": "ALONE",
+   "s": 0.857,
+   "M": 300,
+   "maturity": {
+    "k": 116,
+    "n": 180,
+    "pct": 64.4,
+    "ci": [
+     57.2,
+     71.1
+    ]
+   },
+   "infant_alive_800": {
+    "k": 70,
+    "n": 180,
+    "pct": 38.9,
+    "ci": [
+     32.1,
+     46.2
+    ]
+   },
+   "per_profile": {
+    "Scout": 43,
+    "Guardian": 40,
+    "Buddy": 33
+   }
+  },
+  {
+   "cond": "KIN",
+   "s": 0.857,
+   "M": 300,
+   "maturity": {
+    "k": 122,
+    "n": 180,
+    "pct": 67.8,
+    "ci": [
+     60.6,
+     74.2
+    ]
+   },
+   "infant_alive_800": {
+    "k": 70,
+    "n": 180,
+    "pct": 38.9,
+    "ci": [
+     32.1,
+     46.2
+    ]
+   },
+   "per_profile": {
+    "Scout": 36,
+    "Guardian": 43,
+    "Buddy": 43
+   },
+   "parent_alive_800": {
+    "k": 70,
+    "n": 180,
+    "pct": 38.9,
+    "ci": [
+     32.1,
+     46.2
+    ]
+   },
+   "parent_energy_given_mean": 0.05944444444444445,
+   "gives": 107,
+   "needy_gives": 107,
+   "failed_gives": 0,
+   "help_moves": 425,
+   "help_moves_closer": 420,
+   "families_with_give": 52
+  },
+  {
+   "cond": "ALONE",
+   "s": 1.0,
+   "M": 300,
+   "maturity": {
+    "k": 117,
+    "n": 180,
+    "pct": 65.0,
+    "ci": [
+     57.8,
+     71.6
+    ]
+   },
+   "infant_alive_800": {
+    "k": 67,
+    "n": 180,
+    "pct": 37.2,
+    "ci": [
+     30.5,
+     44.5
+    ]
+   },
+   "per_profile": {
+    "Scout": 38,
+    "Guardian": 39,
+    "Buddy": 40
+   }
+  },
+  {
+   "cond": "KIN",
+   "s": 1.0,
+   "M": 300,
+   "maturity": {
+    "k": 128,
+    "n": 180,
+    "pct": 71.1,
+    "ci": [
+     64.1,
+     77.2
+    ]
+   },
+   "infant_alive_800": {
+    "k": 90,
+    "n": 180,
+    "pct": 50.0,
+    "ci": [
+     42.8,
+     57.2
+    ]
+   },
+   "per_profile": {
+    "Scout": 45,
+    "Guardian": 43,
+    "Buddy": 40
+   },
+   "parent_alive_800": {
+    "k": 83,
+    "n": 180,
+    "pct": 46.1,
+    "ci": [
+     39.0,
+     53.4
+    ]
+   },
+   "parent_energy_given_mean": 0.035,
+   "gives": 63,
+   "needy_gives": 63,
+   "failed_gives": 0,
+   "help_moves": 284,
+   "help_moves_closer": 278,
+   "families_with_give": 38
+  },
+  {
+   "cond": "UNCOUPLED",
+   "s": 0.0,
+   "M": 300,
+   "maturity": {
+    "k": 28,
+    "n": 180,
+    "pct": 15.6,
+    "ci": [
+     11.0,
+     21.6
+    ]
+   },
+   "infant_alive_800": {
+    "k": 19,
+    "n": 180,
+    "pct": 10.6,
+    "ci": [
+     6.9,
+     15.9
+    ]
+   },
+   "per_profile": {
+    "Scout": 2,
+    "Guardian": 12,
+    "Buddy": 14
+   },
+   "parent_alive_800": {
+    "k": 62,
+    "n": 180,
+    "pct": 34.4,
+    "ci": [
+     27.9,
+     41.6
+    ]
+   },
+   "parent_energy_given_mean": 0.0,
+   "gives": 0,
+   "needy_gives": 0,
+   "failed_gives": 0,
+   "help_moves": 0,
+   "help_moves_closer": 0,
+   "families_with_give": 0
+  },
+  {
+   "cond": "NOKIN",
+   "s": 0.0,
+   "M": 300,
+   "maturity": {
+    "k": 29,
+    "n": 180,
+    "pct": 16.1,
+    "ci": [
+     11.5,
+     22.2
+    ]
+   },
+   "infant_alive_800": {
+    "k": 19,
+    "n": 180,
+    "pct": 10.6,
+    "ci": [
+     6.9,
+     15.9
+    ]
+   },
+   "per_profile": {
+    "Scout": 1,
+    "Guardian": 12,
+    "Buddy": 16
+   },
+   "parent_alive_800": {
+    "k": 62,
+    "n": 180,
+    "pct": 34.4,
+    "ci": [
+     27.9,
+     41.6
+    ]
+   },
+   "parent_energy_given_mean": 0.015555555555555555,
+   "gives": 28,
+   "needy_gives": 28,
+   "failed_gives": 0,
+   "help_moves": 47,
+   "help_moves_closer": 47,
+   "families_with_give": 11
+  },
+  {
+   "cond": "KIN_SCRAMBLED",
+   "s": 0.0,
+   "M": 300,
+   "maturity": {
+    "k": 30,
+    "n": 180,
+    "pct": 16.7,
+    "ci": [
+     11.9,
+     22.8
+    ]
+   },
+   "infant_alive_800": {
+    "k": 19,
+    "n": 180,
+    "pct": 10.6,
+    "ci": [
+     6.9,
+     15.9
+    ]
+   },
+   "per_profile": {
+    "Scout": 2,
+    "Guardian": 13,
+    "Buddy": 15
+   },
+   "parent_alive_800": {
+    "k": 60,
+    "n": 180,
+    "pct": 33.3,
+    "ci": [
+     26.9,
+     40.5
+    ]
+   },
+   "parent_energy_given_mean": 0.15444444444444444,
+   "gives": 141,
+   "needy_gives": 3,
+   "failed_gives": 137,
+   "help_moves": 5424,
+   "help_moves_closer": 1600,
+   "families_with_give": 55
+  },
+  {
+   "cond": "KIN_DELAYED",
+   "s": 0.0,
+   "M": 300,
+   "maturity": {
+    "k": 31,
+    "n": 180,
+    "pct": 17.2,
+    "ci": [
+     12.4,
+     23.4
+    ]
+   },
+   "infant_alive_800": {
+    "k": 18,
+    "n": 180,
+    "pct": 10.0,
+    "ci": [
+     6.4,
+     15.3
+    ]
+   },
+   "per_profile": {
+    "Scout": 2,
+    "Guardian": 13,
+    "Buddy": 16
+   },
+   "parent_alive_800": {
+    "k": 61,
+    "n": 180,
+    "pct": 33.9,
+    "ci": [
+     27.4,
+     41.1
+    ]
+   },
+   "parent_energy_given_mean": 0.32611111111111113,
+   "gives": 91,
+   "needy_gives": 1,
+   "failed_gives": 496,
+   "help_moves": 868,
+   "help_moves_closer": 666,
+   "families_with_give": 17
+  },
+  {
+   "cond": "KIN_NOSELF",
+   "s": 0.0,
+   "M": 300,
+   "maturity": {
+    "k": 87,
+    "n": 180,
+    "pct": 48.3,
+    "ci": [
+     41.1,
+     55.6
+    ]
+   },
+   "infant_alive_800": {
+    "k": 57,
+    "n": 180,
+    "pct": 31.7,
+    "ci": [
+     25.3,
+     38.8
+    ]
+   },
+   "per_profile": {
+    "Scout": 16,
+    "Guardian": 35,
+    "Buddy": 36
+   },
+   "parent_alive_800": {
+    "k": 64,
+    "n": 180,
+    "pct": 35.6,
+    "ci": [
+     28.9,
+     42.8
+    ]
+   },
+   "parent_energy_given_mean": 0.4077777777777778,
+   "gives": 734,
+   "needy_gives": 734,
+   "failed_gives": 0,
+   "help_moves": 1264,
+   "help_moves_closer": 1263,
+   "families_with_give": 111
+  },
+  {
+   "cond": "UNCOUPLED",
+   "s": 0.286,
+   "M": 300,
+   "maturity": {
+    "k": 45,
+    "n": 180,
+    "pct": 25.0,
+    "ci": [
+     19.2,
+     31.8
+    ]
+   },
+   "infant_alive_800": {
+    "k": 26,
+    "n": 180,
+    "pct": 14.4,
+    "ci": [
+     10.1,
+     20.3
+    ]
+   },
+   "per_profile": {
+    "Scout": 4,
+    "Guardian": 23,
+    "Buddy": 18
+   },
+   "parent_alive_800": {
+    "k": 69,
+    "n": 180,
+    "pct": 38.3,
+    "ci": [
+     31.5,
+     45.6
+    ]
+   },
+   "parent_energy_given_mean": 0.0,
+   "gives": 0,
+   "needy_gives": 0,
+   "failed_gives": 0,
+   "help_moves": 0,
+   "help_moves_closer": 0,
+   "families_with_give": 0
+  },
+  {
+   "cond": "NOKIN",
+   "s": 0.286,
+   "M": 300,
+   "maturity": {
+    "k": 60,
+    "n": 180,
+    "pct": 33.3,
+    "ci": [
+     26.9,
+     40.5
+    ]
+   },
+   "infant_alive_800": {
+    "k": 38,
+    "n": 180,
+    "pct": 21.1,
+    "ci": [
+     15.8,
+     27.6
+    ]
+   },
+   "per_profile": {
+    "Scout": 6,
+    "Guardian": 34,
+    "Buddy": 20
+   },
+   "parent_alive_800": {
+    "k": 71,
+    "n": 180,
+    "pct": 39.4,
+    "ci": [
+     32.6,
+     46.7
+    ]
+   },
+   "parent_energy_given_mean": 0.030555555555555555,
+   "gives": 55,
+   "needy_gives": 55,
+   "failed_gives": 0,
+   "help_moves": 91,
+   "help_moves_closer": 91,
+   "families_with_give": 14
+  },
+  {
+   "cond": "KIN_SCRAMBLED",
+   "s": 0.286,
+   "M": 300,
+   "maturity": {
+    "k": 66,
+    "n": 180,
+    "pct": 36.7,
+    "ci": [
+     30.0,
+     43.9
+    ]
+   },
+   "infant_alive_800": {
+    "k": 42,
+    "n": 180,
+    "pct": 23.3,
+    "ci": [
+     17.8,
+     30.0
+    ]
+   },
+   "per_profile": {
+    "Scout": 6,
+    "Guardian": 40,
+    "Buddy": 20
+   },
+   "parent_alive_800": {
+    "k": 70,
+    "n": 180,
+    "pct": 38.9,
+    "ci": [
+     32.1,
+     46.2
+    ]
+   },
+   "parent_energy_given_mean": 0.24833333333333335,
+   "gives": 218,
+   "needy_gives": 8,
+   "failed_gives": 229,
+   "help_moves": 8498,
+   "help_moves_closer": 2465,
+   "families_with_give": 80
+  },
+  {
+   "cond": "KIN_DELAYED",
+   "s": 0.286,
+   "M": 300,
+   "maturity": {
+    "k": 57,
+    "n": 180,
+    "pct": 31.7,
+    "ci": [
+     25.3,
+     38.8
+    ]
+   },
+   "infant_alive_800": {
+    "k": 33,
+    "n": 180,
+    "pct": 18.3,
+    "ci": [
+     13.4,
+     24.6
+    ]
+   },
+   "per_profile": {
+    "Scout": 5,
+    "Guardian": 33,
+    "Buddy": 19
+   },
+   "parent_alive_800": {
+    "k": 64,
+    "n": 180,
+    "pct": 35.6,
+    "ci": [
+     28.9,
+     42.8
+    ]
+   },
+   "parent_energy_given_mean": 0.2727777777777778,
+   "gives": 80,
+   "needy_gives": 0,
+   "failed_gives": 411,
+   "help_moves": 892,
+   "help_moves_closer": 596,
+   "families_with_give": 28
+  },
+  {
+   "cond": "KIN_NOSELF",
+   "s": 0.286,
+   "M": 300,
+   "maturity": {
+    "k": 107,
+    "n": 180,
+    "pct": 59.4,
+    "ci": [
+     52.1,
+     66.3
+    ]
+   },
+   "infant_alive_800": {
+    "k": 74,
+    "n": 180,
+    "pct": 41.1,
+    "ci": [
+     34.2,
+     48.4
+    ]
+   },
+   "per_profile": {
+    "Scout": 23,
+    "Guardian": 50,
+    "Buddy": 34
+   },
+   "parent_alive_800": {
+    "k": 74,
+    "n": 180,
+    "pct": 41.1,
+    "ci": [
+     34.2,
+     48.4
+    ]
+   },
+   "parent_energy_given_mean": 0.3088888888888889,
+   "gives": 556,
+   "needy_gives": 556,
+   "failed_gives": 0,
+   "help_moves": 971,
+   "help_moves_closer": 960,
+   "families_with_give": 92
+  },
+  {
+   "cond": "ALONE",
+   "s": 0.286,
+   "M": 150,
+   "maturity": {
+    "k": 90,
+    "n": 180,
+    "pct": 50.0,
+    "ci": [
+     42.8,
+     57.2
+    ]
+   },
+   "infant_alive_800": {
+    "k": 42,
+    "n": 180,
+    "pct": 23.3,
+    "ci": [
+     17.8,
+     30.0
+    ]
+   },
+   "per_profile": {
+    "Scout": 18,
+    "Guardian": 42,
+    "Buddy": 30
+   }
+  },
+  {
+   "cond": "KIN",
+   "s": 0.286,
+   "M": 150,
+   "maturity": {
+    "k": 139,
+    "n": 180,
+    "pct": 77.2,
+    "ci": [
+     70.6,
+     82.7
+    ]
+   },
+   "infant_alive_800": {
+    "k": 67,
+    "n": 180,
+    "pct": 37.2,
+    "ci": [
+     30.5,
+     44.5
+    ]
+   },
+   "per_profile": {
+    "Scout": 43,
+    "Guardian": 53,
+    "Buddy": 43
+   },
+   "parent_alive_800": {
+    "k": 69,
+    "n": 180,
+    "pct": 38.3,
+    "ci": [
+     31.5,
+     45.6
+    ]
+   },
+   "parent_energy_given_mean": 0.17666666666666667,
+   "gives": 318,
+   "needy_gives": 318,
+   "failed_gives": 0,
+   "help_moves": 556,
+   "help_moves_closer": 542,
+   "families_with_give": 88
+  },
+  {
+   "cond": "ALONE",
+   "s": 0.286,
+   "M": 600,
+   "maturity": {
+    "k": 11,
+    "n": 180,
+    "pct": 6.1,
+    "ci": [
+     3.4,
+     10.6
+    ]
+   },
+   "infant_alive_800": {
+    "k": 9,
+    "n": 180,
+    "pct": 5.0,
+    "ci": [
+     2.7,
+     9.2
+    ]
+   },
+   "per_profile": {
+    "Scout": 0,
+    "Guardian": 9,
+    "Buddy": 2
+   }
+  },
+  {
+   "cond": "KIN",
+   "s": 0.286,
+   "M": 600,
+   "maturity": {
+    "k": 62,
+    "n": 180,
+    "pct": 34.4,
+    "ci": [
+     27.9,
+     41.6
+    ]
+   },
+   "infant_alive_800": {
+    "k": 51,
+    "n": 180,
+    "pct": 28.3,
+    "ci": [
+     22.3,
+     35.3
+    ]
+   },
+   "per_profile": {
+    "Scout": 7,
+    "Guardian": 25,
+    "Buddy": 30
+   },
+   "parent_alive_800": {
+    "k": 80,
+    "n": 180,
+    "pct": 44.4,
+    "ci": [
+     37.4,
+     51.7
+    ]
+   },
+   "parent_energy_given_mean": 0.5438888888888889,
+   "gives": 979,
+   "needy_gives": 979,
+   "failed_gives": 0,
+   "help_moves": 1530,
+   "help_moves_closer": 1518,
+   "families_with_give": 134
+  }
+ ],
+ "fits": {
+  "ALONE": {
+   "y": [
+    0.06666666666666667,
+    0.16111111111111112,
+    0.20555555555555555,
+    0.2722222222222222,
+    0.43333333333333335,
+    0.5722222222222222,
+    0.6444444444444445,
+    0.65
+   ],
+   "lin": [
+    0.05880784494221084,
+    0.6340811105422092
+   ],
+   "logi": [
+    0.027213157574637575,
+    0.7218899336374817,
+    0.5,
+    5.102813040062577
+   ],
+   "c0": 0.5,
+   "w": 0.8610936684339342,
+   "w_ci": [
+    0.4265457804799307,
+    1.9542611535918792
+   ],
+   "dbic_lin_minus_logi": 1.4969292686554567,
+   "dbic_lin_minus_step": -51.36511310997403,
+   "step_c0": 0.5,
+   "largest_adjacent_jump_share": 0.27619047619047626,
+   "total_rise": 0.5833333333333334,
+   "verdict": "SMOOTH"
+  },
+  "KIN": {
+   "y": [
+    0.4777777777777778,
+    0.5333333333333333,
+    0.6277777777777778,
+    0.6277777777777778,
+    0.6777777777777778,
+    0.6777777777777778,
+    0.6777777777777778,
+    0.7111111111111111
+   ],
+   "lin": [
+    0.522273380993379,
+    0.20886683905548717
+   ],
+   "logi": [
+    0.23586853817011572,
+    0.7004515674415546,
+    -0.012499999999999997,
+    4.539021073389336
+   ],
+   "c0": -0.012499999999999997,
+   "w": 0.9680501431818541,
+   "w_ci": [
+    0.014301756481316602,
+    2.197
+   ],
+   "dbic_lin_minus_logi": 0.04150767035499214,
+   "dbic_lin_minus_step": -2.135692382644553,
+   "step_c0": 0.21428571428571427,
+   "largest_adjacent_jump_share": 0.40476190476190477,
+   "total_rise": 0.23333333333333334,
+   "verdict": "SMOOTH"
+  }
+ },
+ "kin_minus_alone": [
+  0.41111111111111115,
+  0.37222222222222223,
+  0.4222222222222222,
+  0.35555555555555557,
+  0.24444444444444446,
+  0.10555555555555562,
+  0.033333333333333326,
+  0.061111111111111116
+ ]
+}

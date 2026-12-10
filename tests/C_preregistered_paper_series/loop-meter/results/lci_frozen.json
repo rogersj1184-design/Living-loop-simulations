@@ -1,0 +1,11 @@
+{
+ "form": "M_max",
+ "theta": [
+  4.82635148946091,
+  -0.8988503773759813,
+  -9.399499505008212,
+  21.405272886221873
+ ],
+ "frozen_from": "results/explore_M_max.json",
+ "note": "Margin form, world push D = D_max. Chosen over the Hill forms (lower training AIC) because every Hill fit ran its coverage exponent and link slope to the search bounds (non-identifiable scale), and over M_mean because M_mean hit a bound and had a similar AIC. Frozen before any validation run."
+}

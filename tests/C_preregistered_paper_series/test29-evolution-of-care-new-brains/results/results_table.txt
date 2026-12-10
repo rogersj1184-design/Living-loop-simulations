@@ -1,0 +1,65 @@
+TEST 29 EVOLUTION OF CARE, NEW BRAINS (N = 12 adults, 30 generations, Test 20 model)
+
+######## BRAIN A  (replicates: EVOLVE 12, S1 12, NONKIN 12, DRIFT 12)
+Established threshold = max(0.20, DRIFT 95th pct 0.295) = 0.295
+EVOLVE  final mean K: median 0.136, mean 0.147, 10-90% [0.046, 0.252] | established 1/12 (8.3%, Wilson [1.5, 35.4]) | extinct 0
+S1      final mean K: median 0.240, mean 0.225, 10-90% [0.047, 0.427] | established 4/12 (33.3%, Wilson [13.8, 60.9]) | extinct 0
+NONKIN  final mean K: median 0.140, mean 0.151, 10-90% [0.067, 0.223] | established 1/12 (8.3%, Wilson [1.5, 35.4]) | extinct 0
+DRIFT   final mean K: median 0.123, mean 0.155, 10-90% [0.071, 0.258] | established 1/12 (8.3%, Wilson [1.5, 35.4]) | extinct 0
+== PRIMARY (Holm over 6)
+established EVOLVE vs DRIFT (Fisher)       p=1 Holm=1  prediction supported: False
+established EVOLVE vs S1 (Fisher)          p=0.317 Holm=1  prediction supported: False
+established EVOLVE vs NONKIN (Fisher)      p=1 Holm=1  prediction supported: False
+final K EVOLVE vs DRIFT (Mann-Whitney)     p=0.795 Holm=1  prediction supported: False
+final K EVOLVE vs S1 (Mann-Whitney)        p=0.214 Holm=1  prediction supported: False
+final K EVOLVE vs NONKIN (Mann-Whitney)    p=1 Holm=1  prediction supported: False
+== SECONDARY (Holm over 4)
+final K S1 vs DRIFT (MWU)                        p=0.371 Holm=0.742
+final K NONKIN vs DRIFT (MWU)                    p=0.84 Holm=0.84
+EVOLVE maturation gens 1-5 vs 26-30 (Wilcoxon)   p=0.0425 Holm=0.127
+selection differential EVOLVE vs DRIFT (MWU)     p=0.0262 Holm=0.105
+   selection differential (mean K of survivors - mean K of adults, per generation, replicate mean): EVOLVE 0.005659888888888888, DRIFT 0.004400472222222221
+== DESCRIPTIVE original-size check (replicates 0-11 only, threshold 0.295): established EVOLVE 1/12, S1 4/12, NONKIN 1/12, DRIFT 1/12
+   established EVOLVE vs DRIFT (Fisher)       p=1 Holm=1
+   established EVOLVE vs S1 (Fisher)          p=0.317 Holm=1
+   established EVOLVE vs NONKIN (Fisher)      p=1 Holm=1
+   final K EVOLVE vs DRIFT (Mann-Whitney)     p=0.795 Holm=1
+   final K EVOLVE vs S1 (Mann-Whitney)        p=0.214 Holm=1
+   final K EVOLVE vs NONKIN (Mann-Whitney)    p=1 Holm=1
+== Descriptive (pooled over replicates; families not independent across generations)
+EVOLVE  infant maturation gens 1-5 77.6% [74.5, 80.5] -> gens 26-30 83.1% [80.1, 85.6] | adult survival gens 26-30 87.6% | survivors/gen (late) 20.5 of 24 | gives 538 (needy 538, 100%), failed 0
+S1      infant maturation gens 1-5 88.2% [85.6, 90.4] -> gens 26-30 89.4% [87.0, 91.5] | adult survival gens 26-30 87.8% | survivors/gen (late) 21.3 of 24 | gives 144 (needy 144, 100%), failed 0
+NONKIN  infant maturation gens 1-5 77.4% [74.2, 80.3] -> gens 26-30 81.5% [78.5, 84.2] | adult survival gens 26-30 87.6% | survivors/gen (late) 20.3 of 24 | gives 456 (needy 456, 100%), failed 0
+DRIFT   infant maturation gens 1-5 77.2% [74.0, 80.1] -> gens 26-30 77.6% [74.5, 80.5] | adult survival gens 26-30 87.4% | survivors/gen (late) 19.8 of 24 | gives 6 (needy 6, 100%), failed 0
+
+######## BRAIN B  (replicates: EVOLVE 30, S1 12, NONKIN 30, DRIFT 30)
+Established threshold = max(0.20, DRIFT 95th pct 0.227) = 0.227
+EVOLVE  final mean K: median 0.188, mean 0.186, 10-90% [0.047, 0.311] | established 11/30 (36.7%, Wilson [21.9, 54.5]) | extinct 0
+S1      final mean K: median 0.183, mean 0.186, 10-90% [0.082, 0.312] | established 4/12 (33.3%, Wilson [13.8, 60.9]) | extinct 0
+NONKIN  final mean K: median 0.097, mean 0.110, 10-90% [0.038, 0.208] | established 2/30 (6.7%, Wilson [1.8, 21.3]) | extinct 0
+DRIFT   final mean K: median 0.077, mean 0.099, 10-90% [0.037, 0.180] | established 2/30 (6.7%, Wilson [1.8, 21.3]) | extinct 0
+== PRIMARY (Holm over 6)
+established EVOLVE vs DRIFT (Fisher)       p=0.0102 Holm=0.041  prediction supported: True
+established EVOLVE vs S1 (Fisher)          p=1 Holm=1  prediction supported: False
+established EVOLVE vs NONKIN (Fisher)      p=0.0102 Holm=0.041  prediction supported: True
+final K EVOLVE vs DRIFT (Mann-Whitney)     p=0.00152 Holm=0.00911  prediction supported: True
+final K EVOLVE vs S1 (Mann-Whitney)        p=0.878 Holm=1  prediction supported: False
+final K EVOLVE vs NONKIN (Mann-Whitney)    p=0.00443 Holm=0.0221  prediction supported: True
+== SECONDARY (Holm over 4)
+final K S1 vs DRIFT (MWU)                        p=0.00209 Holm=0.00419
+final K NONKIN vs DRIFT (MWU)                    p=0.559 Holm=0.559
+EVOLVE maturation gens 1-5 vs 26-30 (Wilcoxon)   p=7.59e-06 Holm=3.04e-05
+selection differential EVOLVE vs DRIFT (MWU)     p=5.27e-05 Holm=0.000158
+   selection differential (mean K of survivors - mean K of adults, per generation, replicate mean): EVOLVE 0.006024622222222222, DRIFT 0.0035489333333333342
+== DESCRIPTIVE original-size check (replicates 0-11 only, threshold 0.200): established EVOLVE 7/12, S1 6/12, NONKIN 0/12, DRIFT 1/12
+   established EVOLVE vs DRIFT (Fisher)       p=0.0272 Holm=0.0816
+   established EVOLVE vs S1 (Fisher)          p=1 Holm=1
+   established EVOLVE vs NONKIN (Fisher)      p=0.00458 Holm=0.0275
+   final K EVOLVE vs DRIFT (Mann-Whitney)     p=0.012 Holm=0.0601
+   final K EVOLVE vs S1 (Mann-Whitney)        p=0.751 Holm=1
+   final K EVOLVE vs NONKIN (Mann-Whitney)    p=0.012 Holm=0.0601
+== Descriptive (pooled over replicates; families not independent across generations)
+EVOLVE  infant maturation gens 1-5 32.3% [30.2, 34.5] -> gens 26-30 51.1% [48.8, 53.4] | adult survival gens 26-30 85.2% | survivors/gen (late) 16.4 of 24 | gives 18139 (needy 18139, 100%), failed 0
+S1      infant maturation gens 1-5 88.1% [85.5, 90.2] -> gens 26-30 90.0% [87.6, 92.0] | adult survival gens 26-30 87.4% | survivors/gen (late) 21.3 of 24 | gives 111 (needy 111, 100%), failed 0
+NONKIN  infant maturation gens 1-5 32.0% [29.9, 34.2] -> gens 26-30 41.9% [39.6, 44.2] | adult survival gens 26-30 85.2% | survivors/gen (late) 15.3 of 24 | gives 13019 (needy 13019, 100%), failed 0
+DRIFT   infant maturation gens 1-5 30.7% [28.6, 32.9] -> gens 26-30 33.9% [31.7, 36.1] | adult survival gens 26-30 84.7% | survivors/gen (late) 14.2 of 24 | gives 7935 (needy 7935, 100%), failed 0

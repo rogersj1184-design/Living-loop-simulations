@@ -1,0 +1,8 @@
+B 1 {'train_indiv_survival_last100': 0.45, 'n_lives': 300}
+B 2 {'train_indiv_survival_last100': 0.46, 'n_lives': 300}
+B 3 {'train_indiv_survival_last100': 0.535, 'n_lives': 300}
+A 1 1.8377551020408163 176
+A 2 1.6510629251700681 177
+A 3 1.642984693877551 200
+6300 pair trials
+secs 1142

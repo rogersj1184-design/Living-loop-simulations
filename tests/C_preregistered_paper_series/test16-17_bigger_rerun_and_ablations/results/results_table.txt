@@ -1,0 +1,83 @@
+TESTS 16-17 (seeds 2001-2060; 60 trials per condition per profile; survival = alive at life step 800)
+
+== Survival by condition (Wilson 95% CI), mean life steps
+survivable FULL             Scout     18/ 60   30.0% [19.9-42.5]  life  470.6
+survivable FULL             Guardian  23/ 60   38.3% [27.1-51.0]  life  508.6
+survivable FULL             Buddy     21/ 60   35.0% [24.2-47.6]  life  514.7
+survivable FULL             pooled    62/180   34.4% [27.9-41.6]  life  498.0
+survivable OPEN             Scout      0/ 60    0.0% [ 0.0- 6.0]  life  142.5
+survivable OPEN             Guardian   0/ 60    0.0% [ 0.0- 6.0]  life  156.3
+survivable OPEN             Buddy      1/ 60    1.7% [ 0.3- 8.9]  life  149.7
+survivable OPEN             pooled     1/180    0.6% [ 0.1- 3.1]  life  149.5
+survivable NO_FEEL          Scout     21/ 60   35.0% [24.2-47.6]  life  480.1
+survivable NO_FEEL          Guardian  30/ 60   50.0% [37.7-62.3]  life  555.6
+survivable NO_FEEL          Buddy     16/ 60   26.7% [17.1-39.0]  life  455.5
+survivable NO_FEEL          pooled    67/180   37.2% [30.5-44.5]  life  497.0
+survivable NO_SELF          Scout     15/ 60   25.0% [15.8-37.2]  life  488.2
+survivable NO_SELF          Guardian  28/ 60   46.7% [34.6-59.1]  life  524.0
+survivable NO_SELF          Buddy     22/ 60   36.7% [25.6-49.3]  life  487.5
+survivable NO_SELF          pooled    65/180   36.1% [29.5-43.4]  life  499.9
+survivable NO_BODY_SENSE    Scout      0/ 60    0.0% [ 0.0- 6.0]  life   76.3
+survivable NO_BODY_SENSE    Guardian   0/ 60    0.0% [ 0.0- 6.0]  life   99.5
+survivable NO_BODY_SENSE    Buddy      0/ 60    0.0% [ 0.0- 6.0]  life   83.6
+survivable NO_BODY_SENSE    pooled     0/180    0.0% [ 0.0- 2.1]  life   86.5
+survivable NO_ENERGY_SENSE  Scout      0/ 60    0.0% [ 0.0- 6.0]  life   89.5
+survivable NO_ENERGY_SENSE  Guardian   0/ 60    0.0% [ 0.0- 6.0]  life   93.3
+survivable NO_ENERGY_SENSE  Buddy      0/ 60    0.0% [ 0.0- 6.0]  life   89.9
+survivable NO_ENERGY_SENSE  pooled     0/180    0.0% [ 0.0- 2.1]  life   90.9
+survivable NO_DAMAGE_SENSE  Scout     22/ 60   36.7% [25.6-49.3]  life  488.7
+survivable NO_DAMAGE_SENSE  Guardian  24/ 60   40.0% [28.6-52.6]  life  505.8
+survivable NO_DAMAGE_SENSE  Buddy     19/ 60   31.7% [21.3-44.2]  life  508.2
+survivable NO_DAMAGE_SENSE  pooled    65/180   36.1% [29.5-43.4]  life  500.9
+survivable NO_PREDICT       Scout     18/ 60   30.0% [19.9-42.5]  life  490.6
+survivable NO_PREDICT       Guardian  28/ 60   46.7% [34.6-59.1]  life  541.1
+survivable NO_PREDICT       Buddy     24/ 60   40.0% [28.6-52.6]  life  503.4
+survivable NO_PREDICT       pooled    70/180   38.9% [32.1-46.2]  life  511.7
+survivable NO_REPLAY        Scout     15/ 60   25.0% [15.8-37.2]  life  466.3
+survivable NO_REPLAY        Guardian  26/ 60   43.3% [31.6-55.9]  life  529.8
+survivable NO_REPLAY        Buddy     19/ 60   31.7% [21.3-44.2]  life  472.7
+survivable NO_REPLAY        pooled    60/180   33.3% [26.9-40.5]  life  489.6
+survivable NO_MEMORY        Scout      0/ 60    0.0% [ 0.0- 6.0]  life  108.6
+survivable NO_MEMORY        Guardian   0/ 60    0.0% [ 0.0- 6.0]  life  170.9
+survivable NO_MEMORY        Buddy      0/ 60    0.0% [ 0.0- 6.0]  life  125.2
+survivable NO_MEMORY        pooled     0/180    0.0% [ 0.0- 2.1]  life  134.9
+survivable NO_REPAIR        Scout     21/ 60   35.0% [24.2-47.6]  life  495.6
+survivable NO_REPAIR        Guardian  27/ 60   45.0% [33.1-57.5]  life  530.8
+survivable NO_REPAIR        Buddy     26/ 60   43.3% [31.6-55.9]  life  519.4
+survivable NO_REPAIR        pooled    74/180   41.1% [34.2-48.4]  life  515.2
+survivable REACTIVE         -          6/ 60   10.0% [ 4.7-20.1]  life  289.0
+survivable RANDOM           -          0/ 60    0.0% [ 0.0- 6.0]  life   61.2
+hard       FULL             Scout     55/ 60   91.7% [81.9-96.4]  life  737.2
+hard       FULL             Guardian  51/ 60   85.0% [73.9-91.9]  life  686.8
+hard       FULL             Buddy     55/ 60   91.7% [81.9-96.4]  life  737.1
+hard       FULL             pooled   161/180   89.4% [84.1-93.1]  life  720.4
+hard       OPEN             Scout      5/ 60    8.3% [ 3.6-18.1]  life  177.6
+hard       OPEN             Guardian  17/ 60   28.3% [18.5-40.8]  life  321.9
+hard       OPEN             Buddy      3/ 60    5.0% [ 1.7-13.7]  life  206.7
+hard       OPEN             pooled    25/180   13.9% [ 9.6-19.7]  life  235.4
+hard       REACTIVE         -         40/ 60   66.7% [54.1-77.3]  life  548.0
+hard       RANDOM           -          0/ 60    0.0% [ 0.0- 6.0]  life   62.1
+
+== Test 16 confirmatory family (two-sided Fisher exact, Holm over 10)
+FULL vs OPEN (changing world, pooled)          62/180 [27.9, 41.6]   vs   1/180 [0.1, 3.1]     p=2.82e-20  Holm p=2.26e-19
+FULL vs OPEN (static world, pooled)           161/180 [84.1, 93.1]   vs  25/180 [9.6, 19.7]    p=1.48e-51  Holm p=1.48e-50
+FULL vs REACTIVE baseline (changing world)     62/180 [27.9, 41.6]   vs    6/60 [4.7, 20.1]    p=0.000217  Holm p=0.00108
+FULL vs RANDOM baseline (changing world)       62/180 [27.9, 41.6]   vs    0/60 [0.0, 6.0]     p=9.19e-10  Holm p=6.43e-09
+FULL vs REACTIVE baseline (static world)      161/180 [84.1, 93.1]   vs   40/60 [54.1, 77.3]   p=0.000165  Holm p=0.000988
+FULL vs RANDOM baseline (static world)        161/180 [84.1, 93.1]   vs    0/60 [0.0, 6.0]     p=3.63e-40  Holm p=3.27e-39
+FULL vs NO_FEEL (changing, pooled)             62/180 [27.9, 41.6]   vs  67/180 [30.5, 44.5]   p=0.66  Holm p=1
+FULL vs NO_SELF (changing, pooled)             62/180 [27.9, 41.6]   vs  65/180 [29.5, 43.4]   p=0.825  Holm p=1
+Buddy FULL vs Buddy NO_FEEL (changing)          21/60 [24.2, 47.6]   vs   16/60 [17.1, 39.0]   p=0.429  Holm p=1
+Buddy FULL vs Buddy NO_SELF (changing)          21/60 [24.2, 47.6]   vs   22/60 [25.6, 49.3]   p=1  Holm p=1
+
+== Test 17 single-pillar ablations (changing world). FULL 62/180 [27.9, 41.6]; REACTIVE baseline 6/60 [4.7, 20.1]
+P1 body gauges off         0/180   0.0% [0.0, 2.1]     life   86.5 S/G/B  0/ 0/ 0 | vs FULL Holm p=7.35e-21 | vs REACTIVE Holm p=0.001 | ESSENTIAL
+P1a energy gauge off       0/180   0.0% [0.0, 2.1]     life   90.9 S/G/B  0/ 0/ 0 | vs FULL Holm p=7.35e-21 | vs REACTIVE Holm p=0.001 | ESSENTIAL
+P1b damage gauge off      65/180  36.1% [29.5, 43.4]   life  500.9 S/G/B 22/24/19 | vs FULL Holm p=1 | vs REACTIVE Holm p=0.000493 | NO DETECTABLE EFFECT
+P2 prediction not used    70/180  38.9% [32.1, 46.2]   life  511.7 S/G/B 18/28/24 | vs FULL Holm p=1 | vs REACTIVE Holm p=0.000112 | NO DETECTABLE EFFECT
+P3 self-model off         65/180  36.1% [29.5, 43.4]   life  499.9 S/G/B 15/28/22 | vs FULL Holm p=1 | vs REACTIVE Holm p=0.000493 | NO DETECTABLE EFFECT
+P4 feelings off           67/180  37.2% [30.5, 44.5]   life  497.0 S/G/B 21/30/16 | vs FULL Holm p=1 | vs REACTIVE Holm p=0.000311 | NO DETECTABLE EFFECT
+P5a sleep replay off      60/180  33.3% [26.9, 40.5]   life  489.6 S/G/B 15/26/19 | vs FULL Holm p=1 | vs REACTIVE Holm p=0.001 | NO DETECTABLE EFFECT
+P5b place memory off       0/180   0.0% [0.0, 2.1]     life  134.9 S/G/B  0/ 0/ 0 | vs FULL Holm p=7.35e-21 | vs REACTIVE Holm p=0.001 | ESSENTIAL
+P6 loop opened             1/180   0.6% [0.1, 3.1]     life  149.5 S/G/B  0/ 0/ 1 | vs FULL Holm p=1.98e-19 | vs REACTIVE Holm p=0.00113 | ESSENTIAL
+Repair rule off           74/180  41.1% [34.2, 48.4]   life  515.2 S/G/B 21/27/26 | vs FULL Holm p=1 | vs REACTIVE Holm p=3.36e-05 | NO DETECTABLE EFFECT

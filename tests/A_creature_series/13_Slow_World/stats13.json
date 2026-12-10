@@ -1,0 +1,270 @@
+{
+ "F1a": [
+  {
+   "name": "share of villages with farming (>=3 bites) LOOP-FULL vs NOLOOP",
+   "a": 7,
+   "b": 12,
+   "n": 12,
+   "p": 0.037267080745341616,
+   "holm": 0.11180124223602485
+  },
+  {
+   "name": "share of villages with farming (>=3 bites) LOOP-HUNCH vs NOLOOP",
+   "a": 11,
+   "b": 12,
+   "n": 12,
+   "p": 1.0,
+   "holm": 1.0
+  },
+  {
+   "name": "share of villages with farming (>=3 bites) LOOP-NOINH vs NOLOOP",
+   "a": 12,
+   "b": 12,
+   "n": 12,
+   "p": 1.0,
+   "holm": 1.0
+  }
+ ],
+ "F1b": [
+  {
+   "name": "share of villages with sustained farming (>=10) LOOP-FULL vs NOLOOP",
+   "a": 1,
+   "b": 6,
+   "n": 12,
+   "p": 0.06864988558352403,
+   "holm": 0.20594965675057209
+  },
+  {
+   "name": "share of villages with sustained farming (>=10) LOOP-HUNCH vs NOLOOP",
+   "a": 6,
+   "b": 6,
+   "n": 12,
+   "p": 1.0,
+   "holm": 1.0
+  },
+  {
+   "name": "share of villages with sustained farming (>=10) LOOP-NOINH vs NOLOOP",
+   "a": 11,
+   "b": 6,
+   "n": 12,
+   "p": 0.06864988558352403,
+   "holm": 0.20594965675057209
+  }
+ ],
+ "F1c": [
+  {
+   "name": "farming bites per 1000 creature-ticks LOOP-FULL vs NOLOOP",
+   "a": 0.10201727231201274,
+   "b": 0.3590455947230309,
+   "n": 12,
+   "p": 0.00048828125,
+   "holm": 0.00146484375
+  },
+  {
+   "name": "farming bites per 1000 creature-ticks LOOP-HUNCH vs NOLOOP",
+   "a": 0.24589204012524482,
+   "b": 0.3590455947230309,
+   "n": 12,
+   "p": 0.2333984375,
+   "holm": 0.466796875
+  },
+  {
+   "name": "farming bites per 1000 creature-ticks LOOP-NOINH vs NOLOOP",
+   "a": 0.39292078994371,
+   "b": 0.3590455947230309,
+   "n": 12,
+   "p": 0.4697265625,
+   "holm": 0.4697265625
+  }
+ ],
+ "F2a": [
+  {
+   "name": "share of gen>=2 creatures that ever planted LOOP-FULL vs LOOP-NOINH",
+   "a": 0.024054793846735117,
+   "b": 0.1546712580142478,
+   "n": 12,
+   "p": 0.0009765625,
+   "holm": 0.0029296875
+  },
+  {
+   "name": "share of gen>=2 creatures that ever planted LOOP-HUNCH vs LOOP-NOINH",
+   "a": 0.10734312373630224,
+   "b": 0.1546712580142478,
+   "n": 12,
+   "p": 0.02099609375,
+   "holm": 0.02099609375
+  },
+  {
+   "name": "share of gen>=2 creatures that ever planted LOOP-FULL vs LOOP-HUNCH",
+   "a": 0.024054793846735117,
+   "b": 0.10734312373630224,
+   "n": 12,
+   "p": 0.00146484375,
+   "holm": 0.0029296875
+  }
+ ],
+ "F2b": [
+  {
+   "name": "median age at first planting, gen>=2 planters LOOP-FULL vs LOOP-NOINH",
+   "a": 407.0625,
+   "b": 121.0,
+   "n": 8,
+   "p": 0.03125,
+   "holm": 0.09375
+  },
+  {
+   "name": "median age at first planting, gen>=2 planters LOOP-HUNCH vs LOOP-NOINH",
+   "a": 109.625,
+   "b": 121.16666666666667,
+   "n": 12,
+   "p": 0.90966796875,
+   "holm": 0.90966796875
+  },
+  {
+   "name": "median age at first planting, gen>=2 planters LOOP-FULL vs LOOP-HUNCH",
+   "a": 407.0625,
+   "b": 121.4375,
+   "n": 8,
+   "p": 0.25,
+   "holm": 0.5
+  }
+ ],
+ "F3": {
+  "LOOP-HUNCH": {
+   "n": 1006,
+   "rho_strength": [
+    0.26540212494029,
+    1.1148308172764122e-17
+   ],
+   "rho_plant": [
+    -0.05747417377882701,
+    0.06842809177547071
+   ]
+  },
+  "LOOP-FULL": {
+   "n": 1058,
+   "rho_strength": [
+    0.770023931443621,
+    2.538875998214493e-208
+   ],
+   "rho_plant": [
+    -0.06618316476620904,
+    0.03135409723834635
+   ]
+  },
+  "LOOP-NOINH": {
+   "n": 1035,
+   "rho_strength": null,
+   "rho_plant": [
+    -0.06230505577747355,
+    0.045073610005959885
+   ]
+  },
+  "NOLOOP": {
+   "n": 681,
+   "rho_strength": null,
+   "rho_plant": [
+    -0.12762664147650246,
+    0.0008435844616434687
+   ]
+  }
+ },
+ "S1": [
+  {
+   "name": "covered share of creature-ticks LOOP-FULL vs NOLOOP",
+   "a": 0.3121027835726906,
+   "b": 0.31484349628010017,
+   "n": 12,
+   "p": 0.791015625,
+   "holm": 0.791015625
+  },
+  {
+   "name": "covered share of creature-ticks LOOP-FULL vs LOOP-NOACT",
+   "a": 0.3121027835726906,
+   "b": 0.19366922426192465,
+   "n": 12,
+   "p": 0.00048828125,
+   "holm": 0.0009765625
+  }
+ ],
+ "S1b": [
+  {
+   "name": "cover cells built per 1000 creature-ticks LOOP-FULL vs NOLOOP",
+   "a": 0.13573275127981013,
+   "b": 0.5647979885812788,
+   "n": 12,
+   "p": 0.00048828125,
+   "holm": 0.00048828125
+  }
+ ],
+ "S1c": [
+  {
+   "name": "cover cells built per 1000 creature-ticks LOOP-HUNCH vs NOLOOP",
+   "a": 0.4908318942467742,
+   "b": 0.5647979885812788,
+   "n": 12,
+   "p": 0.5185546875,
+   "holm": 0.5185546875
+  },
+  {
+   "name": "cover cells built per 1000 creature-ticks LOOP-NOINH vs NOLOOP",
+   "a": 0.33099518446452353,
+   "b": 0.5647979885812788,
+   "n": 12,
+   "p": 0.00048828125,
+   "holm": 0.0009765625
+  }
+ ],
+ "P1": [
+  {
+   "name": "mean population LOOP-FULL vs LOOP-NOACT",
+   "a": 11.589062499999999,
+   "b": 12.3203125,
+   "n": 12,
+   "p": 0.2333984375,
+   "holm": 0.814453125
+  },
+  {
+   "name": "mean population LOOP-FULL vs LOOP-NOINH",
+   "a": 11.589062499999999,
+   "b": 11.486458333333333,
+   "n": 12,
+   "p": 1.0,
+   "holm": 1.0
+  },
+  {
+   "name": "mean population LOOP-FULL vs NOLOOP",
+   "a": 11.589062499999999,
+   "b": 8.847395833333332,
+   "n": 12,
+   "p": 0.0048828125,
+   "holm": 0.0244140625
+  },
+  {
+   "name": "mean population LOOP-HUNCH vs LOOP-FULL",
+   "a": 11.311458333333334,
+   "b": 11.589062499999999,
+   "n": 12,
+   "p": 0.60693359375,
+   "holm": 1.0
+  },
+  {
+   "name": "mean population LOOP-HUNCH vs LOOP-NOACT",
+   "a": 11.311458333333334,
+   "b": 12.3203125,
+   "n": 12,
+   "p": 0.20361328125,
+   "holm": 0.814453125
+  }
+ ],
+ "D1": [
+  {
+   "name": "farming bites per 1000 creature-ticks LOOP-FULL vs LOOP-NODELAY",
+   "a": 0.10201727231201274,
+   "b": 0.12226027265145327,
+   "n": 12,
+   "p": 1.0,
+   "holm": 1.0
+  }
+ ]
+}

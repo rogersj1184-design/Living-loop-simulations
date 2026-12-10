@@ -1,0 +1,11 @@
+{'train_survival_last100': 0.05, 'n_lives': 300}
+0 FULL [1, 40, 244.125]
+0 OPEN [0, 40, 273.975]
+0 NO_ENERGY_SENSE [0, 40, 192.6]
+0 NO_MEMORY [0, 40, 199.175]
+{'train_survival_last100': 0.03, 'n_lives': 300}
+1 FULL [1, 40, 219.3]
+1 OPEN [0, 40, 229.375]
+1 NO_ENERGY_SENSE [0, 40, 182.85]
+1 NO_MEMORY [0, 40, 194.05]
+{'0_FULL': [1, 40, 244.125], '0_OPEN': [0, 40, 273.975], '0_NO_ENERGY_SENSE': [0, 40, 192.6], '0_NO_MEMORY': [0, 40, 199.175], '1_FULL': [1, 40, 219.3], '1_OPEN': [0, 40, 229.375], '1_NO_ENERGY_SENSE': [0, 40, 182.85], '1_NO_MEMORY': [0, 40, 194.05], 'secs': 113.48180532455444}

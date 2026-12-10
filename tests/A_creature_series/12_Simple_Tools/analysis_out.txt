@@ -1,0 +1,128 @@
+A: TOOL-LOOP vs NOTOOL-LOOP, mean population: a=7.317, b=6.514, n=15, p=0.3303, holm=0.9908
+A: TOOL-LOOP vs NOTOOL-LOOP, newborn survival: a=0.8246, b=0.8427, n=15, p=0.8261, holm=1
+A: TOOL-LOOP vs NOTOOL-LOOP, pop last/first third: a=0.8364, b=0.8067, n=15, p=0.9341, holm=1
+A: TOOL-LOOP vs TOOL-OPEN, mean population: a=7.317, b=1.302, n=15, p=6.104e-05, holm=0.0003052
+A: TOOL-LOOP vs TOOL-OPEN, newborn survival: a=0.8223, b=0.5954, n=14, p=0.05798, holm=0.2319
+B: share of villages with ≥1 tool meal, TOOL-LOOP vs TOOL-OPEN: a=15, b=3, n=15, p=1.052e-05, holm=2.104e-05
+B: share of villages with sustained (≥20 tool meals), TOOL-LOOP vs TOOL-OPEN: a=11, b=0, n=15, p=4.998e-05, holm=4.998e-05
+C: tool meals/creature/100t, TOOL-LOOP vs TOOL-LOOP-NOIMIT: a=1.542, b=0.6015, n=15, p=0.03546, holm=0.1419
+C: tool meals/creature/100t, TOOL-LOOP vs TOOL-LOOP-NOINH: a=1.542, b=1.063, n=15, p=0.4212, holm=0.9916
+C: mean population, TOOL-LOOP vs TOOL-LOOP-NOIMIT: a=7.317, b=6.863, n=15, p=0.3305, holm=0.9916
+C: mean population, TOOL-LOOP vs TOOL-LOOP-NOINH: a=7.317, b=7.059, n=15, p=0.6788, holm=0.9916
+D: TOOL-LOOP imitation dial at end vs 0.5: mean=0.5607, n=12, p=0.3013, holm=0.3013
+{
+ "TOOL-LOOP": {
+  "n": 15,
+  "mean_pop": 7.317222222222222,
+  "extinct": 3,
+  "newborn": 0.8245771493511661,
+  "thirds": 0.8364083653558547,
+  "made": 15,
+  "any_meal": 15,
+  "sustained": 11,
+  "first_made_median": 99.0,
+  "first_meal_median": 541.0,
+  "tools_made_per_village": 13.533333333333333,
+  "tool_meals_per_village": 399.6666666666667,
+  "tool_meal_share": 0.08654915038907417,
+  "users_per_village": 7.133333333333334,
+  "users_median_sustained": 11.0,
+  "origins": {
+   "self": 23,
+   "imitated": 20,
+   "inherited": 64
+  }
+ },
+ "TOOL-OPEN": {
+  "n": 15,
+  "mean_pop": 1.3016666666666665,
+  "extinct": 13,
+  "newborn": 0.5953514739229026,
+  "thirds": 0.030797822912518254,
+  "made": 10,
+  "any_meal": 3,
+  "sustained": 0,
+  "first_made_median": 148.5,
+  "first_meal_median": 190.0,
+  "tools_made_per_village": 1.1333333333333333,
+  "tool_meals_per_village": 0.4666666666666667,
+  "tool_meal_share": 0.0006817296455005844,
+  "users_per_village": 0.2,
+  "users_median_sustained": null,
+  "origins": {
+   "self": 3,
+   "imitated": 0,
+   "inherited": 0
+  }
+ },
+ "NOTOOL-LOOP": {
+  "n": 15,
+  "mean_pop": 6.514444444444446,
+  "extinct": 0,
+  "newborn": 0.8427435296911115,
+  "thirds": 0.8067056718080325,
+  "made": 0,
+  "any_meal": 0,
+  "sustained": 0,
+  "first_made_median": null,
+  "first_meal_median": null,
+  "tools_made_per_village": 0.0,
+  "tool_meals_per_village": 0.0,
+  "tool_meal_share": 0.0,
+  "users_per_village": 0.0,
+  "users_median_sustained": null,
+  "origins": {
+   "self": 0,
+   "imitated": 0,
+   "inherited": 0
+  }
+ },
+ "TOOL-LOOP-NOIMIT": {
+  "n": 15,
+  "mean_pop": 6.862777777777778,
+  "extinct": 4,
+  "newborn": 0.7671188680983573,
+  "thirds": 0.6953514148303521,
+  "made": 15,
+  "any_meal": 15,
+  "sustained": 8,
+  "first_made_median": 99.0,
+  "first_meal_median": 413.0,
+  "tools_made_per_village": 12.666666666666666,
+  "tool_meals_per_village": 151.13333333333333,
+  "tool_meal_share": 0.036814498449146624,
+  "users_per_village": 4.4,
+  "users_median_sustained": 6.0,
+  "origins": {
+   "self": 48,
+   "imitated": 0,
+   "inherited": 18
+  }
+ },
+ "TOOL-LOOP-NOINH": {
+  "n": 15,
+  "mean_pop": 7.058888888888888,
+  "extinct": 1,
+  "newborn": 0.8466679263493706,
+  "thirds": 0.7834440935256525,
+  "made": 15,
+  "any_meal": 15,
+  "sustained": 11,
+  "first_made_median": 99.0,
+  "first_meal_median": 510.0,
+  "tools_made_per_village": 13.6,
+  "tool_meals_per_village": 245.73333333333332,
+  "tool_meal_share": 0.05708268161615536,
+  "users_per_village": 5.866666666666666,
+  "users_median_sustained": 7.0,
+  "origins": {
+   "self": 36,
+   "imitated": 52,
+   "inherited": 0
+  }
+ }
+}
+curve {"TOOL-LOOP": [0.0, 0.27, 0.47, 0.73, 0.87, 0.93, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "TOOL-OPEN": [0.0, 0.13, 0.13, 0.13, 0.13, 0.13, 0.13, 0.13, 0.2, 0.2, 0.2, 0.2, 0.2], "NOTOOL-LOOP": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "TOOL-LOOP-NOIMIT": [0.0, 0.27, 0.53, 0.8, 0.87, 0.93, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "TOOL-LOOP-NOINH": [0.0, 0.27, 0.47, 0.8, 0.93, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}
+share of living with tool experience (ticks 2500-3000) {'TOOL-LOOP': 0.2582679010308357, 'TOOL-OPEN': nan, 'NOTOOL-LOOP': 0.0, 'TOOL-LOOP-NOIMIT': 0.18511478657156608, 'TOOL-LOOP-NOINH': 0.18354266211146464}
+{"TOOL-LOOP 0-1000": {"self": 18, "imitated": 10, "inherited": 1}, "TOOL-LOOP 1000-2000": {"self": 4, "imitated": 9, "inherited": 25}, "TOOL-LOOP 2000-3000": {"self": 1, "imitated": 1, "inherited": 38}, "TOOL-LOOP-NOIMIT 0-1000": {"self": 24, "imitated": 0, "inherited": 0}, "TOOL-LOOP-NOIMIT 1000-2000": {"self": 17, "imitated": 0, "inherited": 7}, "TOOL-LOOP-NOIMIT 2000-3000": {"self": 7, "imitated": 0, "inherited": 11}, "TOOL-LOOP-NOINH 0-1000": {"self": 21, "imitated": 5, "inherited": 0}, "TOOL-LOOP-NOINH 1000-2000": {"self": 7, "imitated": 23, "inherited": 0}, "TOOL-LOOP-NOINH 2000-3000": {"self": 8, "imitated": 24, "inherited": 0}}
+users vs non-users (TOOL-LOOP, age>=200, exploratory) {'n_users': 105, 'n_non': 317, 'imit_users': 0.5124990835916086, 'imit_non': 0.49551009830350173, 'off_users': 3.2666666666666666, 'off_non': 1.7350157728706626, 'age_users': 1047.895238095238, 'age_non': 623.4605678233438}

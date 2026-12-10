@@ -1,0 +1,32 @@
+{
+ "seeds": [
+  10001,
+  10150
+ ],
+ "worlds": [
+  "easy",
+  "hard",
+  "hard_severe",
+  "hard_nobody",
+  "hard_nolag",
+  "hard_noseason"
+ ],
+ "arms": [
+  "FULL",
+  "NO_SELF"
+ ],
+ "params": {
+  "WINTER_LEN": 20,
+  "AGE_SCALE": 0.25,
+  "INJ_SCALE": 0.25,
+  "LAG": 8
+ },
+ "severe": {
+  "hard_severe": {
+   "WINTER_LEN": 60,
+   "AGE_SCALE": 0.5,
+   "INJ_SCALE": 0.5
+  }
+ },
+ "elapsed_s": 525
+}
