@@ -72,7 +72,7 @@ Counter({'survived': 80, 'battery': 15, 'damage': 1})
 Findings:
 - **The dial works.** At A0, capacity_control and core_plus_three survive 50-75% and core_only 0-25%. From A1 up,
   capacity_control and core_plus_three survive 100% (core_only 50-100%), and 87-100% of steps are spent not hungry.
-  So A1-A3 are leisure worlds, and needs still bite: 15 of the 16 pilot deaths were battery (forgot-to-eat) deaths, 13 of them at A0 and 3 core_only deaths at A1.
+  So A1-A3 are leisure worlds, and needs still bite: 15 of the 16 pilot deaths were battery (forgot-to-eat) deaths, 12 at A0 and 3 core_only deaths at A1; the 16th was a damage death at A0.
 - **They neither die off nor sit idle.** From A1 up every creature ate (core_only 8-47 eats per life, core_plus_three 56-79, capacity_control 75-190) and kept moving.
 - **Leisure acts happen but are rare.** Builds per life: capacity_control 1.8-5.2, core_plus_three 0.5-1.8,
   core_only 0-1. Deposits almost never happen (0-0.8). Most builders also eat from their cache at least once.
