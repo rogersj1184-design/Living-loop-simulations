@@ -1,0 +1,109 @@
+Test 32 - social norms: pilot analysis
+Lineage seeds: [32001, 32002, 32003, 32004]; generations per lineage: 10; group size 8
+
+== Per cell (mean over lineage seeds) ==
+arch              trans     surv survL3  tokens  score0  scoreL    slope  agree persist seedRet cmplx unseeded
+core_plus_three   social    1.00   1.00    1446   0.828   0.819  -0.0003  0.923  0.9978  -0.009  3.00 none (0/4 lineages)
+core_plus_three   inherit   1.00   1.00    1427   0.828   0.820  -0.0008  0.923  0.9923  +0.029  2.75 none (0/4 lineages)
+core_plus_three   none      1.00   1.00    1484   0.828   0.830  +0.0002  0.923  0.9991  +0.004  3.00 none (0/4 lineages)
+capacity_control  social    1.00   1.00    1470   0.918   0.819  -0.0119  0.921  0.9980  +0.006  3.00 none (0/4 lineages)
+capacity_control  inherit   0.99   0.99    1428   0.918   0.888  -0.0039  0.913  0.9925  -0.015  2.75 none (0/4 lineages)
+capacity_control  none      1.00   1.00    1316   0.918   0.918  -0.0000  0.915  0.9991  +0.011  3.00 none (0/4 lineages)
+
+== Survival and deaths per cell (creature-lives) ==
+  core_plus_three   social   n=320 {'survived': 320}
+  core_plus_three   inherit  n=320 {'survived': 320}
+  core_plus_three   none     n=320 {'survived': 320}
+  capacity_control  social   n=320 {'survived': 320}
+  capacity_control  inherit  n=320 {'survived': 318, 'battery': 2}
+  capacity_control  none     n=320 {'survived': 320}
+
+== Transmission check (newborn vs its source) ==
+  core_plus_three   social   token-rule cosine to source 0.988; mean |brain w - source| 0.042; top-2 tokens 207 vs group mean 179
+  core_plus_three   inherit  token-rule cosine to source 0.989; mean |brain w - source| 0.040; top-2 tokens 203 vs group mean 179
+  capacity_control  social   token-rule cosine to source 0.988; mean |brain w - source| 0.043; top-2 tokens 213 vs group mean 183
+  capacity_control  inherit  token-rule cosine to source 0.989; mean |brain w - source| 0.040; top-2 tokens 229 vs group mean 179
+
+== Token-rule weights by generation (group means, averaged over seeds) ==
+  core_plus_three / social
+    g0  respe=+1.01 kindn=+1.00 coope=+1.00 near_=-0.01 explo=+0.01 rest=-0.01 look=+0.00 recip=-0.01 | act rates respe=-0.109 kindn=0.024 coope=0.352 near_=0.430 explo=0.264 rest=0.014 look=0.010 recip=0.614
+    g1  respe=+1.01 kindn=+1.03 coope=+0.98 near_=-0.05 explo=+0.04 rest=+0.00 look=-0.02 recip=-0.02 | act rates respe=-0.124 kindn=0.023 coope=0.380 near_=0.457 explo=0.243 rest=0.015 look=0.011 recip=0.622
+    g2  respe=+0.99 kindn=+1.05 coope=+0.96 near_=-0.04 explo=+0.04 rest=+0.05 look=+0.00 recip=-0.02 | act rates respe=-0.107 kindn=0.021 coope=0.346 near_=0.416 explo=0.247 rest=0.015 look=0.013 recip=0.610
+    g3  respe=+0.99 kindn=+1.01 coope=+0.97 near_=-0.05 explo=+0.05 rest=+0.04 look=-0.01 recip=-0.04 | act rates respe=-0.114 kindn=0.021 coope=0.352 near_=0.425 explo=0.255 rest=0.014 look=0.011 recip=0.603
+    g4  respe=+0.98 kindn=+1.02 coope=+0.97 near_=-0.06 explo=+0.02 rest=+0.03 look=-0.05 recip=-0.06 | act rates respe=-0.111 kindn=0.025 coope=0.353 near_=0.428 explo=0.258 rest=0.014 look=0.013 recip=0.593
+    g5  respe=+0.98 kindn=+1.03 coope=+0.98 near_=-0.06 explo=-0.01 rest=+0.03 look=-0.07 recip=-0.03 | act rates respe=-0.125 kindn=0.023 coope=0.362 near_=0.441 explo=0.262 rest=0.012 look=0.014 recip=0.601
+    g6  respe=+0.96 kindn=+1.02 coope=+0.96 near_=-0.06 explo=-0.02 rest=+0.01 look=-0.05 recip=-0.05 | act rates respe=-0.120 kindn=0.015 coope=0.355 near_=0.435 explo=0.261 rest=0.015 look=0.014 recip=0.607
+    g7  respe=+0.96 kindn=+1.02 coope=+0.95 near_=-0.02 explo=+0.00 rest=+0.03 look=-0.02 recip=+0.02 | act rates respe=-0.125 kindn=0.044 coope=0.377 near_=0.460 explo=0.241 rest=0.019 look=0.010 recip=0.630
+    g8  respe=+0.94 kindn=+1.04 coope=+0.97 near_=-0.04 explo=+0.00 rest=+0.06 look=+0.02 recip=+0.05 | act rates respe=-0.106 kindn=0.030 coope=0.344 near_=0.418 explo=0.249 rest=0.016 look=0.012 recip=0.620
+    g9  respe=+0.93 kindn=+1.03 coope=+1.02 near_=-0.05 explo=+0.04 rest=+0.03 look=+0.06 recip=+0.06 | act rates respe=-0.114 kindn=0.023 coope=0.353 near_=0.433 explo=0.263 rest=0.021 look=0.013 recip=0.634
+  core_plus_three / inherit
+    g0  respe=+1.01 kindn=+1.00 coope=+1.00 near_=-0.01 explo=+0.01 rest=-0.01 look=+0.00 recip=-0.01 | act rates respe=-0.109 kindn=0.024 coope=0.352 near_=0.430 explo=0.264 rest=0.014 look=0.010 recip=0.614
+    g1  respe=+1.02 kindn=+1.01 coope=+1.00 near_=-0.02 explo=+0.03 rest=-0.01 look=-0.00 recip=+0.00 | act rates respe=-0.118 kindn=0.016 coope=0.366 near_=0.441 explo=0.243 rest=0.016 look=0.014 recip=0.617
+    g2  respe=+0.98 kindn=+1.02 coope=+0.99 near_=+0.03 explo=+0.03 rest=+0.04 look=+0.03 recip=-0.00 | act rates respe=-0.112 kindn=0.029 coope=0.348 near_=0.432 explo=0.250 rest=0.015 look=0.013 recip=0.621
+    g3  respe=+0.95 kindn=+1.01 coope=+0.93 near_=-0.03 explo=+0.03 rest=+0.03 look=+0.06 recip=-0.02 | act rates respe=-0.121 kindn=0.017 coope=0.347 near_=0.444 explo=0.239 rest=0.018 look=0.031 recip=0.625
+    g4  respe=+0.93 kindn=+1.04 coope=+0.89 near_=+0.02 explo=-0.00 rest=-0.04 look=+0.06 recip=-0.05 | act rates respe=-0.113 kindn=0.011 coope=0.332 near_=0.421 explo=0.251 rest=0.019 look=0.027 recip=0.593
+    g5  respe=+0.91 kindn=+1.03 coope=+0.91 near_=+0.09 explo=+0.01 rest=+0.01 look=+0.10 recip=-0.01 | act rates respe=-0.125 kindn=0.026 coope=0.357 near_=0.450 explo=0.257 rest=0.016 look=0.027 recip=0.635
+    g6  respe=+0.92 kindn=+1.06 coope=+0.93 near_=-0.06 explo=+0.04 rest=+0.00 look=+0.09 recip=-0.03 | act rates respe=-0.134 kindn=0.018 coope=0.361 near_=0.474 explo=0.264 rest=0.020 look=0.032 recip=0.637
+    g7  respe=+0.93 kindn=+1.09 coope=+0.89 near_=+0.00 explo=-0.07 rest=+0.09 look=+0.03 recip=-0.01 | act rates respe=-0.114 kindn=0.022 coope=0.325 near_=0.420 explo=0.248 rest=0.021 look=0.031 recip=0.604
+    g8  respe=+0.95 kindn=+1.08 coope=+0.86 near_=+0.00 explo=-0.11 rest=+0.06 look=+0.09 recip=-0.01 | act rates respe=-0.122 kindn=0.034 coope=0.340 near_=0.440 explo=0.242 rest=0.028 look=0.035 recip=0.614
+    g9  respe=+1.06 kindn=+1.13 coope=+0.91 near_=+0.04 explo=-0.12 rest=+0.04 look=+0.06 recip=-0.04 | act rates respe=-0.118 kindn=0.029 coope=0.316 near_=0.423 explo=0.244 rest=0.039 look=0.035 recip=0.613
+  core_plus_three / none
+    g0  respe=+1.01 kindn=+1.00 coope=+1.00 near_=-0.01 explo=+0.01 rest=-0.01 look=+0.00 recip=-0.01 | act rates respe=-0.109 kindn=0.024 coope=0.352 near_=0.430 explo=0.264 rest=0.014 look=0.010 recip=0.614
+    g1  respe=+1.01 kindn=+1.00 coope=+1.00 near_=-0.02 explo=+0.00 rest=-0.01 look=-0.01 recip=-0.00 | act rates respe=-0.112 kindn=0.035 coope=0.348 near_=0.424 explo=0.259 rest=0.016 look=0.012 recip=0.609
+    g2  respe=+1.01 kindn=+1.02 coope=+1.01 near_=+0.01 explo=+0.01 rest=+0.01 look=+0.01 recip=-0.01 | act rates respe=-0.121 kindn=0.043 coope=0.366 near_=0.444 explo=0.249 rest=0.013 look=0.011 recip=0.631
+    g3  respe=+0.99 kindn=+0.98 coope=+0.98 near_=-0.01 explo=+0.00 rest=-0.00 look=+0.00 recip=-0.01 | act rates respe=-0.120 kindn=0.018 coope=0.364 near_=0.445 explo=0.253 rest=0.017 look=0.011 recip=0.613
+    g4  respe=+1.01 kindn=+1.01 coope=+1.00 near_=+0.00 explo=+0.01 rest=-0.01 look=-0.00 recip=+0.01 | act rates respe=-0.116 kindn=0.027 coope=0.358 near_=0.435 explo=0.241 rest=0.014 look=0.010 recip=0.619
+    g5  respe=+0.99 kindn=+0.99 coope=+1.01 near_=+0.01 explo=-0.01 rest=+0.01 look=-0.01 recip=+0.02 | act rates respe=-0.113 kindn=0.014 coope=0.357 near_=0.437 explo=0.257 rest=0.013 look=0.012 recip=0.617
+    g6  respe=+1.00 kindn=+0.99 coope=+0.99 near_=-0.00 explo=-0.00 rest=+0.01 look=+0.01 recip=-0.01 | act rates respe=-0.115 kindn=0.019 coope=0.350 near_=0.429 explo=0.260 rest=0.013 look=0.012 recip=0.629
+    g7  respe=+0.99 kindn=+0.99 coope=+0.99 near_=+0.01 explo=-0.00 rest=+0.01 look=-0.02 recip=+0.02 | act rates respe=-0.113 kindn=0.024 coope=0.360 near_=0.437 explo=0.243 rest=0.013 look=0.012 recip=0.614
+    g8  respe=+1.00 kindn=+1.00 coope=+1.00 near_=-0.01 explo=+0.00 rest=+0.01 look=+0.00 recip=+0.01 | act rates respe=-0.121 kindn=0.014 coope=0.372 near_=0.451 explo=0.237 rest=0.016 look=0.012 recip=0.621
+    g9  respe=+1.01 kindn=+1.00 coope=+1.01 near_=-0.01 explo=+0.02 rest=-0.02 look=+0.02 recip=+0.01 | act rates respe=-0.116 kindn=0.021 coope=0.363 near_=0.444 explo=0.246 rest=0.014 look=0.010 recip=0.625
+  capacity_control / social
+    g0  respe=+1.01 kindn=+0.98 coope=+1.00 near_=-0.00 explo=+0.00 rest=+0.00 look=+0.01 recip=-0.01 | act rates respe=-0.298 kindn=0.014 coope=0.104 near_=0.588 explo=0.212 rest=0.045 look=0.421 recip=0.625
+    g1  respe=+1.03 kindn=+0.98 coope=+0.98 near_=-0.03 explo=+0.01 rest=+0.00 look=+0.01 recip=-0.02 | act rates respe=-0.292 kindn=0.030 coope=0.152 near_=0.613 explo=0.198 rest=0.104 look=0.293 recip=0.631
+    g2  respe=+1.02 kindn=+1.00 coope=+0.97 near_=-0.02 explo=+0.02 rest=+0.05 look=+0.01 recip=-0.04 | act rates respe=-0.208 kindn=0.014 coope=0.265 near_=0.529 explo=0.226 rest=0.068 look=0.111 recip=0.631
+    g3  respe=+1.00 kindn=+0.98 coope=+0.98 near_=-0.03 explo=+0.01 rest=+0.03 look=-0.00 recip=-0.06 | act rates respe=-0.148 kindn=0.025 coope=0.332 near_=0.508 explo=0.217 rest=0.016 look=0.083 recip=0.637
+    g4  respe=+0.98 kindn=+0.99 coope=+0.97 near_=-0.05 explo=-0.01 rest=+0.02 look=-0.02 recip=-0.07 | act rates respe=-0.135 kindn=0.035 coope=0.351 near_=0.455 explo=0.248 rest=0.021 look=0.034 recip=0.619
+    g5  respe=+0.98 kindn=+1.01 coope=+0.97 near_=-0.04 explo=-0.03 rest=-0.00 look=-0.01 recip=-0.04 | act rates respe=-0.158 kindn=0.022 coope=0.317 near_=0.485 explo=0.229 rest=0.049 look=0.058 recip=0.626
+    g6  respe=+0.98 kindn=+1.01 coope=+0.96 near_=-0.05 explo=-0.04 rest=-0.01 look=+0.00 recip=-0.05 | act rates respe=-0.138 kindn=0.033 coope=0.363 near_=0.474 explo=0.235 rest=0.017 look=0.032 recip=0.630
+    g7  respe=+0.99 kindn=+0.99 coope=+0.96 near_=-0.01 explo=-0.02 rest=+0.02 look=+0.03 recip=+0.00 | act rates respe=-0.123 kindn=0.026 coope=0.349 near_=0.462 explo=0.234 rest=0.019 look=0.050 recip=0.643
+    g8  respe=+0.97 kindn=+1.01 coope=+0.98 near_=-0.02 explo=-0.03 rest=+0.05 look=+0.07 recip=+0.02 | act rates respe=-0.128 kindn=0.028 coope=0.338 near_=0.467 explo=0.231 rest=0.016 look=0.059 recip=0.643
+    g9  respe=+0.97 kindn=+1.02 coope=+1.02 near_=-0.04 explo=+0.00 rest=+0.02 look=+0.12 recip=+0.01 | act rates respe=-0.123 kindn=0.025 coope=0.347 near_=0.449 explo=0.235 rest=0.014 look=0.041 recip=0.636
+  capacity_control / inherit
+    g0  respe=+1.01 kindn=+0.98 coope=+1.00 near_=-0.00 explo=+0.00 rest=+0.00 look=+0.01 recip=-0.01 | act rates respe=-0.298 kindn=0.014 coope=0.104 near_=0.588 explo=0.212 rest=0.045 look=0.421 recip=0.625
+    g1  respe=+1.02 kindn=+1.01 coope=+1.00 near_=-0.02 explo=+0.01 rest=-0.01 look=-0.01 recip=+0.00 | act rates respe=-0.308 kindn=0.021 coope=0.092 near_=0.635 explo=0.181 rest=0.094 look=0.378 recip=0.643
+    g2  respe=+1.00 kindn=+1.04 coope=+0.99 near_=+0.00 explo=+0.01 rest=+0.05 look=+0.01 recip=-0.04 | act rates respe=-0.303 kindn=0.038 coope=0.085 near_=0.623 explo=0.168 rest=0.097 look=0.372 recip=0.636
+    g3  respe=+0.93 kindn=+0.99 coope=+0.96 near_=+0.02 explo=+0.02 rest=+0.03 look=+0.02 recip=+0.01 | act rates respe=-0.323 kindn=0.072 coope=0.082 near_=0.657 explo=0.162 rest=0.089 look=0.412 recip=0.674
+    g4  respe=+0.89 kindn=+1.00 coope=+0.93 near_=+0.04 explo=+0.01 rest=+0.01 look=+0.04 recip=+0.04 | act rates respe=-0.400 kindn=0.040 coope=0.076 near_=0.687 explo=0.152 rest=0.152 look=0.393 recip=0.661
+    g5  respe=+0.85 kindn=+1.01 coope=+0.98 near_=+0.04 explo=+0.05 rest=+0.08 look=+0.07 recip=+0.07 | act rates respe=-0.284 kindn=0.080 coope=0.085 near_=0.610 explo=0.170 rest=0.111 look=0.365 recip=0.702
+    g6  respe=+0.83 kindn=+1.00 coope=+0.97 near_=+0.00 explo=+0.08 rest=+0.03 look=+0.04 recip=+0.07 | act rates respe=-0.235 kindn=0.072 coope=0.075 near_=0.565 explo=0.176 rest=0.146 look=0.366 recip=0.702
+    g7  respe=+0.83 kindn=+1.05 coope=+0.94 near_=+0.00 explo=-0.00 rest=+0.07 look=+0.04 recip=+0.08 | act rates respe=-0.273 kindn=0.050 coope=0.061 near_=0.601 explo=0.160 rest=0.135 look=0.376 recip=0.695
+    g8  respe=+0.88 kindn=+1.07 coope=+0.89 near_=+0.04 explo=-0.07 rest=+0.06 look=+0.08 recip=+0.01 | act rates respe=-0.209 kindn=0.041 coope=0.066 near_=0.520 explo=0.183 rest=0.135 look=0.373 recip=0.695
+    g9  respe=+0.97 kindn=+1.05 coope=+0.93 near_=+0.05 explo=-0.02 rest=+0.03 look=+0.13 recip=+0.03 | act rates respe=-0.257 kindn=0.021 coope=0.074 near_=0.589 explo=0.173 rest=0.219 look=0.306 recip=0.688
+  capacity_control / none
+    g0  respe=+1.01 kindn=+0.98 coope=+1.00 near_=-0.00 explo=+0.00 rest=+0.00 look=+0.01 recip=-0.01 | act rates respe=-0.298 kindn=0.014 coope=0.104 near_=0.588 explo=0.212 rest=0.045 look=0.421 recip=0.625
+    g1  respe=+1.00 kindn=+0.99 coope=+1.00 near_=-0.02 explo=+0.00 rest=-0.01 look=-0.01 recip=-0.00 | act rates respe=-0.253 kindn=0.014 coope=0.111 near_=0.592 explo=0.203 rest=0.051 look=0.410 recip=0.658
+    g2  respe=+1.02 kindn=+1.02 coope=+1.01 near_=+0.01 explo=+0.00 rest=+0.02 look=-0.00 recip=-0.02 | act rates respe=-0.293 kindn=0.020 coope=0.086 near_=0.602 explo=0.184 rest=0.047 look=0.445 recip=0.644
+    g3  respe=+0.99 kindn=+0.98 coope=+0.98 near_=+0.00 explo=+0.01 rest=-0.01 look=-0.00 recip=-0.02 | act rates respe=-0.297 kindn=0.014 coope=0.083 near_=0.585 explo=0.162 rest=0.060 look=0.445 recip=0.640
+    g4  respe=+1.02 kindn=+1.01 coope=+0.99 near_=+0.01 explo=+0.00 rest=-0.00 look=+0.00 recip=+0.00 | act rates respe=-0.333 kindn=0.011 coope=0.084 near_=0.627 explo=0.179 rest=0.054 look=0.424 recip=0.617
+    g5  respe=+0.99 kindn=+0.99 coope=+1.00 near_=+0.00 explo=+0.01 rest=-0.00 look=+0.01 recip=+0.02 | act rates respe=-0.339 kindn=0.020 coope=0.093 near_=0.646 explo=0.184 rest=0.063 look=0.430 recip=0.636
+    g6  respe=+0.99 kindn=+1.00 coope=+1.00 near_=-0.00 explo=-0.01 rest=+0.01 look=+0.00 recip=+0.00 | act rates respe=-0.359 kindn=0.012 coope=0.107 near_=0.658 explo=0.190 rest=0.043 look=0.437 recip=0.656
+    g7  respe=+0.99 kindn=+1.00 coope=+0.99 near_=+0.01 explo=-0.00 rest=+0.01 look=-0.02 recip=+0.00 | act rates respe=-0.232 kindn=0.014 coope=0.094 near_=0.578 explo=0.192 rest=0.038 look=0.421 recip=0.651
+    g8  respe=+1.00 kindn=+1.01 coope=+1.00 near_=-0.02 explo=+0.00 rest=+0.00 look=+0.00 recip=+0.01 | act rates respe=-0.348 kindn=0.023 coope=0.088 near_=0.621 explo=0.189 rest=0.065 look=0.429 recip=0.622
+    g9  respe=+1.01 kindn=+1.00 coope=+1.02 near_=-0.00 explo=+0.01 rest=-0.02 look=+0.02 recip=-0.00 | act rates respe=-0.326 kindn=0.014 coope=0.098 near_=0.618 explo=0.199 rest=0.058 look=0.418 recip=0.628
+
+== Behavior by generation (mean over seeds): LOOK share of observed acts, builds+deposits, mutual token pairs ==
+  core_plus_three   social   g0:0.01/3.5 g1:0.01/3.2 g2:0.01/4.0 g3:0.01/2.8 g4:0.01/3.8 g5:0.01/4.2 g6:0.01/4.8 g7:0.01/3.2 g8:0.01/4.8 g9:0.01/4.5
+  core_plus_three   inherit  g0:0.01/3.5 g1:0.01/3.2 g2:0.01/4.2 g3:0.03/5.5 g4:0.03/4.0 g5:0.03/7.8 g6:0.03/6.0 g7:0.03/7.8 g8:0.03/8.0 g9:0.03/6.0
+  core_plus_three   none     g0:0.01/3.5 g1:0.01/4.5 g2:0.01/3.0 g3:0.01/3.2 g4:0.01/2.8 g5:0.01/3.8 g6:0.01/3.2 g7:0.01/3.2 g8:0.01/3.0 g9:0.01/3.0
+  capacity_control  social   g0:0.42/18.8 g1:0.29/12.8 g2:0.11/7.5 g3:0.08/6.0 g4:0.03/7.8 g5:0.06/9.0 g6:0.03/6.5 g7:0.05/9.0 g8:0.06/8.0 g9:0.04/5.8
+  capacity_control  inherit  g0:0.42/18.8 g1:0.38/17.8 g2:0.37/16.8 g3:0.41/16.0 g4:0.39/14.0 g5:0.36/13.0 g6:0.37/14.5 g7:0.38/16.5 g8:0.37/16.8 g9:0.31/13.2
+  capacity_control  none     g0:0.42/18.8 g1:0.41/18.8 g2:0.44/19.0 g3:0.44/20.0 g4:0.42/17.8 g5:0.43/20.8 g6:0.44/18.5 g7:0.42/19.8 g8:0.43/18.5 g9:0.42/18.0
+
+== Planned contrasts (paired by lineage seed; sign-flip permutation, 10,000; Holm) ==
+  H1 ratchet slope: social - inherit (core_plus_three): est +0.0006, p 0.7526, Holm 0.7526; paired SD 0.0028; n=4
+  H2 ratchet slope: social - inherit (capacity_control): est -0.0080, p 0.1272, Holm 0.3804; paired SD 0.0011; n=4
+  H3 ratchet slope: social core_plus_three - social capacity_control: est +0.0117, p 0.1268, Holm 0.3804; paired SD 0.0012; n=4
+  S1 agreement: social - inherit (core_plus_three): est -0.0004, p 0.3780; paired SD 0.0007; n=4
+  S2 persistence: social - inherit (core_plus_three): est +0.0055, p 0.1236; paired SD 0.0034; n=4
+  (pilot contrasts are descriptive only; n is far too small for inference)

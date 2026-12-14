@@ -204,3 +204,19 @@ Exploratory: condition x abundance interaction on each component (c+3 vs cap), s
   builds_plus_deposits     external: slope -1.2600, p 0.0005 | curiosity: slope -0.9950, p 0.0005
   cache_eats               external: slope -1.1633, p 0.0005 | curiosity: slope -0.9950, p 0.0005
   cache_eat_battery_gain   external: slope -0.1163, p 0.0005 | curiosity: slope -0.0995, p 0.0005
+
+====================================================================================================
+INTERPRETATION NOTE (added Dec 14, 2026, after review; no numbers changed)
+====================================================================================================
+The LOOK-adjusted building result above (A3: core_plus_three 0.038 vs capacity_control 0.020 external,
+0.063 vs 0.026 curiosity) must NOT be read as "more deliberate" building by core_plus_three. It reflects a
+different action mix. core_plus_three uses LOOK about 5-8x less often than capacity_control (A3 LOOK counts
+41 vs 332 external, 32 vs 223 curiosity), so dividing by this small denominator inflates its ratio whenever
+an occasional build happens. capacity_control leads on building per non-LOOK action at every level (A3
+external 0.0142 vs 0.0020) and on total builds + deposits (A3 external 6.6 vs 1.5; curiosity 5.5 vs 1.7).
+
+Fair summary: core_plus_three wanders wider (coverage), shows more action variety, and takes better care of
+itself (A0 battery deaths 9 external / 6 curiosity, vs 19 / 26 for capacity_control). capacity_control builds
+caches and eats from them far more. On the pre-registered leisure index the gap moved against
+core_plus_three as abundance rose. Test 31 is a clean negative / boundary result: leisure and abundance
+alone, for a solitary creature, do not give core_plus_three an advantage over the matched-memory control.

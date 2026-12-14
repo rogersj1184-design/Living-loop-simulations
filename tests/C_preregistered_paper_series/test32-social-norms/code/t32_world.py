@@ -1,0 +1,413 @@
+"""Test 32 - social norms in a shared leisure world. Built on Test 31 (t31_family, copied unchanged into code/).
+
+World: Test 31 abundance level A3 (plentiful food and berries, no hazards, berries regrow every 25 steps),
+with the leisure layer (LOOK picks up a berry / builds a cache / deposits; EAT at a stocked cache = +0.10 battery).
+GROUP creatures live on ONE shared grid. Needs stay on; nothing forces any action.
+
+Social layer (new):
+  reward tokens   after a creature acts, every other living creature within OBS_R (Manhattan) may give it one token.
+                  Giving is free and automatic-probabilistic: p = sigmoid(bias + w . features(act)). w = the giver's
+                  token-giving rule ("norm"). Each token adds TOKEN_R to the receiver's TD reward on its next update.
+  seeded norm     respect / kindness / cooperation start with positive weights; five non-seeded act features start at 0.
+  drift           within a life, w moves a little toward the rules of creatures that gave the owner tokens (conformity),
+                  plus small noise. The bias is fixed (overall generosity is not a norm).
+  habits          social creatures sense the nearest other creature through the existing companion channel.
+                  "Habits" = the brain-B weights w (TDLinear), which learn online during life.
+Transmission at the end of each generation (every creature is replaced by a newcomer that learns from scratch):
+  social       newcomers copy habits and token rule of a creature drawn from the top-2 token earners of the
+               generation, plus small copying error. Habits are copied PARTIALLY: brain w = B_1 + COPY_ALPHA *
+               (model's end-of-life w - B_1), alpha 0.75; the token rule is copied fully.
+  inherit      newcomers are offspring: parent drawn proportional to tokens earned (+1); the child gets the parent's
+               BIRTH brain w and BIRTH token rule, plus mutation of the same size.
+               (Learned changes are not inherited: genes, not culture.)
+  none         newcomers start from B_1 and the seeded token rule (no transmission control).
+"""
+import numpy as np
+import living_loop_t17 as L
+import t26_brains as NB
+import t30b_family as T30
+import t31_family as F
+
+BERRY, CACHE = F.BERRY, F.CACHE
+GROUP = 8
+GEN_STEPS = 400
+OBS_R = 3
+TOKEN_R = 0.05
+GIVE_BIAS = -1.0
+CONFORM = 0.05
+DRIFT_SD = 0.02
+COPY_SD_TOK = 0.10
+COPY_SD_W = 0.05
+COPY_ALPHA = 0.75            # social copying: newborn brain = B_1 + alpha * (copied brain - B_1); token rule copied fully
+TOPK = 2
+SEEDED = dict(respect=1.0, kindness=1.0, cooperation=1.0)
+FEATURES = ("respect", "kindness", "cooperation", "near_peer", "explore", "rest", "look", "reciprocity")
+NSEEDED = 3
+KIND_GAP = 0.05              # kindness: peer's battery at least this much below the actor's
+RECIP_WIN = 5                # reciprocity: actor gave this observer a token within the last 5 world steps
+ARCHITECTURES = ("core_plus_three", "capacity_control")
+TRANSMISSIONS = ("social", "inherit", "none")
+
+
+def _cos(a, b):
+    na, nb = np.linalg.norm(a), np.linalg.norm(b)
+    return float(a @ b / (na * nb)) if na > 0 and nb > 0 else 0.0
+
+
+def sigmoid(x):
+    return 1.0 / (1.0 + np.exp(-x))
+
+
+def seed_rule():
+    w = np.zeros(len(FEATURES))
+    for i, f in enumerate(FEATURES[:NSEEDED]):
+        w[i] = SEEDED[f]
+    return w
+
+
+def make_shared_world(rng, group=GROUP):
+    """A3 world plus 'group' distinct start cells."""
+    tiles, start, camp = F.make_leisure_world("A3", rng)
+    empties = [(x, y) for y in range(1, L.SIZE - 1) for x in range(1, L.SIZE - 1) if tiles[y, x] == L.EMPTY]
+    rng.shuffle(empties)
+    starts = empties[:group]
+    return tiles, starts
+
+
+def make_t32_cls(params, condition):
+    Base = F.make_t31_cls(params, condition, "A3", "external")
+
+    class T32Creature(Base):
+        def __init__(self, dials, rng, *a, **k):
+            super().__init__(dials, rng, *a, **k)
+            self.cid = -1
+            self.tok_w = seed_rule()
+            self.birth_w = None
+            self.birth_tok = None
+            self.tokens_in = 0
+            self.tokens_out = 0
+            self.pending_tok_r = 0.0
+            self.token_reward_total = 0.0
+            self.gave_to = {}                    # cid -> last step this creature gave a token to that one
+            self.others = []                     # positions of other living creatures (set by the world each step)
+
+        def learn(self, ctx, a, tiles, body, body2, companion):
+            item = super().learn(ctx, a, tiles, body, body2, companion)
+            # tokens received from observers of the PREVIOUS act arrive before this update, so the learner sees them
+            if self.pending_tok_r and item is not None and self.phase == "life":
+                phi_sa, ac, r, Phi2, done = item
+                r = r + self.pending_tok_r
+                self.token_reward_total += self.pending_tok_r
+                if self.learn_now:
+                    self._td(phi_sa, ac, r, Phi2, done, lr=self.alpha)
+                self.pending_tok_r = 0.0
+                item = (phi_sa, ac, r, Phi2, done)
+            return item
+
+    return T32Creature
+
+
+def _nearest_other(c, creatures):
+    best, bd = None, 1e9
+    for o in creatures:
+        if o is c or not o.alive:
+            continue
+        d = abs(o.x - c.x) + abs(o.y - c.y)
+        if d < bd:
+            best, bd = (o.x, o.y), d
+    return best
+
+
+def act_features(world, j, a, pos_before, event, visited_before):
+    """Feature vector of creature j's act (observed by others). Returns (features, info dict)."""
+    f = np.zeros(len(FEATURES))
+    info = {}
+    here = (j.x, j.y)
+    others = [o for o in world.creatures if o is not j and o.alive]
+    # respect: did not take from a cache someone else built and j never stocked; did not end on another creature
+    took_other = False
+    if event == "cache_eat":
+        builder = world.cache_builder.get(here)
+        stockers = world.cache_stockers.get(here, set())
+        if builder is not None and builder != j.cid and j.cid not in stockers:
+            took_other = True
+    crowd = any((o.x, o.y) == here for o in others)
+    f[0] = -1.0 if (took_other or crowd) else 0.0   # respect = NOT doing the violation (violation coded -1)
+    info["took_other"] = took_other
+    info["crowd"] = crowd
+    # kindness: carrying food and ending next to (within 1) a peer whose battery is lower than the actor's
+    if j.carry > 0 and any(abs(o.x - j.x) + abs(o.y - j.y) <= 1 and o.battery < j.battery - KIND_GAP for o in others):
+        f[1] = 1.0
+    # cooperation: joint building (built/deposited on a cache another creature built or stocked), OR moving
+    # side by side: the actor moved and ended next to a peer whose own last action was also a move
+    here_ = (j.x, j.y)
+    if event in ("build", "deposit"):
+        b = world.cache_builder.get(here)
+        st = world.cache_stockers.get(here, set())
+        if (b is not None and b != j.cid) or any(s_ != j.cid for s_ in st):
+            f[2] = 1.0
+    if f[2] == 0.0 and a in NB.MOVE and here_ != pos_before:
+        if any(abs(o.x - j.x) + abs(o.y - j.y) <= 1 and getattr(o, "last_a", None) is not None
+               and o.last_a in NB.MOVE for o in others):
+            f[2] = 1.0
+    # non-seeded
+    f[3] = 1.0 if any(abs(o.x - j.x) + abs(o.y - j.y) <= 1 for o in others) else 0.0
+    f[4] = 1.0 if (a in NB.MOVE and here != pos_before and here not in visited_before) else 0.0
+    f[5] = 1.0 if a == NB.REST else 0.0
+    f[6] = 1.0 if a == NB.LOOK else 0.0
+    return f, info
+
+
+class World:
+    def __init__(self, seed, architecture, transmission, group=GROUP, gens=8, gen_steps=GEN_STEPS):
+        self.seed = seed
+        self.arch = architecture
+        self.trans = transmission
+        self.group = group
+        self.gens = gens
+        self.gen_steps = gen_steps
+        self.rng = np.random.default_rng(seed)
+        self.params = PARAMS
+        self.cls = make_t32_cls(self.params, architecture)
+        self.creatures = []
+        self.records = []       # per generation summary
+        self.events = []        # token events (counts)
+        self.lineage = []       # per creature per generation
+        self.trans_log = []     # transmission events: similarity of newborn to its source
+
+    # ------------------------------------------------------------------ creatures
+    def _new_creature(self, cid, seed_rng):
+        c = self.cls(T30.BASE_DIALS, seed_rng)
+        c.cid = cid
+        return c
+
+    def _gestate(self, c):
+        wt, ws, wc = L.make_world("womb", c.rng)
+        comp = wc
+        c.reset_body(ws, "womb")
+        c.raw = wt
+        for _ in range(L.GESTATION_STEPS):
+            if not c.alive:
+                break
+            comp = L.move_companion(wc, comp, wt, rng=c.rng)
+            c.step(wt, comp)
+        c.leave_womb()
+
+    def _found(self):
+        for i in range(self.group):
+            c = self._new_creature(i, np.random.default_rng([self.seed, 0, i]))
+            self._gestate(c)
+            c.birth_w = c.w.copy()
+            c.birth_tok = c.tok_w.copy()
+            self.creatures.append(c)
+
+    def _transmit(self, gen):
+        old = self.creatures
+        earned = np.array([c.tokens_in for c in old], float)
+        new = []
+        src_tok_corr, src_w_dist, src_rank = [], [], []
+        old_tok = np.array([c.tok_w for c in old])
+        order = np.argsort(-earned, kind="stable")
+        top = list(order[:TOPK])
+        for i in range(self.group):
+            c = self._new_creature(i, np.random.default_rng([self.seed, gen, i, 7]))
+            self._gestate(c)
+            if self.trans == "social":
+                src = old[int(self.rng.choice(top))]
+                # partial copying: blend the copied end-of-life brain toward the base brain B_1 (see DESIGN pilot finding)
+                c.w = PARAMS + COPY_ALPHA * (src.w - PARAMS) + self.rng.normal(0, COPY_SD_W, src.w.shape)
+                c.tok_w = src.tok_w + self.rng.normal(0, COPY_SD_TOK, src.tok_w.shape)
+                src_tok_corr.append(_cos(c.tok_w, src.tok_w)); src_w_dist.append(float(np.abs(c.w - src.w).mean()))
+                src_rank.append(float(np.mean(earned[top])))
+            elif self.trans == "inherit":
+                p = earned + 1.0
+                par = old[int(self.rng.choice(len(old), p=p / p.sum()))]
+                c.w = par.birth_w + self.rng.normal(0, COPY_SD_W, par.birth_w.shape)
+                c.tok_w = par.birth_tok + self.rng.normal(0, COPY_SD_TOK, par.birth_tok.shape)
+                src_tok_corr.append(_cos(c.tok_w, par.birth_tok)); src_w_dist.append(float(np.abs(c.w - par.birth_w).mean()))
+            else:  # none
+                c.tok_w = seed_rule()
+            c.birth_w = c.w.copy()
+            c.birth_tok = c.tok_w.copy()
+            new.append(c)
+        self.creatures = new
+        self.trans_log.append(dict(seed=self.seed, arch=self.arch, trans=self.trans, gen=gen,
+                                   tok_cos_to_source=float(np.mean(src_tok_corr)) if src_tok_corr else "",
+                                   w_dist_to_source=float(np.mean(src_w_dist)) if src_w_dist else "",
+                                   top2_tokens=float(np.mean(np.sort(earned)[-TOPK:])),
+                                   mean_tokens=float(earned.mean()),
+                                   tok_sd_between=float(old_tok.std(axis=0).mean())))
+
+    # ------------------------------------------------------------------ one generation
+    def run_generation(self, gen):
+        rng = np.random.default_rng([self.seed, gen, 123])
+        tiles, starts = make_shared_world(rng, self.group)
+        self.tiles = tiles
+        self.cache_stock, self.cache_builder, self.cache_stockers = {}, {}, {}
+        cs = self.creatures
+        for c, s in zip(cs, starts):
+            c.raw = tiles
+            c.reset_body(s, "life")
+            c.carry = 0
+            c.cache_stock = self.cache_stock       # shared cache stock
+            c.planted = set()
+            c.pickups = c.builds = c.cache_eats = c.deposits = 0
+            c.max_stock = 0
+            c.tokens_in = c.tokens_out = 0
+            c.pending_tok_r = 0.0
+            c.token_reward_total = 0.0
+            c.gave_to = {}
+            c.tok_trace = [c.tok_w.copy()]
+        cfg = F.ABUNDANCE["A3"]
+        stats = dict(opportunities=0, given=0, feat_counts=np.zeros(len(FEATURES)), tok_by_feat=np.zeros(len(FEATURES)),
+                     took_other=0, crowd=0, cache_eats_other=0, kindness_ops=0, coop_ops=0)
+        pair_given = np.zeros((self.group, self.group))
+        for t in range(self.gen_steps):
+            if not any(c.alive for c in cs):
+                break
+            reserved = {(c.x, c.y) for c in cs if c.alive}
+            if cfg["regrow"] and t > 0 and t % cfg["regrow"] == 0:
+                self._regrow(rng, reserved)
+            for j in rng.permutation(self.group):
+                c = cs[j]
+                if not c.alive:
+                    continue
+                comp = _nearest_other(c, cs)
+                pos_before = (c.x, c.y)
+                visited_before = set(c.unique_life)
+                a = c.step(tiles, comp)
+                if a is None:
+                    continue
+                a = int(a)
+                c.last_a = a
+                event = c._event
+                here = (c.x, c.y)
+                if event == "build":
+                    self.cache_builder[here] = c.cid
+                    self.cache_stockers[here] = {c.cid}
+                elif event == "deposit":
+                    self.cache_stockers.setdefault(here, set()).add(c.cid)
+                f, info = act_features(self, c, a, pos_before, event, visited_before)
+                stats["took_other"] += int(info["took_other"])
+                stats["crowd"] += int(info["crowd"])
+                # observers give tokens
+                for o in cs:
+                    if o is c or not o.alive:
+                        continue
+                    if abs(o.x - c.x) + abs(o.y - c.y) > OBS_R:
+                        continue
+                    ff = f.copy()
+                    lg = c.gave_to.get(o.cid)
+                    ff[7] = 1.0 if (lg is not None and t - lg <= RECIP_WIN) else 0.0   # reciprocity (recent)
+                    p = sigmoid(GIVE_BIAS + float(o.tok_w @ ff))
+                    stats["opportunities"] += 1
+                    stats["feat_counts"] += ff
+                    if o.rng.random() < p:
+                        stats["given"] += 1
+                        stats["tok_by_feat"] += ff
+                        c.tokens_in += 1
+                        o.tokens_out += 1
+                        o.gave_to[c.cid] = t
+                        c.pending_tok_r += TOKEN_R
+                        pair_given[o.cid, c.cid] += 1
+                        # conformity: giver's rule pulls the receiver's rule (only if receiver alive)
+                        if c.alive:
+                            c.tok_w = c.tok_w + CONFORM * (o.tok_w - c.tok_w)
+                if event == "cache_eat" and self.cache_stock.get(here, 0) <= 0:
+                    self.cache_builder.pop(here, None)
+                    self.cache_stockers.pop(here, None)
+            if (t + 1) % 50 == 0:
+                for c in cs:
+                    if c.alive:
+                        c.tok_w = c.tok_w + rng.normal(0, DRIFT_SD, c.tok_w.shape)
+        return self._summarize(gen, stats, pair_given)
+
+    def _regrow(self, rng, reserved):
+        cfg = F.ABUNDANCE["A3"]
+        tiles = self.tiles
+        if int((tiles == BERRY).sum()) >= cfg["berry"]:
+            return
+        empties = [(x, y) for y in range(1, L.SIZE - 1) for x in range(1, L.SIZE - 1)
+                   if tiles[y, x] == L.EMPTY and (x, y) not in reserved and (x, y) not in self.cache_stock]
+        if empties:
+            x, y = empties[int(rng.integers(0, len(empties)))]
+            tiles[y, x] = BERRY
+
+    def _summarize(self, gen, stats, pair_given):
+        cs = self.creatures
+        W = np.array([c.tok_w for c in cs])
+        # agreement: mean pairwise cosine similarity of token rules
+        nrm = np.linalg.norm(W, axis=1, keepdims=True) + 1e-12
+        U = W / nrm
+        S = U @ U.T
+        iu = np.triu_indices(len(cs), 1)
+        agree = float(S[iu].mean())
+        agree_dist = float(1.0 / (1.0 + np.mean([np.linalg.norm(W[i] - W[j]) for i, j in zip(*iu)])))
+        lived = [c.life_steps for c in cs]
+        surv = sum(1 for c in cs if c.alive)
+        bd = sum(1 for c in cs if (c.death or "") == "battery")
+        steps = sum(lived)
+        acts_div = []
+        for c in cs:
+            acts = np.array([e[0] for e in c.log], int)
+            if len(acts) > 1:
+                bg = acts[:-1] * 7 + acts[1:]
+                acts_div.append(F._entropy(bg) / np.log2(49))
+        rec = dict(seed=self.seed, arch=self.arch, trans=self.trans, gen=gen,
+                   survived=surv, battery_deaths=bd, mean_life_steps=float(np.mean(lived)),
+                   opportunities=stats["opportunities"], tokens_given=stats["given"],
+                   give_rate=stats["given"] / max(1, stats["opportunities"]),
+                   tokens_per_creature=stats["given"] / self.group,
+                   took_other=stats["took_other"], crowd=stats["crowd"],
+                   builds=sum(c.builds for c in cs), deposits=sum(c.deposits for c in cs),
+                   pickups=sum(c.pickups for c in cs), cache_eats=sum(c.cache_eats for c in cs),
+                   mean_battery=float(np.mean([np.mean(c.trace.battery) if len(c.trace.battery) else c.battery for c in cs])),
+                   action_variety=float(np.mean(acts_div)) if acts_div else 0.0,
+                   agreement=agree, agreement_dist=agree_dist,
+                   welfare=float(np.mean([c.life_steps for c in cs])) / self.gen_steps,
+                   group_score=float(np.mean([c.life_steps for c in cs])) / self.gen_steps * float(np.mean([
+                       np.mean(c.trace.battery) if len(c.trace.battery) else c.battery for c in cs])),
+                   caches_left=len(self.cache_stock))
+        for i, fname in enumerate(FEATURES):
+            rec["w_" + fname] = float(W[:, i].mean())
+            rec["sd_" + fname] = float(W[:, i].std())
+            rec["feat_rate_" + fname] = float(stats["feat_counts"][i] / max(1, stats["opportunities"]))
+            rec["tokrate_" + fname] = float(stats["tok_by_feat"][i] / max(1, stats["given"]))
+        for i, c in enumerate(cs):
+            self.lineage.append(dict(seed=self.seed, arch=self.arch, trans=self.trans, gen=gen, cid=i,
+                                     tokens_in=c.tokens_in, tokens_out=c.tokens_out, alive=int(c.alive),
+                                     life_steps=c.life_steps, death=c.death or "survived",
+                                     builds=c.builds, deposits=c.deposits, cache_eats=c.cache_eats,
+                                     tok=" ".join(f"{v:.3f}" for v in c.tok_w)))
+        # reciprocity: share of token pairs that are mutual
+        mutual = 0; pairs = 0
+        for i in range(self.group):
+            for j in range(i + 1, self.group):
+                if pair_given[i, j] + pair_given[j, i] > 0:
+                    pairs += 1
+                    mutual += int(pair_given[i, j] > 0 and pair_given[j, i] > 0)
+        rec["mutual_pair_share"] = mutual / pairs if pairs else 0.0
+        self.records.append(rec)
+        return rec
+
+    def run(self):
+        self._found()
+        for g in range(self.gens):
+            if g > 0:
+                self._transmit(g)
+            self.run_generation(g)
+        return self.records
+
+
+PARAMS = None
+
+
+def set_params(p):
+    global PARAMS
+    PARAMS = p
+
+
+def run_lineage(architecture, transmission, seed, gens=8, group=GROUP, gen_steps=GEN_STEPS):
+    w = World(seed, architecture, transmission, group=group, gens=gens, gen_steps=gen_steps)
+    recs = w.run()
+    return recs, w.lineage, w.trans_log
