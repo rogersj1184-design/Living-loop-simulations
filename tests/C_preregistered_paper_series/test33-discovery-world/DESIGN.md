@@ -2,7 +2,7 @@
 
 Credits: James Earl Rogers IV (author, idea); Nori (AI research partner), design, implementation, pilot.
 
-**Status.** Draft design and one exploratory pilot (Dec 14, 2026). Nothing is hashed or locked. No PLAN.md yet.
+**Status.** Draft design, exploratory pilot 1 and pilot 2 (Dec 14, 2026). Nothing is hashed or locked. No PLAN.md yet.
 James's idea (Dec 14, 2026): give creatures the ability and resources to manipulate their surroundings, never teach
 or reward any specific use, and see whether they discover tool use or building on their own. Additions from James the
 same day: a childhood phase, copy-then-refine imitation, a heritable tinkering trait, and tinkering that is socially
@@ -18,7 +18,9 @@ tinkering change whether discoveries happen, spread and persist?
   brains (brain B, TDLinear) started from B_1, built on the Test 30b/31 code copied unchanged into code/.
 - Ordinary food: 10 permanent food tiles (as in the base world). Uncracked nuts: 8, shown as hazard-like tiles and
   inedible. 6 rocks, 14 sticks, 12 slope tiles, 2 heat and 2 cold tiles.
-- Wind: the last 8 steps of every 50 are wind; each wind step costs 0.015 battery unless sheltered.
+- Wind (pilot 2): the last 16 steps of every 50 are wind (cold season); each wind step costs 0.03 battery unless
+  sheltered, and an unsheltered creature's temperature drifts toward 0 during wind. Pilot 1 used 8 wind steps, 0.015
+  battery, no cold.
 - Contents reset each generation.
 
 ## Primitives only (no action is labelled as tool use)
@@ -26,8 +28,9 @@ The 7 existing actions get physical meanings:
 - **LOOK = hands.** Not carrying: pick up the portable object (rock, stick or nut) on the current tile, else the
   nearest one on an adjacent tile. Carrying: drop the carried object on the current tile if that tile can hold it.
 - **Move = walk or push.** Into an empty tile: walk (creatures may stand on objects). Into a tile with a rock, stick
-  or nut: push it one tile onward if that tile is free, and step into its place.
-- **EAT** eats food on the current tile, including a cracked nut (+0.40 battery, vs +0.34 for ordinary food).
+  or nut: push it one tile onward if that tile is free, and step into its place. If the object cannot be pushed
+  (pilot 2), the creature steps onto it and stands on it instead of being blocked (pilot 1: blocked).
+- **EAT** eats food on the current tile, including a cracked nut (+0.68 battery in pilot 2, twice the +0.34 of ordinary food; pilot 1 used +0.40).
 - **REST** rests.
 - Carry limit 1.
 
@@ -91,6 +94,11 @@ The 7 existing actions get physical meanings:
 
 ## Measures
 - First generation of discovery for each combination (creature-made crack; creature-made stick pile).
+- Pilot 2 discovery definition: a creature is a discoverer only if it makes >= 3 cracks in its life, or reproduces
+  the same 3-action sequence ending in a crack at least twice. Creatures with 1-2 cracks that do not repeat a
+  sequence are reported separately as accidental crackers.
+- Neutral-trait control (pilot 2): an inert heritable trait with the same Gen 0 draw, two-parent inheritance,
+  mutation and clipping as tinkering, which affects nothing. Trait changes are compared with it.
 - Share of food eaten that came from cracked nuts.
 - Spread across individuals: share of creature-lives that made a crack or pile; most distinct crack-makers in one
   generation.
@@ -172,3 +180,103 @@ Findings:
   selection), with more lineages.
 - Decide whether brains should be transmitted by social copying only, or add an inheritance comparison.
 - Consider capacity_control as a second architecture.
+
+## Pilot 2 pre-PLAN fixes (Dec 14, 2026)
+1. **Survival diagnosis.** In pilot 1 most deaths were battery deaths (1,388 battery vs 187 temperature of 2,400
+   lives). Childhood overlap was not the cause: no_childhood survived about as badly, and turning off brain copying
+   did not help. The cause was objects acting as walls. A creature that pushed a rock, stick or nut whose far side
+   was blocked (most often a nut lying against the outer wall) was stopped but still paid the move cost. With
+   objects, 21% of moves were blocked, against 0.3% with no objects; blocked attempts to push nuts were the largest
+   group (about 1,000 in 3 generation-0 runs), and about 63% of those were nuts with the wall behind them. Removing
+   all objects gave 32/32 survivors in generation 0. **Fix:** an object that cannot be pushed is stepped onto
+   (stood on) rather than blocking. Generation-0 survival on the diagnostic seeds went from 15/32 to 32/32.
+2. **Cracked nuts richer.** Cracked nut +0.68, twice ordinary food (+0.34).
+3. **Discovery redefined** as repeated use (see Measures); accidental crackers reported separately.
+4. **Windbreaks.** Wind lengthened to 16 of every 50 steps, drain 0.03, and a cold season: during wind, unsheltered
+   creatures drift toward temperature 0. Stronger settings were tried but pushed survival below the 75% target
+   (for example 24 wind steps: 0.69-0.77).
+5. **Neutral-trait control** added, with 8 lineages per condition.
+6. **Bug found and fixed: tinkering inheritance passed the socially raised level.** Offspring inherited from the
+   parents' end-of-life tinkering, which includes contagion rises, not from their inherited baseline. This broke
+   "only the inherited baseline passes genetically" and inflated tinkering across generations. Pilot 2 was first run
+   with this bug (kept in pilot2_pre_baselinefix/), then rerun on the same seeds after the fix. The fixed rerun is
+   the pilot 2 reported below.
+
+## Exploratory pilot 2 (seeds 33101-33108, 8 lineages per condition, 15 generations, about 157 s wall)
+Full output: pilot2/pilot2_summary.txt.
+
+| condition | share reaching step 400 | creature cracks/gen | natural cracks/gen | creature piles/gen | cracked-nut share of food | any-crack share of lives | discoverers (lives) | accidental-only crackers (lives) | lineages with a discoverer |
+|---|---|---|---|---|---|---|---|---|---|
+| full | 0.886 | 2.94 | 0.63 | 0.65 | 0.010 | 0.267 | 9 / 960 | 247 | 5/8 |
+| no_natural | 0.866 | 2.87 | 0.00 | 0.56 | 0.009 | 0.249 | 7 / 960 | 232 | 5/8 |
+| no_obs | 0.897 | 2.91 | 0.68 | 0.72 | 0.010 | 0.260 | 6 / 960 | 244 | 5/8 |
+| curiosity_0 | 0.890 | 2.88 | 0.58 | 0.64 | 0.010 | 0.260 | 6 / 960 | 244 | 4/8 |
+| no_childhood | 0.949 | 2.05 | 0.87 | 0.52 | 0.011 | 0.220 | 4 / 960 | 207 | 4/8 |
+
+Deaths in full: 851 survived, 109 battery, 0 temperature (of 960 lives).
+
+First generation with a discoverer, per lineage: full 0 - - 1 2 10 2 -; no_natural 7 - 8 - 2 - 3 11;
+no_obs 6 - - - 1 0 3 10; curiosity_0 - 4 - 13 - 14 2 -; no_childhood 0 - - - 1 - 8 12.
+By the old "any creature crack" definition, the first crack is still in generation 0 in almost every lineage.
+
+Trait means by generation (gen 0 -> gen 14):
+| condition | neutral control | tinkering baseline | curiosity |
+|---|---|---|---|
+| full | 0.153 -> 0.108 | 0.178 -> 0.131 | 0.047 -> 0.020 |
+| no_natural | 0.153 -> 0.120 | 0.178 -> 0.152 | 0.047 -> 0.022 |
+| no_obs | 0.153 -> 0.096 | 0.178 -> 0.163 | 0.047 -> 0.028 |
+| curiosity_0 | 0.153 -> 0.105 | 0.178 -> 0.140 | 0 |
+| no_childhood | 0.153 -> 0.097 | 0.178 -> 0.144 | 0.047 -> 0.023 |
+
+Mean log change gen 1 -> gen 14 per lineage, and lineages where the trait ended above the neutral control:
+full tinkering -0.258 vs neutral -0.175 (4/8, p 0.64), curiosity -0.788 (2/8, p 0.11);
+no_natural tinkering -0.209 vs -0.141 (2/8, p 0.46), curiosity -0.703 (1/8, p 0.023);
+no_obs tinkering -0.187 vs -0.308 (3/8, p 0.84), curiosity -0.612 (3/8, p 0.25);
+curiosity_0 tinkering -0.247 vs -0.197 (3/8, p 0.74);
+no_childhood tinkering -0.166 vs -0.257 (4/8, p 0.46), curiosity -0.616 (2/8, p 0.20).
+
+Before the inheritance fix (pilot2_pre_baselinefix), tinkering rose strongly: full 0.178 -> 0.613, curiosity_0
+0.178 -> 0.700. That rise was the bug, not selection.
+
+Ratchet (slope per generation): cracked food per step between -0.00004 and +0.00002; cracked share between -0.0005
+and +0.0003; windbreak use between -0.0002 and +0.0004. Time to first creature crack: full -1.13, no_natural -2.81,
+no_obs -3.64, curiosity_0 -5.06, no_childhood +3.48 steps/gen. Tinkering vs ratchet slope of cracked share:
+Spearman -0.123 (mean) and -0.046 (max), n = 40 lineages, p 0.45 and 0.78.
+
+Contagion (after the fix): full 212 successful refinements, 370 contagion events; after the first successful
+refinement, on average 3.28 of the other 7 offspring had tinkering raised, span 85.7 steps, mean end-of-life rise
++0.019. no_natural 3.43 of 7, curiosity_0 3.31, no_childhood 3.21; no_obs none (no imitation).
+
+Windbreaks: in full, sheltered 6.81 vs unsheltered wind hits 922 per generation, windbreak use 0.0073; creature
+piles 0.65 per generation, natural piles 0.72. Other conditions 0.003-0.008 use.
+
+Findings:
+- **Survival fixed:** 86.6-94.9% of creature-lives reach step 400 (target >= 75%).
+- **Discovery vs accident:** about a quarter of creature-lives crack at least one nut, but almost all of those crack
+  only once or twice. Discoverers by the repeated-use rule are rare: 4-9 of 960 lives per condition, in 4-5 of 8
+  lineages. Conditions differ little, and no condition stands out.
+- **Cracked nuts are twice as rich but still give about 1% of food** (about 2.1-2.9 cracked eats vs 235-254 ordinary
+  eats per generation), so discovery barely affects fitness or selection.
+- **Tinkering rise was an artifact** of inheriting contagion-raised values. After the fix, tinkering drifts down
+  like the neutral control; no evidence of selection for tinkering.
+- **Curiosity still falls**, faster than the neutral control, clearly so only in no_natural (p 0.023). It is not
+  selected upward anywhere.
+- **Windbreaks are still ignored.** Even with stronger, longer, cold wind, piles are rare and creatures seldom stand
+  near them. Likely reasons: nothing links shelter to reward except avoided costs, piles form mostly by accident,
+  and creatures have no reason to stay beside one; survival is high without shelter.
+- **No ratchet** in any efficiency measure.
+
+## Caveats (pilot 2)
+- 8 lineages per condition, exploratory, tuning done on pilot 1 seeds; not confirmatory.
+- The repeated-sequence rule uses the last 3 actions, so identical short sequences can recur by chance.
+- "Discoverer" counts are small, so condition comparisons are weak.
+- The neutral trait drifts downward itself (log-space inheritance and clipping), so it is a drift baseline, not a
+  flat line.
+
+## Before writing a PLAN
+- Make cracked nuts matter to fitness: fewer or poorer ordinary food, or nuts that are the main food, while keeping
+  survival >= 75%. Otherwise discovery cannot be selected.
+- Decide whether stepping onto unpushable objects is acceptable as a primitive (it changes pilot 1 physics).
+- Windbreaks: consider a direct need (for example shelter required to survive the cold season) or drop piles from
+  the primary measures.
+- Keep the baseline-only tinkering inheritance and the neutral control.

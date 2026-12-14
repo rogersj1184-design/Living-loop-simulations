@@ -32,12 +32,17 @@ GEN_STEPS = 400
 N_FOOD, N_NUT, N_ROCK, N_STICK, N_HEAT, N_COLD, N_SLOPE = 10, 8, 6, 14, 2, 2, 12
 FOOD_REGROW, NUT_REGROW = 20, 40
 NUT_LOOKS_LIKE_FOOD = False
-NUT_GAIN = 0.40
+STEP_ONTO_BLOCKED = True   # pilot 2: see _physics_inner
+OBJ_LOOK = WALL   # how loose rocks/sticks appear to the senses
+NUT_GAIN = 0.68            # pilot 2: twice ordinary food (eat_gain 0.34)
 PILE_WINDBREAK = 3
 STICKS_CRACK = 2
 
 # wind
-WIND_EVERY, WIND_LEN, WIND_DRAIN = 50, 8, 0.015
+WIND_EVERY, WIND_LEN, WIND_DRAIN = 50, 16, 0.03   # pilot 2: longer, stronger wind
+WIND_COLD = 0.0
+COLD_SEASON = True         # pilot 2: during wind, unsheltered creatures drift toward COLD_TARGET
+COLD_TARGET = 0.0            # pilot 2: temperature lost per unsheltered wind step
 
 # natural events
 P_ROCK_SLIP = 0.02        # per rock on a slope per step
@@ -90,6 +95,21 @@ TINK_LIFE_CAP = 0.30       # max rise above the inherited baseline within one li
 PARAMS = None
 
 
+def max_seq_repeat(c):
+    from collections import Counter
+    sq = getattr(c, "crack_seqs", [])
+    return max(Counter(sq).values()) if sq else 0
+
+
+def repeat_seq(c):
+    return max_seq_repeat(c) >= 2
+
+
+def is_discoverer(c):
+    """Pilot 2 definition: >= 3 cracks in a life, or the same action sequence ending in a crack at least twice."""
+    return c.cracks_made >= 3 or repeat_seq(c)
+
+
 def set_params(p):
     global PARAMS
     PARAMS = p
@@ -114,7 +134,19 @@ def draw_tinker(seed, cid):
 
 def inherit_tinker(seed, gen, cid, parents):
     r = np.random.default_rng([int(seed), int(gen), int(cid), 33037])
-    logs = [np.log(p.tinker) for p in parents]
+    logs = [np.log(p.tinker_base) for p in parents]   # pilot 2 fix: only the inherited baseline passes genetically
+    base = r.uniform(min(logs), max(logs))
+    return float(np.clip(np.exp(base + r.normal(0, TINK_MUT_SD)), *TINK_CLIP))
+
+
+def draw_neutral(seed, cid):
+    r = np.random.default_rng([int(seed), 0, int(cid), 33038])
+    return float(np.exp(r.uniform(np.log(TINK_LO), np.log(TINK_HI))))
+
+
+def inherit_neutral(seed, gen, cid, parents):
+    r = np.random.default_rng([int(seed), int(gen), int(cid), 33039])
+    logs = [np.log(p.neutral) for p in parents]
     base = r.uniform(min(logs), max(logs))
     return float(np.clip(np.exp(base + r.normal(0, TINK_MUT_SD)), *TINK_CLIP))
 
@@ -226,11 +258,12 @@ class World:
     def view(self):
         """What the senses see: rocks and sticks look like walls when they lie on a tile the creature is not
         standing on (solid things), but a creature may stand on them; nuts and cracked nuts look like food."""
+
         v = self.tiles.copy()
         standing = {(c.x, c.y) for c in self.everyone if c.alive}
         for (x, y), lst in self.objs.items():
             if lst and (x, y) not in standing:
-                v[y, x] = WALL
+                v[y, x] = OBJ_LOOK
         for (x, y) in self.nuts:
             v[y, x] = HAZARD if not NUT_LOOKS_LIKE_FOOD else FOOD   # uncracked nuts: distinct, inedible
         for (x, y) in self.cracked:
@@ -264,6 +297,7 @@ class World:
             c.curiosity = draw_curiosity(self.seed, i) if self.cfg["curiosity"] else 0.0
             c.tinker = draw_tinker(self.seed, i)
             c.tinker_base = c.tinker
+            c.neutral = draw_neutral(self.seed, i)
             self.everyone.append(c)
         self.prev_adults = None
 
@@ -290,6 +324,7 @@ class World:
             c.parent_cid = p1.cid
             c.tinker = inherit_tinker(self.seed, gen, i, [p1, p2])
             c.tinker_base = c.tinker
+            c.neutral = inherit_neutral(self.seed, gen, i, [p1, p2])
             new.append(c)
         if self.cfg["childhood"] and self.prev_adults is not None:
             pass
@@ -367,6 +402,7 @@ class World:
             c.eats_food = c.eats_cracked = 0
             c.pickups = c.drops = c.pushes = 0
             c.cracks_made = 0
+            c.crack_seqs = []
             c.piles_made = 0
             c.imitations = 0
             c.acts = []
@@ -388,6 +424,7 @@ class World:
             c.eats_food = c.eats_cracked = 0
             c.pickups = c.drops = c.pushes = 0
             c.cracks_made = 0
+            c.crack_seqs = []
             c.piles_made = 0
             c.imitations = 0
             c.wind_hits = 0
@@ -407,6 +444,7 @@ class World:
             if not any(c.alive for c in kids):
                 break
             in_wind = (t % WIND_EVERY) >= WIND_EVERY - WIND_LEN
+            self.in_wind_now = in_wind
             if in_wind and (t % WIND_EVERY) == WIND_EVERY - WIND_LEN:
                 wind_dir = L.DIRS[int(rng.integers(0, 4))]
             # regrowth
@@ -439,6 +477,8 @@ class World:
                         c.sheltered += 1
                     else:
                         c.battery = float(max(0.0, c.battery - WIND_DRAIN))
+                        if WIND_COLD > 0:
+                            c.temp = float(max(0.0, c.temp - WIND_COLD))   # pilot 2: cold wind chills the unsheltered
                         c.wind_hits += 1
                         c.check_alive()
             # observational learning: resolve witnessed events
@@ -592,6 +632,8 @@ class World:
                 else:  # rock
                     dest_ok = can and (self.free_for_object(r) or (r in self.nuts and not self.objs_at(r)))
                 if not dest_ok:
+                    if STEP_ONTO_BLOCKED:
+                        c.x, c.y = q      # pilot 2: object that cannot be pushed is stepped over (stood on), not a wall
                     return ""
                 if obj == "nut":
                     self.nuts.discard(q)
@@ -672,7 +714,10 @@ class World:
         elif here == COLD:
             c.temp -= 0.045
         else:
-            c.temp += (0.5 - c.temp) * 0.08
+            if COLD_SEASON and getattr(self, "in_wind_now", False) and not self._sheltered((c.x, c.y)):
+                c.temp += (COLD_TARGET - c.temp) * 0.08    # pilot 2: cold season, unsheltered drift toward cold
+            else:
+                c.temp += (0.5 - c.temp) * 0.08
         c.damage = max(0.0, c.damage - 0.004)
         c.battery = float(np.clip(c.battery, 0, 1))
         c.temp = float(np.clip(c.temp, 0, 1))
@@ -682,6 +727,7 @@ class World:
         for k in new_c:
             stats["creature_cracks"] += 1
             c.cracks_made += 1
+            c.crack_seqs.append(tuple(c.acts[-IMIT_LEN:]))
             if self._recent_witness(c, t):
                 stats["disc_after_witness"] += 1
         for k in self.piles[before_p:]:
@@ -790,11 +836,17 @@ class World:
                    successful_refinements=len(self.refine_events),
                    contagion_events=len(self.cascade),
                    contagion_targets=len(set(e["target"] for e in self.cascade)),
+                   neutral_mean=float(np.mean([c.neutral for c in cs])),
+                   neutral_sd=float(np.std([c.neutral for c in cs])),
+                   discoverers=sum(1 for c in cs if is_discoverer(c)),
+                   repeat_seq_discoverers=sum(1 for c in cs if repeat_seq(c)),
+                   accidental_crackers=sum(1 for c in cs if c.cracks_made > 0 and not is_discoverer(c)),
                    curio_reward=float(np.mean([c.curio_total for c in cs])))
         for c in cs:
             self.lineage.append(dict(seed=self.seed, cond=self.cond, gen=gen, cid=c.cid, alive=int(c.alive),
                                      life_steps=c.life_steps, death=c.death or "survived",
-                                     curiosity=f"{c.curiosity:.5f}", tinker=f"{c.tinker:.5f}", eats_food=c.eats_food, eats_cracked=c.eats_cracked,
+                                     neutral=f"{c.neutral:.5f}", discoverer=int(is_discoverer(c)), repeat_seq=int(repeat_seq(c)),
+                                     max_seq_repeat=max_seq_repeat(c), curiosity=f"{c.curiosity:.5f}", tinker=f"{c.tinker:.5f}", eats_food=c.eats_food, eats_cracked=c.eats_cracked,
                                      cracks_made=c.cracks_made, piles_made=c.piles_made, pickups=c.pickups,
                                      drops=c.drops, pushes=c.pushes, imitations=c.imitations,
                                      food_value=round(c.food_value, 3)))
