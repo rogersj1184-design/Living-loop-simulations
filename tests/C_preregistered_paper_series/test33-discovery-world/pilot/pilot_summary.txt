@@ -1,0 +1,84 @@
+Test 33 discovery world - pilot (exploratory), seeds [33001, 33002, 33003, 33004], 15 generations, group 8
+
+== Per condition (means over seeds and generations unless noted) ==
+cond          surv  life  cracks/gen(creature)  natural_cracks/gen  piles/gen(creature)  natural_piles/gen  cracked_share  pickups drops pushes imit
+full          2.92   278       2.33             0.63           0.47             0.48         0.013     11.2   7.8   60.5  19.1
+no_natural    2.88   278       1.78             0.00           0.28             0.00         0.008     11.0   7.8   59.9  16.0
+no_obs        2.80   280       2.00             0.67           0.22             0.40         0.012      9.8   6.6   56.0   0.0
+curiosity_0   2.33   269       2.23             0.72           0.28             0.47         0.013     10.9   7.6   57.5  19.1
+no_childhood  2.82   268       1.22             1.05           0.17             0.38         0.016     18.1  14.6   46.1  10.9
+
+== Survival by generation (mean survivors of 8) ==
+  full          3.8 0.8 2.2 2.8 3.8 4.0 4.2 2.5 2.0 2.5 4.8 3.0 2.0 3.0 2.5
+  no_natural    3.0 2.5 4.0 1.8 3.2 3.5 2.8 4.2 2.5 3.5 2.0 3.5 2.8 0.8 3.2
+  no_obs        4.0 2.0 2.2 4.0 3.2 2.5 4.5 3.0 1.8 1.8 2.5 3.0 1.8 2.5 3.2
+  curiosity_0   3.8 1.0 1.8 2.5 2.2 1.8 3.2 3.0 0.2 1.8 3.2 3.2 3.2 2.0 2.0
+  no_childhood  3.8 3.0 1.8 4.5 1.5 1.5 2.5 3.8 1.8 3.2 2.2 3.2 3.5 2.5 3.5
+
+== First generation with a creature-made discovery, per lineage ('-' = never) ==
+  crack:
+    full          1 0 1 0
+    no_natural    0 0 2 0
+    no_obs        0 1 0 0
+    curiosity_0   1 0 1 0
+    no_childhood  1 0 1 0
+  stick pile:
+    full          1 4 0 2
+    no_natural    0 - 1 5
+    no_obs        1 4 10 11
+    curiosity_0   1 1 0 2
+    no_childhood  3 13 0 12
+
+== Crack combos by cause (events) ==
+  full          creature/nut_sticks: 59, creature/rock_nut: 81, nature/rock_nut: 38
+  no_natural    creature/nut_sticks: 42, creature/rock_nut: 65
+  no_obs        creature/nut_sticks: 57, creature/rock_nut: 63, nature/rock_nut: 40
+  curiosity_0   creature/nut_sticks: 56, creature/rock_nut: 78, nature/rock_nut: 43
+  no_childhood  creature/nut_sticks: 38, creature/rock_nut: 35, nature/rock_nut: 63
+
+== Spread across individuals: share of creature-lives that made >=1 crack / >=1 pile; and persistence ==
+  full          crack-makers 0.202, pile-makers 0.042; persistence after first crack 0.91 (4 lineages); max crack users in one gen per lineage [3.0, 4.0, 3.0, 5.0]
+  no_natural    crack-makers 0.183, pile-makers 0.027; persistence after first crack 0.87 (4 lineages); max crack users in one gen per lineage [4.0, 3.0, 3.0, 3.0]
+  no_obs        crack-makers 0.183, pile-makers 0.025; persistence after first crack 0.86 (4 lineages); max crack users in one gen per lineage [3.0, 3.0, 4.0, 3.0]
+  curiosity_0   crack-makers 0.188, pile-makers 0.027; persistence after first crack 0.87 (4 lineages); max crack users in one gen per lineage [5.0, 5.0, 3.0, 3.0]
+  no_childhood  crack-makers 0.140, pile-makers 0.021; persistence after first crack 0.67 (4 lineages); max crack users in one gen per lineage [3.0, 3.0, 3.0, 4.0]
+
+== Discoveries after witnessing (creature cracks made within 30 steps after the cracker witnessed a gain-followed event) ==
+  full          creature cracks 140, of which after witnessing 45 (0.32); imitations 1149, after natural events 125, from own parent 102
+  no_natural    creature cracks 107, of which after witnessing 26 (0.24); imitations 958, after natural events 0, from own parent 72
+  no_obs        creature cracks 120, of which after witnessing 0 (0.00); imitations 0, after natural events 0, from own parent 0
+  curiosity_0   creature cracks 134, of which after witnessing 33 (0.25); imitations 1143, after natural events 163, from own parent 108
+  no_childhood  creature cracks 73, of which after witnessing 15 (0.21); imitations 654, after natural events 153, from own parent 0
+
+== Curiosity trait by generation (mean inherited value) ==
+  full          0.067 0.027 0.025 0.022 0.022 0.022 0.021 0.021 0.021 0.022 0.022 0.022 0.021 0.022 0.022 | slope/gen -0.0013
+  no_natural    0.067 0.022 0.024 0.019 0.019 0.017 0.015 0.015 0.015 0.015 0.015 0.014 0.014 0.015 0.014 | slope/gen -0.0018
+  no_obs        0.067 0.030 0.027 0.022 0.022 0.022 0.022 0.021 0.021 0.021 0.021 0.021 0.022 0.021 0.021 | slope/gen -0.0015
+  curiosity_0   0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 | slope/gen +0.0000
+  no_childhood  0.067 0.027 0.020 0.016 0.014 0.014 0.014 0.013 0.013 0.014 0.013 0.012 0.012 0.013 0.013 | slope/gen -0.0019
+
+== Tinkering trait by generation (mean inherited baseline) ==
+  full          0.185 0.155 0.156 0.188 0.161 0.172 0.216 0.253 0.279 0.295 0.322 0.324 0.348 0.412 0.441 | slope/gen +0.0201
+  no_natural    0.185 0.145 0.102 0.132 0.110 0.117 0.143 0.176 0.194 0.189 0.208 0.237 0.268 0.287 0.293 | slope/gen +0.0120
+  no_obs        0.185 0.123 0.142 0.143 0.141 0.126 0.134 0.136 0.132 0.140 0.137 0.137 0.136 0.140 0.144 | slope/gen -0.0008
+  curiosity_0   0.185 0.155 0.162 0.206 0.195 0.186 0.198 0.220 0.244 0.259 0.295 0.325 0.378 0.411 0.438 | slope/gen +0.0191
+  no_childhood  0.185 0.155 0.205 0.238 0.247 0.256 0.277 0.309 0.349 0.342 0.375 0.387 0.401 0.401 0.410 | slope/gen +0.0188
+
+== Ratchet: per-generation efficiency across generations (OLS slope per generation, mean over lineages) ==
+  cracked food per creature-step = eats_cracked / (8 * mean_life_steps); time-to-first-crack = step of first creature crack in the generation (none -> 400); windbreak use = sheltered / (sheltered + wind_hits)
+  full          cracked/step +0.00001  time-to-first-crack -7.37  windbreak use +0.0005  cracked share +0.0001
+  no_natural    cracked/step +0.00000  time-to-first-crack -6.78  windbreak use -0.0000  cracked share -0.0000
+  no_obs        cracked/step -0.00000  time-to-first-crack -3.47  windbreak use +0.0003  cracked share -0.0000
+  curiosity_0   cracked/step -0.00001  time-to-first-crack -9.68  windbreak use -0.0002  cracked share -0.0000
+  no_childhood  cracked/step +0.00002  time-to-first-crack +3.70  windbreak use +0.0001  cracked share +0.0003
+
+== Do groups with high tinkerers ratchet faster? (lineage mean tinkering baseline vs lineage ratchet slope of cracked share) ==
+  n=20 lineages (all conditions pooled): Spearman mean tinkering vs ratchet +0.235 (p 0.319); max tinkering vs ratchet +0.230 (p 0.329)
+  Spearman mean curiosity vs ratchet of cracked share +0.034 (p 0.887)
+
+== Tinkering contagion cascades ==
+  full          successful refinements 142; contagion events 241; lineage-gens with a refinement 44; mean distinct creatures reached after the first 3.68 of 7; mean span 70.7 steps; mean end-of-life tinkering rise +0.0250
+  no_natural    successful refinements 89; contagion events 164; lineage-gens with a refinement 38; mean distinct creatures reached after the first 3.26 of 7; mean span 76.4 steps; mean end-of-life tinkering rise +0.0171
+  no_obs        no successful refinements
+  curiosity_0   successful refinements 122; contagion events 238; lineage-gens with a refinement 44; mean distinct creatures reached after the first 3.89 of 7; mean span 67.2 steps; mean end-of-life tinkering rise +0.0248
+  no_childhood  successful refinements 77; contagion events 123; lineage-gens with a refinement 43; mean distinct creatures reached after the first 2.35 of 7; mean span 46.7 steps; mean end-of-life tinkering rise +0.0128

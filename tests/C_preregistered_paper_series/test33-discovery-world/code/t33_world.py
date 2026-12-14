@@ -1,0 +1,824 @@
+"""Test 33 - discovery world (draft, exploratory). Built on the Test 30b/31 stack copied unchanged into code/.
+
+Primitives only: the 7 existing actions are given physical meanings, none labelled as a tool use.
+  LOOK            hands: if not carrying and standing on a portable object (rock / stick / nut) -> PICK UP (carry 1).
+                  if carrying and the tile is free of objects -> DROP the carried object on the current tile.
+  move (N E S W)  into an empty tile -> walk. Into a tile holding a rock / stick / nut -> PUSH it one tile onward
+                  (if that tile is free) and step into its place. Otherwise blocked.
+  EAT             eat food on the current tile (ordinary food, or a nut that has been cracked open).
+  REST            rest.
+Hidden combination physics (never shown to creatures as rules):
+  1 rock + nut    a rock that is dropped on or pushed onto an uncracked nut cracks it: the nut becomes edible food
+                  (+NUT_GAIN battery, larger than ordinary food). Uncracked nuts cannot be eaten.
+  2 stick pile    a tile holding >= 3 sticks is a windbreak: creatures on or next to it lose no battery in wind.
+  3 nut on sticks (my choice, logged in DESIGN.md) an uncracked nut dropped on or pushed onto a tile holding >= 2
+                  sticks cracks open the same way.
+Natural events (low rate): rock slips downhill on a slope and may crack a nut; wind gusts may blow a loose stick
+  one tile downwind and may pile sticks.
+"""
+import numpy as np
+import living_loop_t17 as L
+import t26_brains as NB
+import t30b_family as T30
+import t31_family as F   # reused unchanged for the shared-module imports (no leisure layer used)
+
+EMPTY, FOOD, HEAT, COLD, HAZARD, WALL = range(6)
+NUT, CRACKED = 8, 9
+SIZE = L.SIZE
+GROUP = 8
+GEN_STEPS = 400
+
+# world contents (interior 10x10)
+N_FOOD, N_NUT, N_ROCK, N_STICK, N_HEAT, N_COLD, N_SLOPE = 10, 8, 6, 14, 2, 2, 12
+FOOD_REGROW, NUT_REGROW = 20, 40
+NUT_LOOKS_LIKE_FOOD = False
+NUT_GAIN = 0.40
+PILE_WINDBREAK = 3
+STICKS_CRACK = 2
+
+# wind
+WIND_EVERY, WIND_LEN, WIND_DRAIN = 50, 8, 0.015
+
+# natural events
+P_ROCK_SLIP = 0.02        # per rock on a slope per step
+P_STICK_BLOW = 0.08        # per loose stick per wind step
+
+# observational learning
+OBS_R = 3
+WITNESS_WIN = 10           # battery gain must follow the event within this many steps
+GAIN_MIN = 0.08            # battery gain that counts (eating)
+P_IMITATE = 0.5
+IMIT_LEN = 3
+
+# curiosity trait (heritable, two parents, as the Test 32 learning rate)
+CUR_LO, CUR_HI = 0.001, 0.30
+CUR_MUT_SD = 0.10
+CUR_CLIP = (0.0003, 1.0)
+CURIO_K = 3.0              # intrinsic reward = curiosity * min(CURIO_K * forward-model error, 1)
+
+# imitation bonus / copying
+COPY_ALPHA = 0.75
+COPY_SD_W = 0.05
+
+CONDITIONS = {
+    "full":          dict(natural=True,  obs=True,  curiosity=True),
+    "no_natural":    dict(natural=False, obs=True,  curiosity=True),
+    "no_obs":        dict(natural=True,  obs=False, curiosity=True),
+    "curiosity_0":   dict(natural=True,  obs=True,  curiosity=False),
+    "no_childhood":  dict(natural=True,  obs=True,  curiosity=True, childhood=False),
+}
+for _c in CONDITIONS.values():
+    _c.setdefault("childhood", True)
+
+# childhood (James's addition): for the first CHILDHOOD_FRAC of life, offspring stay near one genetic parent
+CHILDHOOD_FRAC = 0.25
+P_FOLLOW = 0.5             # chance per step that a child in childhood moves toward its parent when farther than 1
+P_IMITATE_PARENT = 0.8     # imitation probability toward the parent during childhood
+CHILD_OBS_R = 3
+# copy then refine
+P_MUTATE_SEQ = 0.3         # chance a copied sequence is mutated (one action replaced)
+REFINE_WIN = 10
+# tinkering trait (James's addition): per-creature heritable probability of mutating a copied sequence
+TINK_LO, TINK_HI = 0.01, 0.60
+TINK_MUT_SD = 0.10
+TINK_CLIP = (0.001, 0.95)
+TINK_CONTAGION = 0.05      # tinkering rises by this when a creature witnesses a successful refinement by another
+TINK_LIFE_CAP = 0.30       # max rise above the inherited baseline within one life
+           # steps after the copied sequence ends over which payoff (battery change) is measured
+
+
+PARAMS = None
+
+
+def set_params(p):
+    global PARAMS
+    PARAMS = p
+
+
+def draw_curiosity(seed, cid):
+    r = np.random.default_rng([int(seed), 0, int(cid), 33033])
+    return float(np.exp(r.uniform(np.log(CUR_LO), np.log(CUR_HI))))
+
+
+def inherit_curiosity(seed, gen, cid, parents):
+    r = np.random.default_rng([int(seed), int(gen), int(cid), 33034])
+    logs = [np.log(p.curiosity) for p in parents]
+    base = r.uniform(min(logs), max(logs))
+    return float(np.clip(np.exp(base + r.normal(0, CUR_MUT_SD)), *CUR_CLIP))
+
+
+def draw_tinker(seed, cid):
+    r = np.random.default_rng([int(seed), 0, int(cid), 33036])
+    return float(np.exp(r.uniform(np.log(TINK_LO), np.log(TINK_HI))))
+
+
+def inherit_tinker(seed, gen, cid, parents):
+    r = np.random.default_rng([int(seed), int(gen), int(cid), 33037])
+    logs = [np.log(p.tinker) for p in parents]
+    base = r.uniform(min(logs), max(logs))
+    return float(np.clip(np.exp(base + r.normal(0, TINK_MUT_SD)), *TINK_CLIP))
+
+
+def make_cls(condition):
+    Base = T30.make_t30_cls(kind="B", params=PARAMS, pillars=T30.pillars_for_t30(condition),
+                            condition=condition, probe="none")
+
+    class T33Creature(Base):
+        def __init__(self, dials, rng, *a, **k):
+            super().__init__(dials, rng, *a, **k)
+            self.cid = -1
+            self.carry = None
+            self.curiosity = 0.0
+            self.curio_total = 0.0
+            self._last_err = 0.0
+            self.imit_queue = []
+            self.imitations = 0
+            self.acts = []            # own action history this life
+            self.birth_w = None
+            self.parent_cid = -1
+            self.tinker = 0.0
+            self.tinker_base = 0.0
+            self.inspired_by = None
+            self.childhood = False
+            self.routines = []        # refined routines: [seq, payoff]
+            self.refine_track = None
+            self.refined_used = 0
+
+        def policy(self, ctx):
+            if self.imit_queue:
+                return int(self.imit_queue.pop(0))
+            return super().policy(ctx)
+
+        def _reward(self, body, body2, moved_to=None):
+            r = super()._reward(body, body2, moved_to)
+            c = self.curiosity * min(CURIO_K * self._last_err, 1.0)
+            r += c
+            self.curio_total += c
+            return r
+
+        def learn(self, ctx, a, tiles, body, body2, companion):
+            key = (NB.act_class(a), L.tile_at(tiles, self.x, self.y))
+            dobs = np.array(body2) - np.array(body)
+            self._last_err = float(np.mean((self.F[key] - dobs) ** 2)) * 100.0
+            return super().learn(ctx, a, tiles, body, body2, companion)
+
+    return T33Creature
+
+
+class World:
+    def __init__(self, seed, cond, arch="core_plus_three", gens=15, gen_steps=GEN_STEPS, group=GROUP):
+        self.seed, self.cond, self.arch = seed, cond, arch
+        self.cfg = CONDITIONS[cond]
+        self.gens, self.gen_steps, self.group = gens, gen_steps, group
+        self.rng = np.random.default_rng(seed)
+        self.cls = make_cls(arch)
+        self.creatures = []
+        self.everyone = []
+        self.records, self.lineage, self.events = [], [], []
+        self.cascade_log = []
+
+    # ------------------------------------------------------------- world building
+    def make_world(self, rng):
+        tiles = np.full((SIZE, SIZE), EMPTY, int)
+        tiles[0, :] = tiles[-1, :] = tiles[:, 0] = tiles[:, -1] = WALL
+        interior = [(x, y) for x in range(1, SIZE - 1) for y in range(1, SIZE - 1)]
+        rng.shuffle(interior)
+        i = 0
+        objs = {}
+        nuts = set()
+        slopes = set()
+        for _ in range(N_HEAT):
+            x, y = interior[i]; i += 1; tiles[y, x] = HEAT
+        for _ in range(N_COLD):
+            x, y = interior[i]; i += 1; tiles[y, x] = COLD
+        food = set()
+        for _ in range(N_FOOD):
+            food.add(interior[i]); i += 1
+        for _ in range(N_NUT):
+            nuts.add(interior[i]); i += 1
+        for _ in range(N_ROCK):
+            objs[interior[i]] = ["rock"]; i += 1
+        for _ in range(N_STICK):
+            objs[interior[i]] = ["stick"]; i += 1
+        for _ in range(N_SLOPE):
+            slopes.add(interior[i]); i += 1
+        starts = interior[i:i + self.group]
+        # natural demonstrations need rocks that sit on slopes with a nut just downhill: seed up to 2 such pairs
+        placed = 0
+        for sp in sorted(slopes):
+            if placed >= 2:
+                break
+            below = (sp[0], sp[1] + 1)
+            if below[1] >= SIZE - 1 or below in objs or below in food or tiles[below[1], below[0]] != EMPTY:
+                continue
+            rocks = [p for p, l in objs.items() if l == ["rock"] and p not in slopes]
+            if not rocks or not nuts:
+                continue
+            if sp in objs or sp in nuts or sp in food:
+                continue
+            del objs[rocks[0]]
+            objs[sp] = ["rock"]
+            nuts.discard(below) if below in nuts else nuts.remove(sorted(nuts)[0])
+            nuts.add(below)
+            placed += 1
+        return tiles, objs, nuts, food, slopes, starts
+
+    def view(self):
+        """What the senses see: rocks and sticks look like walls when they lie on a tile the creature is not
+        standing on (solid things), but a creature may stand on them; nuts and cracked nuts look like food."""
+        v = self.tiles.copy()
+        standing = {(c.x, c.y) for c in self.everyone if c.alive}
+        for (x, y), lst in self.objs.items():
+            if lst and (x, y) not in standing:
+                v[y, x] = WALL
+        for (x, y) in self.nuts:
+            v[y, x] = HAZARD if not NUT_LOOKS_LIKE_FOOD else FOOD   # uncracked nuts: distinct, inedible
+        for (x, y) in self.cracked:
+            v[y, x] = FOOD
+        for (x, y) in self.food:
+            v[y, x] = FOOD
+        return v
+
+    # ------------------------------------------------------------- creatures
+    def _new(self, cid, rng):
+        c = self.cls(T30.BASE_DIALS, rng)
+        c.cid = cid
+        return c
+
+    def _gestate(self, c):
+        wt, ws, wc = L.make_world("womb", c.rng)
+        comp = wc
+        c.reset_body(ws, "womb")
+        for _ in range(L.GESTATION_STEPS):
+            if not c.alive:
+                break
+            comp = L.move_companion(wc, comp, wt, rng=c.rng)
+            c.step(wt, comp)
+        c.leave_womb()
+
+    def _found(self):
+        for i in range(self.group):
+            c = self._new(i, np.random.default_rng([self.seed, 0, i]))
+            self._gestate(c)
+            c.birth_w = c.w.copy()
+            c.curiosity = draw_curiosity(self.seed, i) if self.cfg["curiosity"] else 0.0
+            c.tinker = draw_tinker(self.seed, i)
+            c.tinker_base = c.tinker
+            self.everyone.append(c)
+        self.prev_adults = None
+
+    def _transmit(self, gen):
+        old = self.everyone
+        fit = np.array([c.food_value + 0.01 for c in old], float)   # food energy gained during life
+        order = np.argsort(-fit, kind="stable")
+        top = list(order[:2])
+        gp_rng = np.random.default_rng([self.seed, gen, 33035])
+        new = []
+        for i in range(self.group):
+            c = self._new(i, np.random.default_rng([self.seed, gen, i, 7]))
+            self._gestate(c)
+            src = old[int(self.rng.choice(top))]
+            c.w = PARAMS + COPY_ALPHA * (src.w - PARAMS) + self.rng.normal(0, COPY_SD_W, src.w.shape)
+            c.birth_w = c.w.copy()
+            p1 = old[int(gp_rng.choice(len(old), p=fit / fit.sum()))]
+            q = fit.copy(); q[p1.cid] = 0.0
+            if q.sum() <= 0:
+                q = fit
+            p2 = old[int(gp_rng.choice(len(old), p=q / q.sum()))]
+            if self.cfg["curiosity"]:
+                c.curiosity = inherit_curiosity(self.seed, gen, i, [p1, p2])
+            c.parent_cid = p1.cid
+            c.tinker = inherit_tinker(self.seed, gen, i, [p1, p2])
+            c.tinker_base = c.tinker
+            new.append(c)
+        if self.cfg["childhood"] and self.prev_adults is not None:
+            pass
+        self.prev_adults = [self._clone_adult(o) for o in old]
+        self.everyone = new
+
+    def _clone_adult(self, o):
+        """A parent kept alive through the offspring's childhood: same brain, fresh body."""
+        a = self._new(o.cid, np.random.default_rng([self.seed, 999, o.cid]))
+        a.w = o.w.copy()
+        a.curiosity = 0.0
+        a.is_parent = True
+        return a
+
+    # ------------------------------------------------------------- physics helpers
+    def objs_at(self, p):
+        return self.objs.get(p, [])
+
+    def free_for_object(self, p):
+        x, y = p
+        if not (1 <= x < SIZE - 1 and 1 <= y < SIZE - 1):
+            return False
+        if self.objs_at(p):
+            return False
+        if p in self.nuts or p in self.cracked or p in self.food:
+            return False
+        if any(c.alive and (c.x, c.y) == p for c in self.everyone):
+            return False
+        return True
+
+    def crack(self, p, cause, t, actor=None, combo="rock_nut"):
+        self.nuts.discard(p)
+        self.cracked.add(p)
+        self.cracks.append(dict(t=t, pos=p, cause=cause, actor=actor, combo=combo))
+
+    def drop_or_land(self, obj, p, cause, t, actor=None, came_from=None):
+        """Place obj at p and apply hidden combinations."""
+        if obj == "rock" and p in self.nuts:
+            self.crack(p, cause, t, actor, "rock_nut")
+            # rock ends on the cracked nut's tile
+        if obj == "nut":
+            if sum(1 for o in self.objs_at(p) if o == "stick") >= STICKS_CRACK:
+                self.objs.setdefault(p, []).append("nut")
+                self.crack(p, cause, t, actor, "nut_sticks")
+                self.objs[p].remove("nut")
+                return
+            self.nuts.add(p)
+            return
+        self.objs.setdefault(p, []).append(obj)
+        if obj == "stick" and sum(1 for o in self.objs[p] if o == "stick") >= PILE_WINDBREAK:
+            self.piles.append(dict(t=t, pos=p, cause=cause, actor=actor))
+
+    def remove_obj(self, p, obj):
+        self.objs[p].remove(obj)
+        if not self.objs[p]:
+            del self.objs[p]
+
+    # ------------------------------------------------------------- generation
+    def run_generation(self, gen):
+        rng = np.random.default_rng([self.seed, gen, 123])
+        self.tiles, self.objs, self.nuts, self.food, self.slopes, starts = self.make_world(rng)
+        self.cracked = set()
+        kids = self.everyone
+        parents = []
+        if self.cfg["childhood"] and self.prev_adults is not None:
+            parents = self.prev_adults
+        cs = kids + parents
+        self.everyone = cs
+        pstarts = self._parent_starts(starts)
+        for c, s in zip(parents, pstarts):
+            c.reset_body(s, "life")
+        for c in cs:
+            c.carry = None
+            c.food_value = 0.0
+            c.eats_food = c.eats_cracked = 0
+            c.pickups = c.drops = c.pushes = 0
+            c.cracks_made = 0
+            c.piles_made = 0
+            c.imitations = 0
+            c.acts = []
+            c.imit_queue = []
+            c.routines = []
+            c.refine_track = None
+            c.wind_hits = 0
+            c.sheltered = 0
+        for c, s in zip(kids, starts):
+            c.reset_body(s, "life")
+            c.carry = None
+            c.imit_queue = []
+            c.acts = []
+            c.routines = []
+            c.refine_track = None
+            c.refined_used = 0
+            c.follow_steps = 0
+            c.food_value = 0.0
+            c.eats_food = c.eats_cracked = 0
+            c.pickups = c.drops = c.pushes = 0
+            c.cracks_made = 0
+            c.piles_made = 0
+            c.imitations = 0
+            c.wind_hits = 0
+            c.sheltered = 0
+        self.cracks, self.piles = [], []
+        self.refine_events, self.cascade = [], []
+        pending = []       # witnessed events: dict(t, pos, actor, seq, cause)
+        stats = dict(natural_cracks=0, creature_cracks=0, natural_piles=0, creature_piles=0,
+                     witnessed_events=0, imitations=0, imit_after_natural=0, disc_after_witness=0,
+                     mutated_copies=0, imit_from_parent=0)
+        wind_dir = None
+        self.t_now = 0
+        self._parents_gone = False
+        self.kids = kids
+        for t in range(self.gen_steps):
+            self.t_now = t
+            if not any(c.alive for c in kids):
+                break
+            in_wind = (t % WIND_EVERY) >= WIND_EVERY - WIND_LEN
+            if in_wind and (t % WIND_EVERY) == WIND_EVERY - WIND_LEN:
+                wind_dir = L.DIRS[int(rng.integers(0, 4))]
+            # regrowth
+            if t > 0 and t % FOOD_REGROW == 0 and len(self.food) < N_FOOD:
+                self._spawn(rng, self.food)
+            if t > 0 and t % NUT_REGROW == 0 and len(self.nuts) + len(self.cracked) < N_NUT:
+                self._spawn(rng, self.nuts)
+            # natural events
+            if self.cfg["natural"]:
+                self._natural(rng, t, in_wind, wind_dir, pending, stats)
+            # parents leave when childhood ends
+            childhood_now = bool(parents) and t < int(CHILDHOOD_FRAC * self.gen_steps)
+            if parents and not childhood_now and not self._parents_gone:
+                for pc in parents:
+                    pc.alive = False
+                self._parents_gone = True
+            # creatures act
+            for j in rng.permutation(len(cs)):
+                c = cs[j]
+                if not c.alive:
+                    continue
+                c.childhood = childhood_now and not getattr(c, "is_parent", False)
+                self._creature_step(c, t, pending, stats, kids)
+            # wind drain
+            if in_wind:
+                for c in cs:
+                    if not c.alive:
+                        continue
+                    if self._sheltered((c.x, c.y)):
+                        c.sheltered += 1
+                    else:
+                        c.battery = float(max(0.0, c.battery - WIND_DRAIN))
+                        c.wind_hits += 1
+                        c.check_alive()
+            # observational learning: resolve witnessed events
+            self._resolve_witness(t, pending, stats, final=False)
+        self._resolve_witness(self.gen_steps + WITNESS_WIN, pending, stats, final=True)
+        self.everyone = kids
+        return self._summarize(gen, stats)
+
+    def _parent_starts(self, starts):
+        occ = set(starts)
+        out = []
+        for s in starts:
+            cand = [(s[0] + dx, s[1] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
+            spot = s
+            for q in cand:
+                if 1 <= q[0] < SIZE - 1 and 1 <= q[1] < SIZE - 1 and q not in occ and not self.objs_at(q):
+                    spot = q; break
+            occ.add(spot); out.append(spot)
+        return out
+
+    def _spawn(self, rng, target):
+        occ = set(self.objs) | self.nuts | self.cracked | self.food | {(c.x, c.y) for c in self.everyone}
+        empties = [(x, y) for y in range(1, SIZE - 1) for x in range(1, SIZE - 1)
+                   if (x, y) not in occ and self.tiles[y, x] == EMPTY]
+        if empties:
+            target.add(empties[int(rng.integers(0, len(empties)))])
+
+    def _sheltered(self, p):
+        for (x, y), lst in self.objs.items():
+            if sum(1 for o in lst if o == "stick") >= PILE_WINDBREAK and abs(x - p[0]) + abs(y - p[1]) <= 1:
+                return True
+        return False
+
+    def _natural(self, rng, t, in_wind, wind_dir, pending, stats):
+        for p, lst in list(self.objs.items()):
+            if "rock" in lst and p in self.slopes and rng.random() < P_ROCK_SLIP:
+                q = (p[0], p[1] + 1)   # downhill = south
+                if 1 <= q[1] < SIZE - 1 and (self.free_for_object(q) or (q in self.nuts and not self.objs_at(q)
+                                                                        and not any(o.alive and (o.x, o.y) == q for o in self.everyone))):
+                    self.remove_obj(p, "rock")
+                    before = len(self.cracks)
+                    self.drop_or_land("rock", q, "nature", t)
+                    pending.append(dict(t=t, pos=q, actor=None, seq=[2], cause="nature", kind="rock_move"))
+                    stats["witnessed_events"] += 1
+                    if len(self.cracks) > before:
+                        stats["natural_cracks"] += 1
+        if in_wind:
+            for p, lst in list(self.objs.items()):
+                if lst == ["stick"] and rng.random() < P_STICK_BLOW:
+                    q = (p[0] + int(wind_dir[0]), p[1] + int(wind_dir[1]))
+                    if not (1 <= q[0] < SIZE - 1 and 1 <= q[1] < SIZE - 1):
+                        continue
+                    if q in self.nuts or q in self.cracked or q in self.food or any(o != "stick" for o in self.objs_at(q)):
+                        continue
+                    if any(c.alive and (c.x, c.y) == q for c in self.everyone):
+                        continue
+                    before = len(self.piles)
+                    self.remove_obj(p, "stick")
+                    self.drop_or_land("stick", q, "nature", t)
+                    d = [tuple(d_) for d_ in L.DIRS].index(tuple(int(v) for v in wind_dir))
+                    pending.append(dict(t=t, pos=q, actor=None, seq=[d], cause="nature", kind="stick_move"))
+                    if len(self.piles) > before:
+                        stats["natural_piles"] += 1
+
+    def _creature_step(self, c, t, pending, stats, kids=None):
+        v = self.view()
+        comp = None
+        best = 1e9
+        for o in self.everyone:
+            if o is not c and o.alive:
+                dd = abs(o.x - c.x) + abs(o.y - c.y)
+                if dd < best:
+                    best, comp = dd, (o.x, o.y)
+        # run the brain's decision and learning, but do physics ourselves
+        c.write_map(v)
+        body = c.read()
+        c.feel_now(v, body)
+        ctx = c.context(v, body, c.food_target(v))
+        # refined routine replay (copy then refine): reuse own best kept routine occasionally
+        if not c.imit_queue and c.routines and not getattr(c, "is_parent", False) and c.rng.random() < 0.02:
+            best = max(c.routines, key=lambda r_: r_[1])
+            if best[1] > 0:
+                c.imit_queue = list(best[0]); c.refined_used += 1
+        imitating = bool(c.imit_queue)
+        a = int(c.policy(ctx))
+        # childhood: follow the genetic parent when farther than 1 tile
+        if getattr(c, "childhood", False) and not imitating and a in L.MOVE_ACTS:
+            par = self._parent_of(c)
+            if par is not None and par.alive and abs(par.x - c.x) + abs(par.y - c.y) > 1 and c.rng.random() < P_FOLLOW:
+                dx, dy = par.x - c.x, par.y - c.y
+                if abs(dx) >= abs(dy):
+                    a = 1 if dx > 0 else 3
+                else:
+                    a = 2 if dy > 0 else 0
+                c.follow_steps += 1
+        c.acts.append(a)
+        if imitating and c.refine_track is not None:
+            c.refine_track["left"] -= 1
+        pos0 = (c.x, c.y)
+        bat0 = c.battery
+        ev = self._physics(c, a, t, pending, stats)
+        c.check_alive()
+        body2 = c.read()
+        # learning as in NewBrain.step (loop on)
+        key = (NB.act_class(a), L.tile_at(v, c.x, c.y))
+        dobs = np.array(body2) - np.array(body)
+        c.F[key] += 0.15 * (dobs - c.F[key])
+        item = c.learn(ctx, a, v, body, body2, comp)
+        # credit food energy
+        c.buf.append((key, dobs, item))
+        self._refine_update(c)
+        if len(c.buf) > L.EPISODE_CAP:
+            c.buf.pop(0)
+        c.sleep_check()
+        c.steps += 1
+        c.life_steps += 1
+        c.trace.battery.append(c.battery)
+        if c.battery - bat0 >= GAIN_MIN:
+            self.gains.append((t, c.cid, (c.x, c.y)))
+
+    def _physics(self, c, a, t, pending, stats):
+        ev = self._physics_inner(c, a, t, pending, stats)
+        self._soak(c)
+        return ev
+
+    def _physics_inner(self, c, a, t, pending, stats):
+        p = (c.x, c.y)
+        if a in L.MOVE_ACTS:
+            dx, dy = L.DIRS[a]
+            q = (c.x + int(dx), c.y + int(dy))
+            c.battery -= c.move_drain
+            c.temp += 0.008
+            if not (1 <= q[0] < SIZE - 1 and 1 <= q[1] < SIZE - 1):
+                return ""
+            here_objs = [o for o in self.objs_at(q)]
+            nut_there = q in self.nuts
+            if here_objs or nut_there:
+                # push the object onward
+                r = (q[0] + int(dx), q[1] + int(dy))
+                if nut_there and not here_objs:
+                    obj = "nut"
+                else:
+                    obj = here_objs[0]
+                can = 1 <= r[0] < SIZE - 1 and 1 <= r[1] < SIZE - 1
+                if obj == "stick":
+                    dest_ok = can and r not in self.nuts and r not in self.food and r not in self.cracked and \
+                        all(o == "stick" for o in self.objs_at(r)) and not any(o.alive and (o.x, o.y) == r for o in self.everyone)
+                elif obj == "nut":
+                    dest_ok = can and (self.free_for_object(r) or (all(o == "stick" for o in self.objs_at(r)) and bool(self.objs_at(r))
+                                       and r not in self.nuts and not any(o.alive and (o.x, o.y) == r for o in self.everyone)))
+                else:  # rock
+                    dest_ok = can and (self.free_for_object(r) or (r in self.nuts and not self.objs_at(r)))
+                if not dest_ok:
+                    return ""
+                if obj == "nut":
+                    self.nuts.discard(q)
+                else:
+                    self.remove_obj(q, obj)
+                before_c, before_p = len(self.cracks), len(self.piles)
+                self.drop_or_land(obj, r, "creature", t, c.cid)
+                c.x, c.y = q
+                c.pushes += 1
+                pending.append(dict(t=t, pos=r, actor=c.cid, seq=c.acts[-IMIT_LEN:], cause="creature", kind=obj + "_move", actor_parent=getattr(c, "is_parent", False)))
+                self._count_creature_combo(c, before_c, before_p, stats, t)
+                return "push"
+            c.x, c.y = q          # objects are pushed above; otherwise step onto the tile (objects can be stood on)
+            return ""
+        if a == 6:   # LOOK = hands
+            c.battery -= 0.010
+            if c.carry is None:
+                # pick up: the object on the current tile, else the nearest object on an adjacent tile
+                spot = None
+                if self.objs_at(p) or p in self.nuts:
+                    spot = p
+                else:
+                    for dx, dy in L.DIRS:
+                        q = (p[0] + int(dx), p[1] + int(dy))
+                        if 1 <= q[0] < SIZE - 1 and 1 <= q[1] < SIZE - 1 and (self.objs_at(q) or q in self.nuts)                                 and not any(o.alive and (o.x, o.y) == q for o in self.everyone):
+                            spot = q
+                            break
+                if spot is None:
+                    return ""
+                if self.objs_at(spot):
+                    obj = self.objs_at(spot)[0]
+                    self.remove_obj(spot, obj)
+                else:
+                    self.nuts.discard(spot)
+                    obj = "nut"
+                c.carry = obj
+                c.pickups += 1
+                return "pickup"
+            # drop
+            if self.objs_at(p) and not (c.carry == "stick" and all(o == "stick" for o in self.objs_at(p))):
+                return ""
+            if p in self.food or p in self.cracked:
+                return ""
+            if p in self.nuts and c.carry != "rock":
+                return ""
+            obj = c.carry
+            c.carry = None
+            c.drops += 1
+            before_c, before_p = len(self.cracks), len(self.piles)
+            self.drop_or_land(obj, p, "creature", t, c.cid)
+            pending.append(dict(t=t, pos=p, actor=c.cid, seq=c.acts[-IMIT_LEN:], cause="creature", kind=obj + "_drop", actor_parent=getattr(c, "is_parent", False)))
+            self._count_creature_combo(c, before_c, before_p, stats, t)
+            return "drop"
+        if a == 5:   # EAT
+            c.battery -= 0.010
+            if p in self.food:
+                c.battery = min(1.0, c.battery + c.eat_gain)
+                c.eats_food += 1
+                c.food_value += c.eat_gain
+                return "eat"
+            if p in self.cracked:
+                c.battery = min(1.0, c.battery + NUT_GAIN)
+                self.cracked.discard(p)
+                c.eats_cracked += 1
+                c.food_value += NUT_GAIN
+                return "eat_cracked"
+            return ""
+        if a == 4:   # REST
+            c.battery -= 0.007
+            c.temp += (0.5 - c.temp) * 0.25
+        self._soak(c)
+        return ""
+
+    def _soak(self, c):
+        here = int(self.tiles[c.y, c.x])
+        if here == HEAT:
+            c.temp += 0.045
+        elif here == COLD:
+            c.temp -= 0.045
+        else:
+            c.temp += (0.5 - c.temp) * 0.08
+        c.damage = max(0.0, c.damage - 0.004)
+        c.battery = float(np.clip(c.battery, 0, 1))
+        c.temp = float(np.clip(c.temp, 0, 1))
+
+    def _count_creature_combo(self, c, before_c, before_p, stats, t):
+        new_c = self.cracks[before_c:]
+        for k in new_c:
+            stats["creature_cracks"] += 1
+            c.cracks_made += 1
+            if self._recent_witness(c, t):
+                stats["disc_after_witness"] += 1
+        for k in self.piles[before_p:]:
+            stats["creature_piles"] += 1
+            c.piles_made += 1
+
+    def _parent_of(self, c):
+        for pc in (self.prev_adults or []):
+            if pc.cid == c.parent_cid:
+                return pc
+        return None
+
+    def _refine_update(self, c):
+        rt = c.refine_track
+        if rt is None:
+            return
+        if rt["left"] <= 0:
+            rt["after"] -= 1
+            if rt["after"] <= 0 or not c.alive:
+                payoff = (c.battery - rt["b0"]) if c.alive else -1.0
+                seq = rt["seq"]
+                if not c.routines or payoff > max(r_[1] for r_ in c.routines):
+                    c.routines.append([list(seq), payoff])
+                    c.routines = sorted(c.routines, key=lambda r_: -r_[1])[:3]
+                if rt.get("mutated") and payoff > 0 and c.alive:
+                    self._contagion(c, payoff)
+                c.refine_track = None
+
+    def _contagion(self, c, payoff):
+        """A successful refinement by c is witnessed by nearby creatures; their tinkering rises a little (capped)."""
+        self.refine_events.append(dict(t=self.t_now, who=c.cid, payoff=round(float(payoff), 3)))
+        for o in self.kids:
+            if o is c or not o.alive:
+                continue
+            if abs(o.x - c.x) + abs(o.y - c.y) <= OBS_R:
+                before = o.tinker
+                o.tinker = min(o.tinker + TINK_CONTAGION, o.tinker_base + TINK_LIFE_CAP, TINK_CLIP[1])
+                if o.tinker > before:
+                    self.cascade.append(dict(t=self.t_now, source=c.cid, target=o.cid,
+                                             before=round(before, 4), after=round(o.tinker, 4)))
+
+    def _recent_witness(self, c, t):
+        return any(t - tw <= 30 for tw in getattr(c, "witness_times", []))
+
+    def _resolve_witness(self, t, pending, stats, final):
+        keep = []
+        for e in pending:
+            if t < e["t"] + WITNESS_WIN and not final:
+                keep.append(e); continue
+            gains = [g for g in self.gains if e["t"] <= g[0] <= e["t"] + WITNESS_WIN
+                     and abs(g[2][0] - e["pos"][0]) + abs(g[2][1] - e["pos"][1]) <= 1]
+            if not gains or not self.cfg["obs"]:
+                continue
+            for o in self.kids:
+                if not o.alive or (o.cid == e["actor"] and not e.get("actor_parent")):
+                    continue
+                if abs(o.x - e["pos"][0]) + abs(o.y - e["pos"][1]) <= OBS_R:
+                    o.witness_times = getattr(o, "witness_times", []) + [t]
+                    from_parent = bool(e.get("actor_parent")) and e["actor"] == o.parent_cid
+                    p_im = P_IMITATE_PARENT if (getattr(o, "childhood", False) and from_parent) else P_IMITATE
+                    if getattr(o, "childhood", False) and e.get("actor_parent") and not from_parent:
+                        p_im = P_IMITATE * 0.5   # during childhood other adults are imitated less
+                    if o.rng.random() < p_im and e["seq"]:
+                        seq = list(e["seq"])
+                        mutated = False
+                        if o.rng.random() < o.tinker:     # copy then refine: mutate slightly
+                            k = int(o.rng.integers(0, len(seq)))
+                            seq[k] = int(o.rng.integers(0, 7))
+                            stats["mutated_copies"] += 1
+                            mutated = True
+                        o.imit_queue = seq
+                        o.refine_track = dict(seq=seq, left=len(seq), after=REFINE_WIN, b0=o.battery,
+                                              mutated=mutated)
+                        o.imitations += 1
+                        stats["imitations"] += 1
+                        stats["imit_from_parent"] += int(from_parent)
+                        stats["imit_after_natural"] += int(e["cause"] == "nature")
+        pending[:] = keep
+
+    def _summarize(self, gen, stats):
+        cs = self.kids
+        eats_c = sum(c.eats_cracked for c in cs)
+        eats_f = sum(c.eats_food for c in cs)
+        users_crack = sum(1 for c in cs if c.cracks_made > 0)
+        rec = dict(seed=self.seed, cond=self.cond, gen=gen,
+                   survived=sum(1 for c in cs if c.alive),
+                   battery_deaths=sum(1 for c in cs if (c.death or "") == "battery"),
+                   mean_life_steps=float(np.mean([c.life_steps for c in cs])),
+                   mean_battery=float(np.mean([np.mean(c.trace.battery) if len(c.trace.battery) else c.battery for c in cs])),
+                   eats_food=eats_f, eats_cracked=eats_c,
+                   cracked_share=eats_c / max(1, eats_c + eats_f),
+                   creature_cracks=stats["creature_cracks"], natural_cracks=stats["natural_cracks"],
+                   creature_piles=stats["creature_piles"], natural_piles=stats["natural_piles"],
+                   crack_users=users_crack, pile_makers=sum(1 for c in cs if c.piles_made > 0),
+                   pickups=sum(c.pickups for c in cs), drops=sum(c.drops for c in cs), pushes=sum(c.pushes for c in cs),
+                   imitations=stats["imitations"], imit_after_natural=stats["imit_after_natural"], imit_from_parent=stats["imit_from_parent"], mutated_copies=stats["mutated_copies"],
+                   cracks_after_witness=stats["disc_after_witness"],
+                   sheltered=sum(c.sheltered for c in cs), wind_hits=sum(c.wind_hits for c in cs),
+                   curiosity_mean=float(np.mean([c.curiosity for c in cs])),
+                   curiosity_sd=float(np.std([c.curiosity for c in cs])),
+                   tinker_mean=float(np.mean([c.tinker for c in cs])),
+                   tinker_max=float(np.max([c.tinker for c in cs])),
+                   tinker_sd=float(np.std([c.tinker for c in cs])),
+                   tinker_base_mean=float(np.mean([c.tinker_base for c in cs])),
+                   tinker_end_mean=float(np.mean([c.tinker for c in cs])),
+                   successful_refinements=len(self.refine_events),
+                   contagion_events=len(self.cascade),
+                   contagion_targets=len(set(e["target"] for e in self.cascade)),
+                   curio_reward=float(np.mean([c.curio_total for c in cs])))
+        for c in cs:
+            self.lineage.append(dict(seed=self.seed, cond=self.cond, gen=gen, cid=c.cid, alive=int(c.alive),
+                                     life_steps=c.life_steps, death=c.death or "survived",
+                                     curiosity=f"{c.curiosity:.5f}", tinker=f"{c.tinker:.5f}", eats_food=c.eats_food, eats_cracked=c.eats_cracked,
+                                     cracks_made=c.cracks_made, piles_made=c.piles_made, pickups=c.pickups,
+                                     drops=c.drops, pushes=c.pushes, imitations=c.imitations,
+                                     food_value=round(c.food_value, 3)))
+        for e in self.cascade:
+            self.cascade_log.append(dict(seed=self.seed, cond=self.cond, gen=gen, **e))
+        for e in self.refine_events:
+            self.cascade_log.append(dict(seed=self.seed, cond=self.cond, gen=gen, t=e["t"], source=e["who"], target="",
+                                         before="", after="", payoff=e["payoff"]))
+        for k in self.cracks:
+            self.events.append(dict(seed=self.seed, cond=self.cond, gen=gen, kind="crack", **{kk: (str(vv) if kk == "pos" else vv) for kk, vv in k.items()}))
+        self.records.append(rec)
+        return rec
+
+    def run(self):
+        self._found()
+        for g in range(self.gens):
+            if g > 0:
+                self._transmit(g)
+            self.gains = []
+            self.run_generation(g)
+        return self.records
+
+
+def run_lineage(cond, seed, gens=15, arch="core_plus_three"):
+    w = World(seed, cond, arch=arch, gens=gens)
+    recs = w.run()
+    return recs, w.lineage, w.events
