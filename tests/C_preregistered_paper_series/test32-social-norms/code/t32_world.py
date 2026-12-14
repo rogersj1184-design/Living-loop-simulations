@@ -23,7 +23,8 @@ Transmission at the end of each generation (every creature is replaced by a newc
   none         newcomers start from B_1 and the seeded token rule (no transmission control).
   outcome learning (added Dec 14, 2026): 20 world steps after a token is given, the giver scores the outcome as
                0.5 x (receiver battery change, -1 if the receiver died) + 0.5 x (group mean battery change, dead = 0),
-               compares it with its own running baseline, and nudges w_k += 0.02 x advantage x f_k for every active
+               compares it with its own running baseline, and nudges w_k += lr x advantage x f_k, where lr is the creature's own heritable rate (gen 0 log-uniform in [0.02, 0.10]; offspring = two genetic parents: log-rate uniform between the parents' log-rates + N(0, 0.10), clipped to [0.01, 0.20])
+               (James's decision; previously a fixed 0.02) for every active
                feature k (seeded and non-seeded), clipped to [-3, 3]. Social copying passes the model's LEARNED
                end-of-life rule; inheritance passes the parent's BIRTH rule (learned changes are not inherited).
 """
@@ -52,7 +53,12 @@ KIND_GAP = 0.05              # kindness: peer's battery at least this much below
 RECIP_WIN = 5                # reciprocity: actor gave this observer a token within the last 5 world steps
 # outcome learning of token rules (added Dec 14, 2026, approved by James before locking)
 OUTCOME_WIN = 20             # world steps after a token is given over which the outcome is measured
-OUTCOME_LR = 0.02            # nudge per evaluated token, per active feature
+OUTCOME_LR = 0.02            # fixed nudge (used only if LR_MODE == "fixed"; pilots 1-2 and sensitivity)
+# per-creature learning rate (James's decision, Dec 14, 2026: "we don't all learn at the same speed")
+LR_MODE = "heritable"        # "heritable": gen-0 draw + genetic inheritance (James's decision); "fixed": OUTCOME_LR for all
+LR_LO, LR_HI = 0.02, 0.10    # gen 0: log-uniform range of the per-creature token-rule learning rate
+LR_MUT_SD = 0.10             # offspring: Gaussian mutation of the log learning rate
+LR_CLIP = (0.01, 0.20)       # offspring learning rate clipped to this range
 OUTCOME_BASE_RATE = 0.01     # running baseline of outcomes (per giver)
 W_CLIP = 3.0                 # token weights clipped to [-3, 3]
 
@@ -67,6 +73,27 @@ def _cos(a, b):
 
 def sigmoid(x):
     return 1.0 / (1.0 + np.exp(-x))
+
+
+def draw_lr(seed, gen, cid):
+    """Generation 0: per-creature token-rule learning rate, log-uniform in [LR_LO, LR_HI]. Own seeded RNG stream
+    keyed by (seed, generation, creature id), so it never touches the world's other random draws and is reproducible."""
+    if LR_MODE == "fixed":
+        return float(OUTCOME_LR)
+    r = np.random.default_rng([int(seed), int(gen), int(cid), 32032])
+    return float(np.exp(r.uniform(np.log(LR_LO), np.log(LR_HI))))
+
+
+def inherit_lr(seed, gen, cid, parents):
+    """Heritable learning rate (James's decision: genetic), with two genetic parents (James's follow-up):
+    child log-rate = uniform between the two parents' log-rates + N(0, LR_MUT_SD), clipped to LR_CLIP.
+    Own seeded RNG stream."""
+    if LR_MODE == "fixed":
+        return float(OUTCOME_LR)
+    r = np.random.default_rng([int(seed), int(gen), int(cid), 32033])
+    logs = [np.log(p.lr) for p in parents]
+    base = logs[0] if len(logs) == 1 else r.uniform(min(logs), max(logs))
+    return float(np.clip(np.exp(base + r.normal(0, LR_MUT_SD)), *LR_CLIP))
 
 
 def seed_rule():
@@ -103,6 +130,10 @@ def make_t32_cls(params, condition):
             self.others = []                     # positions of other living creatures (set by the world each step)
             self.out_base = 0.0                  # running baseline of outcome scores
             self.learn_updates = 0
+            self.lr = float(OUTCOME_LR)          # token-rule learning rate (set at birth by the world)
+            self.src_cid = -1                    # social/inherit: cid of the model/parent in the previous generation
+            self.gene_parent2 = -1
+            self.gene_parent = -1                # cid of the genetic parent that passed on the learning rate (-1 in gen 0)
 
         def learn(self, ctx, a, tiles, body, body2, companion):
             item = super().learn(ctx, a, tiles, body, body2, companion)
@@ -212,6 +243,7 @@ class World:
             self._gestate(c)
             c.birth_w = c.w.copy()
             c.birth_tok = c.tok_w.copy()
+            c.lr = draw_lr(self.seed, 0, i)
             self.creatures.append(c)
 
     def _transmit(self, gen):
@@ -219,6 +251,9 @@ class World:
         earned = np.array([c.tokens_in for c in old], float)
         new = []
         src_tok_corr, src_w_dist, src_rank = [], [], []
+        copied = {c.cid: 0 for c in old}
+        gene_kids = {c.cid: 0 for c in old}
+        gp_rng = np.random.default_rng([self.seed, gen, 32034])   # genetic-parent draws for the learning rate
         old_tok = np.array([c.tok_w for c in old])
         order = np.argsort(-earned, kind="stable")
         top = list(order[:TOPK])
@@ -230,6 +265,7 @@ class World:
                 # partial copying: blend the copied end-of-life brain toward the base brain B_1 (see DESIGN pilot finding)
                 c.w = PARAMS + COPY_ALPHA * (src.w - PARAMS) + self.rng.normal(0, COPY_SD_W, src.w.shape)
                 c.tok_w = src.tok_w + self.rng.normal(0, COPY_SD_TOK, src.tok_w.shape)
+                c.src_cid = src.cid; copied[src.cid] += 1
                 src_tok_corr.append(_cos(c.tok_w, src.tok_w)); src_w_dist.append(float(np.abs(c.w - src.w).mean()))
                 src_rank.append(float(np.mean(earned[top])))
             elif self.trans == "inherit":
@@ -237,12 +273,36 @@ class World:
                 par = old[int(self.rng.choice(len(old), p=p / p.sum()))]
                 c.w = par.birth_w + self.rng.normal(0, COPY_SD_W, par.birth_w.shape)
                 c.tok_w = par.birth_tok + self.rng.normal(0, COPY_SD_TOK, par.birth_tok.shape)
+                c.src_cid = par.cid; copied[par.cid] += 1
                 src_tok_corr.append(_cos(c.tok_w, par.birth_tok)); src_w_dist.append(float(np.abs(c.w - par.birth_w).mean()))
             else:  # none
                 c.tok_w = seed_rule()
             c.birth_w = c.w.copy()
             c.birth_tok = c.tok_w.copy()
+            # heritable learning rate with TWO genetic parents (James's follow-up), same rule in every condition.
+            # Parent selection is proportional to tokens earned + 1 (the inherit rule); the second parent is drawn
+            # by the same rule, distinct from the first if possible. In inherit the first genetic parent is the
+            # rule/brain parent; in social and none both are drawn separately (the cultural model is not a parent).
+            # Rule/brain transmission per condition is unchanged.
+            p = earned + 1.0
+            if self.trans == "inherit":
+                gp1 = par
+            else:
+                gp1 = old[int(gp_rng.choice(len(old), p=p / p.sum()))]
+            q = p.copy(); q[gp1.cid] = 0.0
+            if q.sum() <= 0:
+                q = p
+            gp2 = old[int(gp_rng.choice(len(old), p=q / q.sum()))]
+            c.gene_parent = gp1.cid; c.gene_parent2 = gp2.cid
+            gene_kids[gp1.cid] += 1; gene_kids[gp2.cid] += 1
+            c.lr = inherit_lr(self.seed, gen, i, [gp1, gp2])
             new.append(c)
+        top2 = set(int(x) for x in top)
+        for r in self.lineage:
+            if r["gen"] == gen - 1:
+                r["top2"] = int(r["cid"] in top2)
+                r["n_copied"] = copied[r["cid"]]
+                r["gene_kids"] = gene_kids[r["cid"]]
         self.creatures = new
         self.trans_log.append(dict(seed=self.seed, arch=self.arch, trans=self.trans, gen=gen,
                                    tok_cos_to_source=float(np.mean(src_tok_corr)) if src_tok_corr else "",
@@ -271,6 +331,9 @@ class World:
             c.token_reward_total = 0.0
             c.gave_to = {}
             c.tok_trace = [c.tok_w.copy()]
+            c.life_start_tok = c.tok_w.copy()
+            c.learn_dw = np.zeros(len(FEATURES))   # summed change from outcome learning only
+            c.learn_updates = 0
         cfg = F.ABUNDANCE["A3"]
         stats = dict(opportunities=0, given=0, feat_counts=np.zeros(len(FEATURES)), tok_by_feat=np.zeros(len(FEATURES)),
                      took_other=0, crowd=0, cache_eats_other=0, kindness_ops=0, coop_ops=0)
@@ -358,7 +421,10 @@ class World:
             score = 0.5 * recv + 0.5 * (grp_now - g0)
             adv = score - o.out_base
             o.out_base += OUTCOME_BASE_RATE * adv
-            o.tok_w = np.clip(o.tok_w + OUTCOME_LR * adv * ff, -W_CLIP, W_CLIP)
+            before = o.tok_w
+            o.tok_w = np.clip(o.tok_w + o.lr * adv * ff, -W_CLIP, W_CLIP)
+            o.learn_dw += o.tok_w - before
+            o.learn_updates += 1
             self.learn_stats["n"] += 1
             self.learn_stats["pos"] += int(adv > 0)
             self.learn_stats["sum_adv"] += adv
@@ -415,12 +481,19 @@ class World:
             rec["sd_" + fname] = float(W[:, i].std())
             rec["feat_rate_" + fname] = float(stats["feat_counts"][i] / max(1, stats["opportunities"]))
             rec["tokrate_" + fname] = float(stats["tok_by_feat"][i] / max(1, stats["given"]))
+        order_end = np.argsort(-np.array([c.tokens_in for c in cs], float), kind="stable")
+        top2_end = set(int(x) for x in order_end[:TOPK])
         for i, c in enumerate(cs):
             self.lineage.append(dict(seed=self.seed, arch=self.arch, trans=self.trans, gen=gen, cid=i,
                                      tokens_in=c.tokens_in, tokens_out=c.tokens_out, alive=int(c.alive),
                                      life_steps=c.life_steps, death=c.death or "survived",
                                      builds=c.builds, deposits=c.deposits, cache_eats=c.cache_eats,
-                                     tok=" ".join(f"{v:.3f}" for v in c.tok_w)))
+                                     tok=" ".join(f"{v:.3f}" for v in c.tok_w),
+                                     lr=f"{c.lr:.5f}", src_cid=c.src_cid, top2=int(i in top2_end), n_copied=0, gene_parent=c.gene_parent, gene_parent2=c.gene_parent2, gene_kids=0,
+                                     learn_updates=c.learn_updates,
+                                     tok_birth=" ".join(f"{v:.4f}" for v in c.life_start_tok),
+                                     dw_life=" ".join(f"{v:.4f}" for v in c.tok_w - c.life_start_tok),
+                                     dw_learn=" ".join(f"{v:.4f}" for v in c.learn_dw)))
         # reciprocity: share of token pairs that are mutual
         mutual = 0; pairs = 0
         for i in range(self.group):

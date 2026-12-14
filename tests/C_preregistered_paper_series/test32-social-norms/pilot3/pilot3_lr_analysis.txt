@@ -1,0 +1,39 @@
+== Unseeded-norm criterion per lineage (longest run of gens with |w|>=0.5 and act share>=1%) ==
+core_ social 32021:- 32022:{'explore': 3} 32023:{'explore': 3} 32024:{'explore': 3}
+core_ inherit 32021:- 32022:- 32023:- 32024:-
+core_ none 32021:- 32022:- 32023:- 32024:-
+capac social 32021:{'explore': 4} 32022:{'explore': 5} 32023:{'explore': 2} 32024:{'explore': 4}
+capac inherit 32021:- 32022:- 32023:- 32024:-
+capac none 32021:- 32022:- 32023:- 32024:-
+
+== Learning rate by generation (mean / SD across creatures, pooled over seeds) ==
+core_ social g0:0.0536/0.0228 g1:0.0495/0.0197 g2:0.0480/0.0153 g3:0.0488/0.0103 g4:0.0500/0.0087 g5:0.0487/0.0080 g6:0.0496/0.0069 g7:0.0507/0.0085 g8:0.0502/0.0089 g9:0.0500/0.0093 | slope of mean log lr +0.0062/gen (per lineage [0.01, -0.006, -0.004, 0.025]); gen9 range 0.032-0.074
+core_ inherit g0:0.0536/0.0228 g1:0.0533/0.0188 g2:0.0513/0.0143 g3:0.0508/0.0172 g4:0.0535/0.0160 g5:0.0530/0.0131 g6:0.0536/0.0141 g7:0.0546/0.0151 g8:0.0557/0.0152 g9:0.0561/0.0148 | slope of mean log lr +0.0116/gen (per lineage [0.049, 0.016, -0.027, 0.007]); gen9 range 0.030-0.085
+core_ none g0:0.0536/0.0228 g1:0.0495/0.0197 g2:0.0474/0.0158 g3:0.0495/0.0112 g4:0.0484/0.0095 g5:0.0471/0.0082 g6:0.0482/0.0090 g7:0.0488/0.0085 g8:0.0496/0.0074 g9:0.0487/0.0076 | slope of mean log lr +0.0031/gen (per lineage [0.005, -0.001, -0.002, 0.011]); gen9 range 0.033-0.070
+capac social g0:0.0536/0.0228 g1:0.0523/0.0214 g2:0.0532/0.0194 g3:0.0555/0.0201 g4:0.0541/0.0178 g5:0.0527/0.0148 g6:0.0551/0.0174 g7:0.0564/0.0181 g8:0.0547/0.0155 g9:0.0542/0.0162 | slope of mean log lr +0.0095/gen (per lineage [0.048, -0.008, -0.015, 0.013]); gen9 range 0.029-0.109
+capac inherit g0:0.0536/0.0228 g1:0.0497/0.0177 g2:0.0515/0.0109 g3:0.0499/0.0126 g4:0.0516/0.0112 g5:0.0501/0.0106 g6:0.0523/0.0120 g7:0.0527/0.0138 g8:0.0537/0.0147 g9:0.0542/0.0149 | slope of mean log lr +0.0083/gen (per lineage [0.035, 0.003, -0.041, 0.037]); gen9 range 0.025-0.084
+capac none g0:0.0536/0.0228 g1:0.0523/0.0214 g2:0.0492/0.0194 g3:0.0504/0.0197 g4:0.0499/0.0165 g5:0.0478/0.0136 g6:0.0490/0.0146 g7:0.0495/0.0137 g8:0.0503/0.0111 g9:0.0500/0.0129 | slope of mean log lr +0.0015/gen (per lineage [0.028, -0.024, 0.006, -0.005]); gen9 range 0.033-0.095
+overall lr range 0.0222-0.1145; creatures at clip bounds 0.01/0.20: 0
+newcomers whose two genetic parents are the same creature: 0 of 1728
+
+== Selection on the learning rate (genetic parents chosen by tokens earned + 1) ==
+core_ social kids-weighted genetic-parent lr minus group mean lr: +0.0000; corr(lr, genetic kids) r=+0.004; corr(lr, tokens received) r=+0.068
+core_ inherit kids-weighted genetic-parent lr minus group mean lr: +0.0007; corr(lr, genetic kids) r=+0.070; corr(lr, tokens received) r=+0.234
+core_ none kids-weighted genetic-parent lr minus group mean lr: -0.0000; corr(lr, genetic kids) r=-0.000; corr(lr, tokens received) r=+0.047
+capac social kids-weighted genetic-parent lr minus group mean lr: +0.0002; corr(lr, genetic kids) r=+0.015; corr(lr, tokens received) r=+0.009
+capac inherit kids-weighted genetic-parent lr minus group mean lr: +0.0005; corr(lr, genetic kids) r=+0.049; corr(lr, tokens received) r=+0.264
+capac none kids-weighted genetic-parent lr minus group mean lr: -0.0002; corr(lr, genetic kids) r=-0.022; corr(lr, tokens received) r=-0.086
+
+== Learning rate vs contribution to the group-mean shift on the non-seeded feature that moved most ==
+core_ social   feature explore (cell shift +0.58); r(lr, life contribution) -0.013 p 0.815, spearman +0.034; within-generation demeaned -0.029 p 0.6; r(lr, outcome-only contribution) +0.268, demeaned +0.299; mean signed contribution fast half +0.0082 vs slow half +0.0062; n=320
+core_ inherit  feature look (cell shift +0.23); r(lr, life contribution) -0.108 p 0.0534, spearman -0.125; within-generation demeaned -0.117 p 0.0358; r(lr, outcome-only contribution) -0.213, demeaned -0.096; mean signed contribution fast half -0.0008 vs slow half +0.0015; n=320
+core_ none     feature near_peer (cell shift -0.02); r(lr, life contribution) -0.067 p 0.229, spearman -0.010; within-generation demeaned +0.007 p 0.897; r(lr, outcome-only contribution) -0.267, demeaned -0.293; mean signed contribution fast half -0.0036 vs slow half -0.0037; n=320
+capac social   feature explore (cell shift +0.77); r(lr, life contribution) +0.208 p 0.000179, spearman +0.231; within-generation demeaned +0.020 p 0.716; r(lr, outcome-only contribution) +0.494, demeaned +0.328; mean signed contribution fast half +0.0119 vs slow half +0.0083; n=320
+capac inherit  feature look (cell shift +0.22); r(lr, life contribution) -0.077 p 0.169, spearman -0.081; within-generation demeaned -0.040 p 0.471; r(lr, outcome-only contribution) -0.194, demeaned -0.182; mean signed contribution fast half -0.0056 vs slow half -0.0005; n=320
+capac none     feature look (cell shift +0.02); r(lr, life contribution) -0.090 p 0.107, spearman -0.067; within-generation demeaned -0.029 p 0.61; r(lr, outcome-only contribution) -0.424, demeaned -0.367; mean signed contribution fast half -0.0048 vs slow half -0.0040; n=320
+
+== Are social-copying models faster learners? ==
+core_ social: top-2 earners mean lr 0.0493 (n 72) vs others 0.0501 (n 216); diff -0.0008; per-lineage diffs [-0.0014, -0.0008, -0.0026, 0.0016]; Mann-Whitney p 0.654 (creatures not independent); within-group lr percentile top-2 0.564 vs others 0.562; copied-count-weighted mean lr 0.0494 vs all 0.0499; corr(lr, times copied) -0.018
+capac social: top-2 earners mean lr 0.0537 (n 72) vs others 0.0543 (n 216); diff -0.0007; per-lineage diffs [0.0027, -0.0045, 0.0007, -0.0016]; Mann-Whitney p 0.713 (creatures not independent); within-group lr percentile top-2 0.566 vs others 0.561; copied-count-weighted mean lr 0.0544 vs all 0.0542; corr(lr, times copied) +0.006
+core_ inherit: offspring-count-weighted mean lr of rule/brain parents 0.0544 vs all 0.0533; corr(lr, offspring) +0.074
+capac inherit: offspring-count-weighted mean lr of rule/brain parents 0.0532 vs all 0.0517; corr(lr, offspring) +0.105

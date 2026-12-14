@@ -1,8 +1,9 @@
 # Test 32 PLAN - DRAFT (not locked, not hashed)
 
 DRAFT written Dec 14, 2026, after pilot 1 (pilot/, seeds 32001-32004); updated the same day after outcome learning
-was added (approved by James) and pilot 2 (pilot2/, seeds 32011-32014). NOT pre-registered yet: the SHA-256 will be
-recorded in DESIGN.md only after James approves. The outcome-learning rate (0.02 now) is still open; see DESIGN.md.
+was added (approved by James), after pilot 2 (pilot2/, seeds 32011-32014), and after James decided the learning rate
+is per-creature and heritable (pilot 3, seeds 32021-32024). NOT pre-registered yet: the SHA-256 will be recorded in
+DESIGN.md only after James approves.
 
 ## Question
 Across generations in a shared leisure world, does social copying of successful peers (culture) produce a different
@@ -15,7 +16,13 @@ trajectory of group outcomes and norms than inheritance from parents (genes)? An
 - Seeded norm: respect, kindness, cooperation at weight 1.0; five non-seeded features start at 0.
 - Outcome learning: 20 steps after giving a token, the giver scores 0.5 x receiver battery change (death = -1) +
   0.5 x group mean battery change (dead = 0), compares with its running baseline, and updates every active feature
-  (seeded and non-seeded): w_k += 0.02 x advantage x f_k, clipped to [-3, 3].
+  (seeded and non-seeded): w_k += lr x advantage x f_k, clipped to [-3, 3], where lr is the creature's own rate.
+- Learning rate (declared primary design; James's decision, motivated by the fixed-rate pilots 2 and sensitivity):
+  per-creature and heritable. Generation 0: log-uniform between 0.02 and 0.10. Offspring: two genetic parents; child
+  log-rate = uniform between the two parents' log-rates + Gaussian mutation SD 0.10 (log space), clipped to
+  [0.01, 0.20]. Genetic parents are chosen proportional to tokens earned + 1 in every condition: inherit uses the
+  rule/brain parent as parent 1; social and none (no parent for rule/brain) draw both separately; parent 2 is
+  distinct from parent 1 if possible. Rule/brain transmission per condition unchanged.
 - Learned rules: social copying passes the model's learned end-of-life rule; inheritance passes the parent's birth
   rule plus mutation; none resets to the seeded rule.
 - Transmission: social (copy top-2 token earners; token rule fully, brain w = B_1 + 0.75 x (model w - B_1); copying
@@ -54,6 +61,11 @@ seed 32). Holm correction across the 3 confirmatory tests H1-H3.
 - social vs none and inherit vs none, descriptive.
 - Unseeded norms: count of lineages with at least one, per cell, with Wilson 95% CIs; Fisher exact tests descriptive
   (social vs inherit, social vs none). Also the generation-by-generation group-mean weight of each feature.
+- Learning rate vs norm leadership: per cell, correlate each creature's learning rate with its contribution to the
+  group-mean shift on the non-seeded feature that moved most (contribution = (end-of-life - start-of-life weight)/8,
+  signed in the direction of the shift; also outcome-learning-only). Compare learning rates of social-copying models
+  (top-2 token earners) with other creatures. Report mean and SD of learning rate by generation and whether faster or
+  slower learning is selected. Descriptive only.
 - Survival and battery deaths per cell and generation; LOOK share and builds + deposits by generation.
 - Transmission check: newborn-to-source similarity.
 

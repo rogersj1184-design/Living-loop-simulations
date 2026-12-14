@@ -3,7 +3,8 @@
 Credits: James Earl Rogers IV (author, idea); Nori (AI research partner), design, implementation, pilot; Gem, design reviewer.
 
 **Status.** Design + pilot 1 done (Dec 14, 2026). Outcome learning of token rules added the same day (approved by
-James) and checked in pilot 2. PLAN.md is a DRAFT: not hashed, not locked. The confirmatory run has NOT been done and
+James) and checked in pilot 2. Later the same day James decided the learning rate should be per-creature and
+heritable (pilot 3). PLAN.md is a DRAFT: not hashed, not locked. The confirmatory run has NOT been done and
 waits for James's approval.
 
 ## Why
@@ -196,6 +197,91 @@ Run after seeing pilot 2, so exploratory only. File: pilot2/sensitivity/sensitiv
 - Caveat on interpretation: the outcome is battery-based. A feature can gain weight because it happens to occur
   when battery is rising, not because rewarding it helps the group. The explore weight rising while
   capacity_control social groups lose battery shows the rule change and the group outcome can move apart.
+
+## Per-creature, heritable learning rate (declared primary design; James's decision, Dec 14, 2026)
+Why: the fixed-rate pilots motivated this. At a fixed 0.02 (pilot 2) no unseeded norm met the criterion; in the
+exploratory fixed-rate runs at 0.05 and 0.10, explore norms appeared under social copying. Instead of picking one
+fixed rate after seeing those results, James chose to let creatures differ: "we don't all learn at the same speed".
+He then decided the rate is heritable (genetic), and that it uses two parents.
+
+- **Generation 0.** Each creature draws its own token-rule learning rate, log-uniform between 0.02 and 0.10.
+- **Offspring.** Two genetic parents. The child log-rate = a uniform random value between the two parents'
+  log-rates, plus Gaussian mutation with SD 0.10 in log space, clipped to [0.01, 0.20].
+- **How the two genetic parents are chosen** (same rule in all conditions; selection proportional to tokens
+  earned + 1, the inherit rule):
+  - inherit: parent 1 is the rule/brain parent already drawn for that offspring; parent 2 is drawn by the same rule,
+    distinct from parent 1 if possible.
+  - social: the cultural model is not a genetic parent. Both genetic parents are drawn separately, proportional to
+    tokens + 1, the second distinct from the first if possible.
+  - none: newcomers have no parent for rule or brain. They still get two genetic parents for the learning rate,
+    drawn the same way as in social, so the rate is heritable here too.
+  - Rule/brain transmission per condition is unchanged.
+- Random draws use their own seeded RNG streams, so runs are reproducible and the world's other random draws are
+  unchanged.
+- Logged per creature: learning rate, tokens given and received, start-of-life and end-of-life token rule, change
+  over life, change from outcome learning only, cultural model / rule parent, genetic parents, times copied or
+  parented, number of genetic offspring.
+- Unchanged: alpha 0.75, +0.05 token reward, no social action bonus, learned end-of-life rule copied socially,
+  birth rule passed by inheritance.
+
+**Planned secondary analysis: learning rate vs norm leadership** (descriptive, not in the Holm family).
+- For each cell, take the non-seeded feature with the largest absolute change in the cell-mean group weight from
+  generation 0 to generation 9. Each creature's contribution to the group-mean shift = (its end-of-life weight -
+  its start-of-life weight) / 8 on that feature, signed in the direction the cell moved. Correlate with its learning
+  rate (Pearson and Spearman; also within-generation demeaned). Also report the outcome-learning-only contribution.
+- Social-copying models: compare the learning rate of the top-2 token earners (generations 0-8) with the other
+  creatures, and the copied-count-weighted mean rate.
+- Selection: mean and SD of the learning rate by generation per cell, slope of the mean log rate, and the
+  offspring-weighted mean rate of genetic parents vs the group mean.
+
+## Pilot 3 with per-creature heritable learning rates (seeds 32021-32024, 4 lineages per cell, 10 generations, 54.0 s wall)
+Full output: pilot3/pilot3_summary.txt and pilot3/pilot3_lr_analysis.txt.
+
+| cell | survival | tokens/gen | score gen 0 -> gen 9 | ratchet slope | unseeded norms |
+|---|---|---|---|---|---|
+| c+3 social | 320/320 | 1831 | 0.832 -> 0.815 | -0.0015 | explore 3/4 |
+| c+3 inherit | 320/320 | 1465 | 0.832 -> 0.834 | +0.0001 | 0/4 |
+| c+3 none | 320/320 | 1482 | 0.832 -> 0.830 | -0.0001 | 0/4 |
+| cap social | 320/320 | 1876 | 0.917 -> 0.789 | -0.0146 | explore 3/4 |
+| cap inherit | 318/320 | 1382 | 0.917 -> 0.864 | -0.0041 | 0/4 |
+| cap none | 320/320 | 1313 | 0.917 -> 0.923 | +0.0006 | 0/4 |
+
+Group-mean token weights, generation 0 -> 3 -> 6 -> 9 (mean over 4 seeds):
+
+| cell | respect | kindness | cooperation | near_peer | explore | rest | look | reciprocity |
+|---|---|---|---|---|---|---|---|---|
+| c+3 social | 0.98, 0.94, 0.90, 0.93 | 1.00, 1.00, 1.00, 0.93 | 1.06, 1.22, 1.35, 1.46 | +0.03, +0.05, +0.16, +0.24 | +0.04, +0.22, +0.41, +0.62 | -0.02, -0.05, +0.00, +0.01 | +0.00, -0.03, -0.07, -0.07 | +0.03, +0.14, +0.34, +0.37 |
+| c+3 inherit | 0.98, 1.03, 1.06, 1.17 | 1.00, 1.02, 1.01, 1.13 | 1.06, 1.04, 1.05, 1.06 | +0.03, -0.06, -0.03, -0.12 | +0.04, +0.12, +0.12, +0.21 | -0.02, -0.03, -0.01, -0.08 | +0.00, +0.03, +0.14, +0.24 | +0.03, +0.02, +0.01, +0.00 |
+| c+3 none | 0.98, 0.98, 0.99, 1.01 | 1.00, 1.01, 0.98, 0.99 | 1.06, 1.05, 1.03, 1.03 | +0.03, +0.04, +0.03, +0.01 | +0.04, +0.04, +0.05, +0.05 | -0.02, -0.01, +0.00, +0.00 | +0.00, -0.01, +0.01, +0.01 | +0.03, +0.03, +0.03, +0.02 |
+| cap social | 1.01, 0.98, 0.94, 0.97 | 1.00, 1.00, 0.95, 0.84 | 1.06, 1.25, 1.45, 1.61 | +0.01, +0.02, +0.15, +0.23 | +0.06, +0.29, +0.57, +0.83 | -0.01, -0.06, +0.00, +0.05 | -0.04, -0.10, -0.17, -0.20 | +0.01, +0.08, +0.22, +0.29 |
+| cap inherit | 1.01, 1.06, 1.14, 1.15 | 1.00, 1.04, 1.02, 1.05 | 1.06, 1.03, 1.01, 0.99 | +0.01, -0.06, -0.09, -0.11 | +0.06, +0.11, +0.19, +0.25 | -0.01, -0.04, -0.01, -0.03 | -0.04, +0.00, +0.06, +0.18 | +0.01, -0.03, +0.07, +0.13 |
+| cap none | 1.01, 1.00, 1.01, 1.02 | 1.00, 1.01, 0.98, 1.00 | 1.06, 1.05, 1.03, 1.04 | +0.01, -0.01, +0.02, +0.01 | +0.06, +0.06, +0.05, +0.05 | -0.01, +0.00, -0.01, -0.00 | -0.04, -0.04, -0.04, -0.02 | +0.01, +0.00, -0.01, +0.00 |
+
+Findings:
+- **Nothing collapsed.** 1,918 of 1,920 creature-lives survived; the 2 battery deaths are in capacity_control inherit.
+- **Unseeded norms under social copying.** Explore met the pre-defined criterion in 3/4 c+3 social lineages and
+  3/4 capacity_control social lineages, and in 0/4 lineages of every inherit and none cell. In the one
+  capacity_control social lineage that did not meet it (32023), explore stayed above 0.5 for only 2 generations.
+- **The capacity_control social decline persists and is a little larger.** Group score 0.917 -> 0.789, slope
+  -0.0146 (pilot 2: -0.0120); LOOK share 0.43 -> 0.02. Survival stays 320/320.
+- **Learning rates.** Mean rate by generation stays near 0.05 in every cell (gen 0 mean 0.0536; gen 9 means
+  0.0487-0.0561). The spread shrinks, as expected when children average two parents: SD 0.0228 at gen 0, and
+  0.0076-0.0162 at gen 9. Slopes of mean log rate per generation: c+3 social +0.0062, c+3 inherit +0.0116,
+  c+3 none +0.0031, cap social +0.0095, cap inherit +0.0083, cap none +0.0015; lineages disagree in sign, so there
+  is no clear selection for faster or slower learning. Rates stayed within 0.0222-0.1145; none reached the clip
+  bounds. Offspring-weighted genetic-parent rate minus group mean was between -0.0002 and +0.0007.
+- **Fast learners and norm leadership.** On the outcome-learning part of each creature's change, faster learners
+  contributed more to the explore shift under social copying: r = +0.268 (c+3 social) and +0.494 (cap social).
+  For the whole life change (including conformity and noise) the correlation was -0.013 (c+3 social) and +0.208
+  (cap social; within-generation demeaned +0.020). Inherit and none cells: whole-life correlations -0.108 to -0.067,
+  on features that barely moved. So faster learners push the norm through their own outcome learning, but
+  conformity spreads changes across the group, which blurs the link at the whole-life level.
+- **Social-copying models are not faster learners.** Top-2 token earners vs others: mean rate 0.0493 vs 0.0501
+  (c+3 social) and 0.0537 vs 0.0543 (cap social). Copied-count-weighted mean rate 0.0494 vs 0.0499 overall (c+3)
+  and 0.0544 vs 0.0542 (cap).
+- Caveats: 4 lineages per cell; creatures within a lineage and generation are not independent, so pooled
+  correlations and p-values are descriptive. Different seeds from pilots 1-2, so differences from pilot 2 mix the
+  design change with seed variation.
 
 ## Runtime
 About 0.22 s wall per lineage-generation on the pool (8 cores). One lineage of 10 generations: about 2.2 s wall.
