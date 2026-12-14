@@ -1,0 +1,206 @@
+Test 31 - the leisure world: confirmatory analysis
+PLAN.md SHA-256 verified: 50b4fe9c6650e7b64fa2ae5ca1d176b955491a21c847d517de88cb90af4c9321
+Trials: 1440 (60 seeds 20000-20059 x 3 conditions x 4 levels x 2 modes)
+
+====================================================================================================
+PRE-REGISTERED CONFIRMATORY FAMILY (PLAN.md)
+====================================================================================================
+1. external: condition x abundance interaction on leisure_index  [PRIMARY H1]
+     estimate = -0.0407, permutation p = <.0001, Holm p = 0.0004
+2. curiosity: condition x abundance interaction on leisure_index
+     estimate = -0.0384, permutation p = <.0001, Holm p = 0.0004
+3. external: c+3 vs capacity_control on leisure_index at A3 (paired)
+     estimate = -0.1208, permutation p = <.0001, Holm p = 0.0004
+4. curiosity: c+3 vs capacity_control on leisure_index at A3 (paired)
+     estimate = -0.0850, permutation p = <.0001, Holm p = 0.0004
+
+H1 (gap grows with abundance, external mode) supported: NO
+
+leisure_index means and per-level gaps (c+3 - cap), paired bootstrap 95% CI (secondary per PLAN)
+mode       level    core     cap     c+3  gap c+3-cap             95% CI  gap c+3-core
+external   A0      0.274   0.475   0.485       +0.010 [-0.020, +0.042]        +0.211
+external   A1      0.296   0.565   0.485       -0.080 [-0.101, -0.059]        +0.189
+external   A2      0.266   0.591   0.497       -0.094 [-0.120, -0.067]        +0.231
+external   A3      0.256   0.629   0.508       -0.121 [-0.145, -0.097]        +0.252
+curiosity  A0      0.269   0.451   0.483       +0.032 [-0.002, +0.066]        +0.214
+curiosity  A1      0.295   0.528   0.485       -0.044 [-0.063, -0.025]        +0.189
+curiosity  A2      0.275   0.573   0.496       -0.077 [-0.098, -0.056]        +0.221
+curiosity  A3      0.259   0.597   0.512       -0.085 [-0.111, -0.059]        +0.253
+
+Decision rules:
+  min cell SD of leisure_index (c+3, cap) = 0.023 (uninformative if < 0.01)
+  No survival rule triggered.
+
+====================================================================================================
+SECONDARY (listed in PLAN; not in the Holm family)
+====================================================================================================
+(c) Survival and battery-death ('forgot to eat or recharge') counts per cell, out of 60; mean life steps
+mode       level condition         survived  battery deaths other deaths life steps
+external   A0    core_only               10              50            0        342
+external   A0    capacity_control        40              19            1        666
+external   A0    core_plus_three         50               9            1        716
+external   A1    core_only               46              14            0        720
+external   A1    capacity_control        60               0            0        800
+external   A1    core_plus_three         60               0            0        800
+external   A2    core_only               57               3            0        784
+external   A2    capacity_control        60               0            0        800
+external   A2    core_plus_three         60               0            0        800
+external   A3    core_only               60               0            0        800
+external   A3    capacity_control        60               0            0        800
+external   A3    core_plus_three         60               0            0        800
+curiosity  A0    core_only               10              50            0        352
+curiosity  A0    capacity_control        33              26            1        620
+curiosity  A0    core_plus_three         53               6            1        732
+curiosity  A1    core_only               47              13            0        717
+curiosity  A1    capacity_control        60               0            0        800
+curiosity  A1    core_plus_three         60               0            0        800
+curiosity  A2    core_only               60               0            0        800
+curiosity  A2    capacity_control        60               0            0        800
+curiosity  A2    core_plus_three         59               0            1        800
+curiosity  A3    core_only               60               0            0        800
+curiosity  A3    capacity_control        60               0            0        800
+curiosity  A3    core_plus_three         60               0            0        800
+
+Self-care as leisure rises: eat rate while hungry (battery<0.5), mean battery, share of steps not hungry, LOOK share
+mode       level condition         hungryEat  meanBat notHungry lookShare leisureSh actEntropy
+external   A0    core_only             0.084    0.612     0.729     0.008     0.009      0.800
+external   A0    capacity_control      0.251    0.825     0.912     0.346     0.364      0.880
+external   A0    core_plus_three       0.246    0.780     0.923     0.080     0.083      0.938
+external   A1    core_only             0.200    0.682     0.870     0.009     0.009      0.803
+external   A1    capacity_control      0.290    0.911     0.995     0.396     0.398      0.871
+external   A1    core_plus_three       0.325    0.847     0.993     0.050     0.050      0.909
+external   A2    core_only             0.233    0.691     0.889     0.009     0.009      0.793
+external   A2    capacity_control      0.159    0.927     0.999     0.412     0.412      0.859
+external   A2    core_plus_three       0.350    0.865     0.998     0.053     0.054      0.907
+external   A3    core_only             0.240    0.680     0.881     0.009     0.009      0.773
+external   A3    capacity_control      0.024    0.933     0.999     0.415     0.415      0.863
+external   A3    core_plus_three       0.289    0.872     0.999     0.052     0.052      0.904
+curiosity  A0    core_only             0.089    0.625     0.743     0.008     0.009      0.801
+curiosity  A0    capacity_control      0.372    0.800     0.890     0.214     0.229      0.820
+curiosity  A0    core_plus_three       0.244    0.776     0.920     0.055     0.057      0.926
+curiosity  A1    core_only             0.221    0.705     0.894     0.009     0.009      0.808
+curiosity  A1    capacity_control      0.393    0.905     0.989     0.255     0.257      0.797
+curiosity  A1    core_plus_three       0.357    0.852     0.993     0.037     0.037      0.896
+curiosity  A2    core_only             0.271    0.708     0.914     0.009     0.009      0.787
+curiosity  A2    capacity_control      0.281    0.927     0.996     0.277     0.278      0.815
+curiosity  A2    core_plus_three       0.343    0.872     0.998     0.041     0.041      0.896
+curiosity  A3    core_only             0.256    0.698     0.903     0.010     0.010      0.776
+curiosity  A3    capacity_control      0.230    0.932     0.996     0.279     0.280      0.821
+curiosity  A3    core_plus_three       0.241    0.880     0.999     0.040     0.040      0.896
+
+Leisure acts per life: pickups, builds, deposits, max cache stock, cache eats, discovered cache food
+mode       level condition          pickups  builds deposits maxStock cacheEat  discov
+external   A0    core_only             0.28    0.15     0.00     0.00     0.13    0.12
+external   A0    capacity_control      2.12    2.00     0.05     0.10     2.00    0.83
+external   A0    core_plus_three       1.02    0.93     0.00     0.00     0.92    0.58
+external   A1    core_only             1.37    0.75     0.00     0.00     0.70    0.55
+external   A1    capacity_control      4.50    4.05     0.45     0.75     4.35    0.97
+external   A1    core_plus_three       0.58    0.57     0.00     0.00     0.53    0.38
+external   A2    core_only             1.50    0.77     0.00     0.00     0.70    0.55
+external   A2    capacity_control      5.62    4.97     0.62     0.95     5.03    0.98
+external   A2    core_plus_three       1.00    1.00     0.00     0.00     0.83    0.60
+external   A3    core_only             1.88    0.70     0.00     0.00     0.57    0.43
+external   A3    capacity_control      6.65    5.72     0.88     1.23     5.90    1.00
+external   A3    core_plus_three       1.53    1.47     0.03     0.07     1.07    0.70
+curiosity  A0    core_only             0.40    0.13     0.00     0.00     0.13    0.13
+curiosity  A0    capacity_control      1.80    1.75     0.02     0.03     1.77    0.73
+curiosity  A0    core_plus_three       1.05    1.00     0.00     0.00     0.97    0.60
+curiosity  A1    core_only             1.15    0.67     0.00     0.00     0.62    0.45
+curiosity  A1    capacity_control      3.82    3.72     0.07     0.10     3.65    0.98
+curiosity  A1    core_plus_three       0.63    0.63     0.00     0.00     0.57    0.45
+curiosity  A2    core_only             1.77    0.88     0.02     0.03     0.77    0.50
+curiosity  A2    capacity_control      4.87    4.75     0.10     0.17     4.67    1.00
+curiosity  A2    core_plus_three       1.10    1.03     0.02     0.03     0.88    0.60
+curiosity  A3    core_only             1.78    0.63     0.03     0.07     0.57    0.42
+curiosity  A3    capacity_control      5.60    5.35     0.17     0.28     5.15    0.98
+curiosity  A3    core_plus_three       1.67    1.65     0.00     0.00     1.27    0.72
+
+(a) LOOK-adjusted building: (builds + deposits) / LOOK count  [PLAN secondary]
+mode       level     core      cap      c+3   c+3-cap p(paired)  c+3-core     looks core/cap/c+3
+external   A0      0.0295   0.0081   0.0145   +0.0068    0.0016   -0.0149     3.1/248.4/ 62.3
+external   A1      0.1129   0.0142   0.0133   -0.0009    0.7460   -0.0996     6.3/316.6/ 39.9
+external   A2      0.1101   0.0169   0.0230   +0.0061    0.0680   -0.0871     7.1/329.4/ 42.8
+external   A3      0.0827   0.0198   0.0380   +0.0182    <.0001   -0.0447     7.5/332.0/ 41.4
+curiosity  A0      0.0390   0.0116   0.0220   +0.0101    0.0035   -0.0170     2.7/144.7/ 43.7
+curiosity  A1      0.0963   0.0194   0.0294   +0.0100    0.0716   -0.0669     6.7/203.7/ 29.8
+curiosity  A2      0.1160   0.0225   0.0324   +0.0099    0.0179   -0.0836     7.4/221.6/ 32.8
+curiosity  A3      0.0816   0.0259   0.0631   +0.0372    <.0001   -0.0185     7.7/223.3/ 31.9
+
+====================================================================================================
+EXPLORATORY (not in PLAN)
+====================================================================================================
+(a) Building per non-LOOK action: (builds + deposits) / non-LOOK actions
+mode       level     core      cap      c+3   c+3-cap p(paired)  c+3-core
+external   A0      0.0002   0.0045   0.0013   -0.0032    <.0001   +0.0011
+external   A1      0.0010   0.0094   0.0008   -0.0086    <.0001   -0.0002
+external   A2      0.0010   0.0120   0.0013   -0.0106    <.0001   +0.0004
+external   A3      0.0009   0.0142   0.0020   -0.0122    <.0001   +0.0011
+curiosity  A0      0.0002   0.0031   0.0013   -0.0018    <.0001   +0.0011
+curiosity  A1      0.0009   0.0063   0.0008   -0.0055    <.0001   -0.0001
+curiosity  A2      0.0011   0.0083   0.0014   -0.0070    <.0001   +0.0002
+curiosity  A3      0.0008   0.0095   0.0022   -0.0073    <.0001   +0.0013
+
+(b) Leisure-index components on their own. Means per cell; paired gaps with sign-flip p (uncorrected, exploratory);
+    Hedges g for c+3 vs cap. Component 'builds' = builds + deposits (the index part); cache_eat_battery_gain = 0.10 x cache eats.
+
+-- action_variety
+mode       level     core      cap      c+3 |  c+3-cap       p      g | c+3-core       p
+external   A0       0.737    0.770    0.870 |   +0.100  <.0001  +1.22 |   +0.133  <.0001
+external   A1       0.716    0.770    0.872 |   +0.102  <.0001  +5.02 |   +0.156  <.0001
+external   A2       0.690    0.760    0.873 |   +0.113  <.0001  +4.58 |   +0.183  <.0001
+external   A3       0.665    0.766    0.872 |   +0.106  <.0001  +4.65 |   +0.207  <.0001
+curiosity  A0       0.743    0.727    0.861 |   +0.134  <.0001  +1.65 |   +0.119  <.0001
+curiosity  A1       0.721    0.731    0.863 |   +0.132  <.0001  +5.92 |   +0.142  <.0001
+curiosity  A2       0.687    0.750    0.862 |   +0.112  <.0001  +5.85 |   +0.175  <.0001
+curiosity  A3       0.672    0.757    0.866 |   +0.109  <.0001  +5.44 |   +0.194  <.0001
+
+-- coverage
+mode       level     core      cap      c+3 |  c+3-cap       p      g | c+3-core       p
+external   A0       0.336    0.848    0.953 |   +0.104  0.0055  +0.57 |   +0.617  <.0001
+external   A1       0.375    0.937    1.000 |   +0.063  <.0001  +0.97 |   +0.625  <.0001
+external   A2       0.281    0.941    1.000 |   +0.059  <.0001  +1.20 |   +0.719  <.0001
+external   A3       0.281    0.969    1.000 |   +0.032  <.0001  +1.12 |   +0.719  <.0001
+curiosity  A0       0.310    0.836    0.947 |   +0.111  0.0042  +0.59 |   +0.637  <.0001
+curiosity  A1       0.372    0.918    1.000 |   +0.082  <.0001  +0.89 |   +0.628  <.0001
+curiosity  A2       0.309    0.945    1.000 |   +0.055  <.0001  +1.22 |   +0.691  <.0001
+curiosity  A3       0.286    0.964    1.000 |   +0.036  <.0001  +0.83 |   +0.714  <.0001
+
+-- builds_plus_deposits
+mode       level     core      cap      c+3 |  c+3-cap       p      g | c+3-core       p
+external   A0       0.150    2.050    0.933 |   -1.117  <.0001  -0.91 |   +0.783  <.0001
+external   A1       0.750    4.500    0.567 |   -3.933  <.0001  -2.29 |   -0.183  0.2971
+external   A2       0.767    5.583    1.000 |   -4.583  <.0001  -2.19 |   +0.233  0.1209
+external   A3       0.700    6.600    1.500 |   -5.100  <.0001  -2.19 |   +0.800  0.0002
+curiosity  A0       0.133    1.767    1.000 |   -0.767  0.0028  -0.60 |   +0.867  <.0001
+curiosity  A1       0.667    3.783    0.633 |   -3.150  <.0001  -2.25 |   -0.033  0.8892
+curiosity  A2       0.900    4.850    1.050 |   -3.800  <.0001  -2.14 |   +0.150  0.4794
+curiosity  A3       0.667    5.517    1.650 |   -3.867  <.0001  -1.69 |   +0.983  <.0001
+
+-- cache_eats
+mode       level     core      cap      c+3 |  c+3-cap       p      g | c+3-core       p
+external   A0       0.133    2.000    0.917 |   -1.083  <.0001  -0.87 |   +0.783  <.0001
+external   A1       0.700    4.350    0.533 |   -3.817  <.0001  -2.23 |   -0.167  0.3360
+external   A2       0.700    5.033    0.833 |   -4.200  <.0001  -2.16 |   +0.133  0.3917
+external   A3       0.567    5.900    1.067 |   -4.833  <.0001  -2.34 |   +0.500  0.0024
+curiosity  A0       0.133    1.767    0.967 |   -0.800  0.0021  -0.63 |   +0.833  <.0001
+curiosity  A1       0.617    3.650    0.567 |   -3.083  <.0001  -2.25 |   -0.050  0.7816
+curiosity  A2       0.767    4.667    0.883 |   -3.783  <.0001  -2.16 |   +0.117  0.5371
+curiosity  A3       0.567    5.150    1.267 |   -3.883  <.0001  -1.72 |   +0.700  0.0002
+
+-- cache_eat_battery_gain
+mode       level     core      cap      c+3 |  c+3-cap       p      g | c+3-core       p
+external   A0       0.013    0.200    0.092 |   -0.108  <.0001  -0.87 |   +0.078  <.0001
+external   A1       0.070    0.435    0.053 |   -0.382  <.0001  -2.23 |   -0.017  0.3360
+external   A2       0.070    0.503    0.083 |   -0.420  <.0001  -2.16 |   +0.013  0.3917
+external   A3       0.057    0.590    0.107 |   -0.483  <.0001  -2.34 |   +0.050  0.0024
+curiosity  A0       0.013    0.177    0.097 |   -0.080  0.0021  -0.63 |   +0.083  <.0001
+curiosity  A1       0.062    0.365    0.057 |   -0.308  <.0001  -2.25 |   -0.005  0.7816
+curiosity  A2       0.077    0.467    0.088 |   -0.378  <.0001  -2.16 |   +0.012  0.5371
+curiosity  A3       0.057    0.515    0.127 |   -0.388  <.0001  -1.72 |   +0.070  0.0002
+
+Exploratory: condition x abundance interaction on each component (c+3 vs cap), same permutation method as H1
+  action_variety           external: slope +0.0030, p 0.7036 | curiosity: slope -0.0096, p 0.2639
+  coverage                 external: slope -0.0222, p 0.0715 | curiosity: slope -0.0254, p 0.0395
+  builds_plus_deposits     external: slope -1.2600, p 0.0005 | curiosity: slope -0.9950, p 0.0005
+  cache_eats               external: slope -1.1633, p 0.0005 | curiosity: slope -0.9950, p 0.0005
+  cache_eat_battery_gain   external: slope -0.1163, p 0.0005 | curiosity: slope -0.0995, p 0.0005
