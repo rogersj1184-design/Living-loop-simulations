@@ -2,7 +2,8 @@
 
 Credits: James Earl Rogers IV (author, idea); Nori (AI research partner), design, implementation, pilot.
 
-**Status.** Draft design, exploratory pilot 1 and pilot 2 (Dec 14, 2026). Nothing is hashed or locked. No PLAN.md yet.
+**Status.** Draft design, exploratory pilots 1, 2 and 3 (Dec 14, 2026). Nothing is hashed or locked. No PLAN.md yet.
+The sections below describe the current rules (pilot 3). Changes from earlier pilots are marked.
 James's idea (Dec 14, 2026): give creatures the ability and resources to manipulate their surroundings, never teach
 or reward any specific use, and see whether they discover tool use or building on their own. Additions from James the
 same day: a childhood phase, copy-then-refine imitation, a heritable tinkering trait, and tinkering that is socially
@@ -16,11 +17,17 @@ tinkering change whether discoveries happen, spread and persist?
 ## World
 - Shared 12x12 grid (10x10 interior), 8 offspring per generation, 400 life steps per generation. core_plus_three
   brains (brain B, TDLinear) started from B_1, built on the Test 30b/31 code copied unchanged into code/.
-- Ordinary food: 10 permanent food tiles (as in the base world). Uncracked nuts: 8, shown as hazard-like tiles and
-  inedible. 6 rocks, 14 sticks, 12 slope tiles, 2 heat and 2 cold tiles.
-- Wind (pilot 2): the last 16 steps of every 50 are wind (cold season); each wind step costs 0.03 battery unless
-  sheltered, and an unsheltered creature's temperature drifts toward 0 during wind. Pilot 1 used 8 wind steps, 0.015
-  battery, no cold.
+- Ordinary food: 10 permanent food tiles (as in the base world). Uncracked nuts: 24 (pilot 3; pilots 1-2: 8), shown
+  as hazard-like tiles and inedible. 6 rocks, 24 sticks (pilot 3; pilots 1-2: 14), 12 slope tiles, 2 heat and 2 cold
+  tiles.
+- Wind: the last 16 steps of every 50 are wind; each wind step costs 0.03 battery unless sheltered. Pilot 1 used
+  8 wind steps and 0.015 battery.
+- Cold snaps (pilot 3): every wind period is a cold snap. During a snap, an unsheltered creature loses 0.008
+  temperature per wind step and its temperature drifts toward 0 (drift rate 0.08 per step); temperature at or below
+  0.05 is death. Sheltered creatures are protected from both. (Pilot 2 had the drift but no temperature loss per step.)
+- Lean seasons (pilot 3): the last 25 steps of every 100 are lean (4 lean phases per life, 25% of steps). In a lean
+  phase every ordinary food tile is still edible but gives only +0.02 battery (rich phase +0.34), and uncracked nuts
+  regrow faster (every 10 steps instead of 40), up to 24. Lean food tiles look the same as rich ones.
 - Contents reset each generation.
 
 ## Primitives only (no action is labelled as tool use)
@@ -30,13 +37,15 @@ The 7 existing actions get physical meanings:
 - **Move = walk or push.** Into an empty tile: walk (creatures may stand on objects). Into a tile with a rock, stick
   or nut: push it one tile onward if that tile is free, and step into its place. If the object cannot be pushed
   (pilot 2), the creature steps onto it and stands on it instead of being blocked (pilot 1: blocked).
-- **EAT** eats food on the current tile, including a cracked nut (+0.68 battery in pilot 2, twice the +0.34 of ordinary food; pilot 1 used +0.40).
+- **EAT** eats food on the current tile, including a cracked nut (+0.68 battery; pilot 2 onward, twice the +0.34 of ordinary food in rich phases and 34 times
+  the +0.02 of ordinary food in lean phases; pilot 1 used +0.40).
 - **REST** rests.
 - Carry limit 1.
 
 ## Hidden combination physics (never shown as rules)
 1. **Rock + nut.** A rock dropped on or pushed onto an uncracked nut cracks it into food.
-2. **Stick pile.** A tile with 3 or more sticks is a windbreak: creatures on or next to it lose no battery in wind.
+2. **Stick pile.** A tile with 3 or more sticks is a windbreak: creatures within 4 tiles (Manhattan distance) of it
+   lose no battery and no temperature in wind and cold snaps (pilot 3; pilots 1-2: on or next to it, distance 1).
 3. **Nut on sticks (my choice, logged here).** An uncracked nut dropped on or pushed onto a tile with 2 or more
    sticks cracks open the same way as with a rock.
 
@@ -97,6 +106,12 @@ The 7 existing actions get physical meanings:
 - Pilot 2 discovery definition: a creature is a discoverer only if it makes >= 3 cracks in its life, or reproduces
   the same 3-action sequence ending in a crack at least twice. Creatures with 1-2 cracks that do not repeat a
   sequence are reported separately as accidental crackers.
+- Strict discoverer (pilot 3): a creature that makes >= 5 cracks in its life.
+- Lean vs rich food (pilot 3): share of food value from cracked nuts during lean phases and during rich phases.
+- Reproduction (pilot 3): offspring slots = number of times a creature is drawn as a genetic parent of the next
+  generation; tinkerers (baseline above the lineage-generation median) vs non-tinkerers.
+- Shelter control (pilot 3): the same seeds rerun with stick piles giving no shelter, to test whether shelter
+  raises survival.
 - Neutral-trait control (pilot 2): an inert heritable trait with the same Gen 0 draw, two-parent inheritance,
   mutation and clipping as tinkering, which affects nothing. Trait changes are compared with it.
 - Share of food eaten that came from cracked nuts.
@@ -280,3 +295,112 @@ Findings:
 - Windbreaks: consider a direct need (for example shelter required to survive the cold season) or drop piles from
   the primary measures.
 - Keep the baseline-only tinkering inheritance and the neutral control.
+
+
+## Pilot 3: lean seasons and cold snaps (Dec 14, 2026, exploratory, not locked)
+Goal: make discovery matter to fitness. Pilot 2 left cracked nuts at about 1% of food and windbreaks almost unused,
+so neither cracking nor building was selected. Kept from pilot 2: stepping onto unpushable objects, baseline-only
+tinkering inheritance, the neutral control, the five conditions.
+
+### Interrupted start
+The first pilot 3 attempt was interrupted. It left modified code (lean seasons, cold-snap switch, shelter radius,
+per-phase food counters, parent ids) in a non-git working copy, plus tuning scripts and outputs in /workspace/t33-p2
+(tuning seeds 33151-33156). That work was reused: code copied into this repo, tuning files kept in pilot3/tuning/.
+Its tuning had found a lean setting where cracked nuts give 15-18% of food value in lean phases, but its cold
+settings barely killed by temperature, and its shelter comparison (creatures sheltered more vs less) was confounded:
+creatures that die early have fewer chances to be sheltered.
+
+### Tuning (fresh seeds 33161-33168, not 33001-33004 or 33101+)
+- Lean seasons: kept the interrupted attempt's setting (all 10 ordinary food tiles edible but worth +0.02 in lean
+  phases, 24 nuts, lean = last 25 of every 100 steps). Lean cracked-nut share of food value 14-19% on tuning seeds.
+- Cold: shelter was tested causally by rerunning the same seeds with stick piles giving no shelter.
+  - With shelter radius 1-2, cold strong enough to matter killed most creatures (survival far below 75%), and mild
+    cold left little shelter benefit, because piles covered only about 10% of wind exposure.
+  - Extra battery drain in snaps (0.005-0.10 per unsheltered step) starved creatures: survival 0.00-0.54.
+  - Wider shelter radius let milder cold help sheltered creatures without wiping out the rest.
+- Chosen: every wind is a cold snap, 0.008 temperature per unsheltered wind step, shelter radius 4, 24 sticks.
+  Tuning seeds, full, 10 generations: survival 0.802 with shelter vs 0.669 without (radius 3, same cold: 0.777 vs
+  0.669). Radius 4 was chosen for the larger survival margin.
+- Defaults in code/t33_world.py reproduce the chosen setting (checked: pilot3/tuning/c7_defaults.out).
+
+### Exploratory pilot 3 (seeds 33201-33208, 8 lineages per condition, 15 generations, 151.4 s wall)
+Full output: pilot3/pilot3_summary.txt.
+
+| condition | share reaching step 400 | creature cracks/gen | creature piles/gen | cracked share of eats | cracked share of food value, lean | same, rich | any-crack share | discoverers / 960 | accidental-only crackers | strict (>=5 cracks) / 960 | windbreak use |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| full | 0.777 | 12.51 | 4.40 | 0.019 | 0.163 | 0.089 | 0.657 | 147 | 484 | 14 | 0.275 |
+| no_natural | 0.762 | 11.42 | 3.66 | 0.016 | 0.137 | 0.075 | 0.647 | 122 | 499 | 12 | 0.160 |
+| no_obs | 0.880 | 12.57 | 3.78 | 0.018 | 0.150 | 0.086 | 0.701 | 133 | 540 | 10 | 0.279 |
+| curiosity_0 | 0.775 | 13.33 | 4.38 | 0.021 | 0.163 | 0.099 | 0.702 | 164 | 510 | 19 | 0.262 |
+| no_childhood | 0.907 | 11.62 | 3.52 | 0.022 | 0.206 | 0.098 | 0.729 | 192 | 508 | 26 | 0.257 |
+
+Deaths in full: 746 survived, 206 battery, 8 temperature (of 960). Pilot 2 full: survival 0.886, discoverers 9,
+windbreak use 0.007.
+
+Shelter control (full, seeds 33201-33208, piles give no shelter): survival 0.676 (649 survived, 303 battery,
+8 temperature) vs 0.777 with shelter. Shelter raises survival by about 10 points; without it survival is below 75%.
+The difference is almost entirely battery deaths (206 vs 303); temperature deaths are 8 in both, so the
+shelter benefit comes from the wind battery cost that shelter blocks, not from cold itself.
+
+Discoverers appear in generation 0 in almost every lineage. Discoverer share of lives, gen 0-4 vs gen 10-14:
+full 0.159 vs 0.156; no_natural 0.134 vs 0.116; no_obs 0.150 vs 0.131; curiosity_0 0.191 vs 0.156;
+no_childhood 0.194 vs 0.206. Survival of discoverers is 0.97-0.99, of accidental-only crackers 0.81-0.95, of
+creatures that never cracked 0.57-0.78, so part of "discoverer" status reflects living long enough to crack often.
+
+Trait means gen 0 -> gen 14, and mean log change gen 1 -> gen 14 vs neutral control:
+| condition | neutral | tinkering baseline | curiosity | tinkering vs neutral | curiosity vs neutral |
+|---|---|---|---|---|---|
+| full | 0.124 -> 0.075 | 0.114 -> 0.098 | 0.052 -> 0.041 | -0.233 vs -0.291, above in 5/8 (p 0.64) | -0.420, above in 2/8 (p 0.31) |
+| no_natural | 0.124 -> 0.081 | 0.114 -> 0.089 | 0.052 -> 0.037 | -0.266 vs -0.270, above in 5/8 (p 0.84) | -0.540, above in 2/8 (p 0.20) |
+| no_obs | 0.124 -> 0.091 | 0.114 -> 0.087 | 0.052 -> 0.031 | -0.211 vs -0.087, above in 4/8 (p 0.64) | -0.506, above in 1/8 (p 0.078) |
+| curiosity_0 | 0.124 -> 0.066 | 0.114 -> 0.113 | 0 | -0.210 vs -0.406, above in 4/8 (p 0.64) | - |
+| no_childhood | 0.124 -> 0.087 | 0.114 -> 0.107 | 0.052 -> 0.034 | -0.138 vs -0.136, above in 5/8 (p 0.84) | -0.473, above in 3/8 (p 0.25) |
+
+Reproduction (offspring slots, generations 0-13): tinkerers vs non-tinkerers, per-lineage difference:
+full 1.975 vs 2.024 (-0.049, tinkerers higher in 3/8, p 0.48); no_natural -0.049 (4/8, p 0.77);
+no_obs +0.085 (5/8, p 0.26); curiosity_0 -0.013 (5/8, p 0.88); no_childhood -0.027 (3/8, p 0.80).
+Spearman tinkering vs offspring slots -0.01 to +0.03, all p > 0.4. Discoverers vs others: full 2.59 vs 1.89,
+no_natural 2.44 vs 1.94, curiosity_0 2.24 vs 1.95, no_obs 2.06 vs 1.99, no_childhood 2.00 vs 2.00; among survivors
+only, full 2.63 vs 2.39 and the other conditions about equal or reversed. Discoverers' mean tinkering baseline is
+not higher than other creatures' (full 0.096 vs 0.105 accidental-only vs 0.100 never cracked).
+
+Ratchet slopes per generation: cracked food per step -0.00002 to +0.00002; cracked share -0.0001 to +0.0001;
+windbreak use -0.0015 to +0.0053; lean cracked share -0.0020 to +0.0016; time to first creature crack -0.75 to
+-0.26 steps/gen. Tinkering vs ratchet of cracked share: Spearman -0.223 (mean) and -0.180 (max), n 40, p 0.17 and 0.27.
+
+Contagion: full 161 successful refinements, 279 contagion events; after the first refinement on average 2.87 of the
+other 7 offspring had tinkering raised, span 75.0 steps, mean end-of-life rise +0.0145. no_natural 2.72,
+curiosity_0 3.28, no_childhood 2.85; no_obs none.
+
+Findings:
+- **Lean seasons worked:** cracked nuts give 13.7-20.6% of food value in lean phases (target 10-20%), 7.5-9.9% in
+  rich phases.
+- **Shelter now matters:** windbreak use 0.16-0.28 (pilot 2: 0.003-0.008), and removing shelter lowers full survival
+  from 0.777 to 0.676. Full survival 0.777 meets the >= 75% target, but the margin is thin, and two full lineages
+  were at 0.67.
+- **Repeated crackers are much more common:** discoverers 122-192 of 960 lives (pilot 2: 4-9), in 8/8 lineages.
+  Most crackers are still accidental-only (484-540), and strict discoverers are 10-26 of 960. Discoverers show up
+  from generation 0 and do not become more common over generations.
+- **Conditions still differ little.** no_obs and no_childhood survive better; no_childhood has the most discoverers.
+- **Tinkering is still not selected:** it drifts down like the neutral control in every condition, and tinkerers do
+  not out-reproduce non-tinkerers. Curiosity still falls.
+- **No ratchet** in efficiency measures.
+- Discoverers have more offspring in full, but mostly because they survive more; discoverer status is tied to
+  tinkering baseline only weakly if at all.
+
+### Caveats (pilot 3)
+- Exploratory; 8 lineages per condition; tuning and pilot seeds differ.
+- Shelter radius 4 is wide: a pile protects a large part of the grid, so much of the shelter benefit may come from
+  being in the general area of a pile rather than building or seeking one. Creature piles rose to about 4 per
+  generation, but many piles are accidental.
+- Lean food is poorer, not scarcer; tiles look the same, so creatures get no lean cue other than lower gain.
+- Discoverer counts depend on lifespan (more steps, more chances to crack).
+
+## Before writing a PLAN (after pilot 3)
+- Not ready to lock. The world now makes cracking and shelter matter for survival, but there is still no selection
+  for tinkering, no growth in discovery across generations, and no ratchet.
+- Decide whether radius-4 shelter is acceptable, or whether shelter should protect a smaller area but be easier to
+  build or find.
+- Consider measuring discovery as a rate per step alive, to separate skill from lifespan.
+- Next design steps already planned (two-parent reproduction of the whole brain plus childhood, meaningless signals,
+  composable actions, combinable objects) may matter more than further pressure tuning.

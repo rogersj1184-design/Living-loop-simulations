@@ -29,7 +29,7 @@ GROUP = 8
 GEN_STEPS = 400
 
 # world contents (interior 10x10)
-N_FOOD, N_NUT, N_ROCK, N_STICK, N_HEAT, N_COLD, N_SLOPE = 10, 8, 6, 14, 2, 2, 12
+N_FOOD, N_NUT, N_ROCK, N_STICK, N_HEAT, N_COLD, N_SLOPE = 10, 8, 6, 24, 2, 2, 12   # pilot 3: 24 sticks (pilot 2: 14)
 FOOD_REGROW, NUT_REGROW = 20, 40
 NUT_LOOKS_LIKE_FOOD = False
 STEP_ONTO_BLOCKED = True   # pilot 2: see _physics_inner
@@ -40,9 +40,19 @@ STICKS_CRACK = 2
 
 # wind
 WIND_EVERY, WIND_LEN, WIND_DRAIN = 50, 16, 0.03   # pilot 2: longer, stronger wind
-WIND_COLD = 0.0
+WIND_COLD = 0.008          # pilot 3 tuned: temperature lost per unsheltered wind step (pilot 2: 0); applies in every wind
 COLD_SEASON = True         # pilot 2: during wind, unsheltered creatures drift toward COLD_TARGET
-COLD_TARGET = 0.0            # pilot 2: temperature lost per unsheltered wind step
+COLD_TARGET = 0.0
+# pilot 3: lean seasons and cold snaps
+LEAN = True                # pilot 3: lean seasons on (False reproduces pilot 2)
+LEAN_EVERY, LEAN_LEN = 100, 25     # pilot 3 tuned: last 25 of every 100 steps are lean
+LEAN_FOOD_TILES = 10       # pilot 3 tuned: all ordinary food tiles stay edible in lean phases...
+LEAN_FOOD_GAIN = 0.02      # pilot 3 tuned: ...but each gives only +0.02 (rich phase +0.34)
+LEAN_NUT_REGROW = 10       # uncracked nuts regrow faster
+N_NUT_P3 = 24              # pilot 3 tuned: uncracked nuts in the world (pilot 2: 8)
+COLD_SNAP_EVERY = 1        # pilot 3: every Nth wind period is a cold snap
+SHELTER_R = 4              # pilot 3 tuned: shelter radius (Manhattan) around a pile (pilot 2: 1)
+SNAP_DRAIN = 0.0           # extra battery lost per unsheltered wind step (cold snap)            # pilot 2: temperature lost per unsheltered wind step
 
 # natural events
 P_ROCK_SLIP = 0.02        # per rock on a slope per step
@@ -226,7 +236,7 @@ class World:
         food = set()
         for _ in range(N_FOOD):
             food.add(interior[i]); i += 1
-        for _ in range(N_NUT):
+        for _ in range(N_NUT_P3 if N_NUT_P3 else N_NUT):   # pilot 3: more nuts
             nuts.add(interior[i]); i += 1
         for _ in range(N_ROCK):
             objs[interior[i]] = ["rock"]; i += 1
@@ -269,7 +279,8 @@ class World:
         for (x, y) in self.cracked:
             v[y, x] = FOOD
         for (x, y) in self.food:
-            v[y, x] = FOOD
+            if not (self.lean_now and (x, y) in self.lean_hidden):
+                v[y, x] = FOOD
         return v
 
     # ------------------------------------------------------------- creatures
@@ -322,6 +333,7 @@ class World:
             if self.cfg["curiosity"]:
                 c.curiosity = inherit_curiosity(self.seed, gen, i, [p1, p2])
             c.parent_cid = p1.cid
+            c.parent2_cid = p2.cid
             c.tinker = inherit_tinker(self.seed, gen, i, [p1, p2])
             c.tinker_base = c.tinker
             c.neutral = inherit_neutral(self.seed, gen, i, [p1, p2])
@@ -386,6 +398,9 @@ class World:
     def run_generation(self, gen):
         rng = np.random.default_rng([self.seed, gen, 123])
         self.tiles, self.objs, self.nuts, self.food, self.slopes, starts = self.make_world(rng)
+        self.lean_now = False
+        self.lean_hidden = set()
+        self.n_nut = N_NUT_P3 if N_NUT_P3 else N_NUT
         self.cracked = set()
         kids = self.everyone
         parents = []
@@ -411,6 +426,8 @@ class World:
             c.refine_track = None
             c.wind_hits = 0
             c.sheltered = 0
+            c.lean_food_val = c.lean_crack_val = c.rich_food_val = c.rich_crack_val = 0.0
+            c.lean_eats_cracked = 0
         for c, s in zip(kids, starts):
             c.reset_body(s, "life")
             c.carry = None
@@ -429,6 +446,8 @@ class World:
             c.imitations = 0
             c.wind_hits = 0
             c.sheltered = 0
+            c.lean_food_val = c.lean_crack_val = c.rich_food_val = c.rich_crack_val = 0.0
+            c.lean_eats_cracked = 0
         self.cracks, self.piles = [], []
         self.refine_events, self.cascade = [], []
         pending = []       # witnessed events: dict(t, pos, actor, seq, cause)
@@ -445,12 +464,19 @@ class World:
                 break
             in_wind = (t % WIND_EVERY) >= WIND_EVERY - WIND_LEN
             self.in_wind_now = in_wind
+            self.cold_now = in_wind and ((t // WIND_EVERY) % COLD_SNAP_EVERY == COLD_SNAP_EVERY - 1)
             if in_wind and (t % WIND_EVERY) == WIND_EVERY - WIND_LEN:
                 wind_dir = L.DIRS[int(rng.integers(0, 4))]
             # regrowth
             if t > 0 and t % FOOD_REGROW == 0 and len(self.food) < N_FOOD:
                 self._spawn(rng, self.food)
-            if t > 0 and t % NUT_REGROW == 0 and len(self.nuts) + len(self.cracked) < N_NUT:
+            lean = LEAN and (t % LEAN_EVERY) >= LEAN_EVERY - LEAN_LEN
+            if lean != self.lean_now:
+                self.lean_now = lean
+                self._set_lean(lean, rng)
+            if lean and t % LEAN_NUT_REGROW == 0 and len(self.nuts) + len(self.cracked) < self.n_nut:
+                self._spawn(rng, self.nuts)
+            if t > 0 and t % NUT_REGROW == 0 and len(self.nuts) + len(self.cracked) < (N_NUT_P3 if N_NUT_P3 else N_NUT):
                 self._spawn(rng, self.nuts)
             # natural events
             if self.cfg["natural"]:
@@ -476,7 +502,7 @@ class World:
                     if self._sheltered((c.x, c.y)):
                         c.sheltered += 1
                     else:
-                        c.battery = float(max(0.0, c.battery - WIND_DRAIN))
+                        c.battery = float(max(0.0, c.battery - WIND_DRAIN - (SNAP_DRAIN if getattr(self, "cold_now", False) else 0.0)))
                         if WIND_COLD > 0:
                             c.temp = float(max(0.0, c.temp - WIND_COLD))   # pilot 2: cold wind chills the unsheltered
                         c.wind_hits += 1
@@ -506,9 +532,17 @@ class World:
         if empties:
             target.add(empties[int(rng.integers(0, len(empties)))])
 
+    def _set_lean(self, lean, rng):
+        if lean:
+            fl = sorted(self.food)
+            keep = set(fl[i] for i in rng.choice(len(fl), size=min(LEAN_FOOD_TILES, len(fl)), replace=False)) if fl else set()
+            self.lean_hidden = set(fl) - keep
+        else:
+            self.lean_hidden = set()
+
     def _sheltered(self, p):
         for (x, y), lst in self.objs.items():
-            if sum(1 for o in lst if o == "stick") >= PILE_WINDBREAK and abs(x - p[0]) + abs(y - p[1]) <= 1:
+            if sum(1 for o in lst if o == "stick") >= PILE_WINDBREAK and abs(x - p[0]) + abs(y - p[1]) <= SHELTER_R:
                 return True
         return False
 
@@ -689,16 +723,25 @@ class World:
             return "drop"
         if a == 5:   # EAT
             c.battery -= 0.010
-            if p in self.food:
-                c.battery = min(1.0, c.battery + c.eat_gain)
+            if p in self.food and not (self.lean_now and p in self.lean_hidden):
+                g = LEAN_FOOD_GAIN if self.lean_now else c.eat_gain
+                c.battery = min(1.0, c.battery + g)
                 c.eats_food += 1
-                c.food_value += c.eat_gain
+                c.food_value += g
+                if self.lean_now:
+                    c.lean_food_val += g
+                else:
+                    c.rich_food_val += g
                 return "eat"
             if p in self.cracked:
                 c.battery = min(1.0, c.battery + NUT_GAIN)
                 self.cracked.discard(p)
                 c.eats_cracked += 1
                 c.food_value += NUT_GAIN
+                if self.lean_now:
+                    c.lean_crack_val += NUT_GAIN; c.lean_eats_cracked += 1
+                else:
+                    c.rich_crack_val += NUT_GAIN
                 return "eat_cracked"
             return ""
         if a == 4:   # REST
@@ -714,7 +757,7 @@ class World:
         elif here == COLD:
             c.temp -= 0.045
         else:
-            if COLD_SEASON and getattr(self, "in_wind_now", False) and not self._sheltered((c.x, c.y)):
+            if COLD_SEASON and getattr(self, "cold_now", False) and not self._sheltered((c.x, c.y)):
                 c.temp += (COLD_TARGET - c.temp) * 0.08    # pilot 2: cold season, unsheltered drift toward cold
             else:
                 c.temp += (0.5 - c.temp) * 0.08
@@ -839,6 +882,11 @@ class World:
                    neutral_mean=float(np.mean([c.neutral for c in cs])),
                    neutral_sd=float(np.std([c.neutral for c in cs])),
                    discoverers=sum(1 for c in cs if is_discoverer(c)),
+                   strict_discoverers=sum(1 for c in cs if c.cracks_made >= 5),
+                   lean_food_val=round(sum(c.lean_food_val for c in cs), 3),
+                   lean_crack_val=round(sum(c.lean_crack_val for c in cs), 3),
+                   rich_food_val=round(sum(c.rich_food_val for c in cs), 3),
+                   rich_crack_val=round(sum(c.rich_crack_val for c in cs), 3),
                    repeat_seq_discoverers=sum(1 for c in cs if repeat_seq(c)),
                    accidental_crackers=sum(1 for c in cs if c.cracks_made > 0 and not is_discoverer(c)),
                    curio_reward=float(np.mean([c.curio_total for c in cs])))
@@ -849,7 +897,11 @@ class World:
                                      max_seq_repeat=max_seq_repeat(c), curiosity=f"{c.curiosity:.5f}", tinker=f"{c.tinker:.5f}", eats_food=c.eats_food, eats_cracked=c.eats_cracked,
                                      cracks_made=c.cracks_made, piles_made=c.piles_made, pickups=c.pickups,
                                      drops=c.drops, pushes=c.pushes, imitations=c.imitations,
-                                     food_value=round(c.food_value, 3)))
+                                     sheltered=c.sheltered, wind_hits_c=c.wind_hits, food_value=round(c.food_value, 3), parent1=getattr(c, "parent_cid", -1),
+                                     parent2=getattr(c, "parent2_cid", -1), tinker_base=f"{c.tinker_base:.5f}",
+                                     lean_food_val=round(c.lean_food_val, 3), lean_crack_val=round(c.lean_crack_val, 3),
+                                     rich_food_val=round(c.rich_food_val, 3), rich_crack_val=round(c.rich_crack_val, 3),
+                                     strict_discoverer=int(c.cracks_made >= 5)))
         for e in self.cascade:
             self.cascade_log.append(dict(seed=self.seed, cond=self.cond, gen=gen, **e))
         for e in self.refine_events:

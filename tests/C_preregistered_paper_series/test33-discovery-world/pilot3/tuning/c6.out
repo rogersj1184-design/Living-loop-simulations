@@ -1,0 +1,23 @@
+wall 257.0 seeds (33161, 33162, 33163, 33164, 33165, 33166, 33167, 33168) gens 10
+R3 snap1 .008 full
+    shelter   surv 0.777 (per-seed sd 0.050, 2nd half 0.766) temp 0.009 batt 0.214 lean cracked 0.187 rich cracked 0.098 use 0.177 disc 102/640
+    NO-SHELTER surv 0.669 (per-seed sd 0.064, 2nd half 0.637) temp 0.011 batt 0.320 lean cracked 0.155 rich cracked 0.092 use 0.000 disc 90/640
+R3 snap1 .008 no_natural
+    shelter   surv 0.755 (per-seed sd 0.045, 2nd half 0.738) temp 0.008 batt 0.237 lean cracked 0.146 rich cracked 0.075 use 0.109 disc 96/640
+R3 snap1 .008 no_obs
+    shelter   surv 0.892 (per-seed sd 0.051, 2nd half 0.878) temp 0.005 batt 0.103 lean cracked 0.161 rich cracked 0.081 use 0.179 disc 97/640
+R3 snap1 .008 curiosity_0
+    shelter   surv 0.748 (per-seed sd 0.075, 2nd half 0.731) temp 0.008 batt 0.244 lean cracked 0.151 rich cracked 0.090 use 0.175 disc 95/640
+R3 snap1 .008 no_childhood
+    shelter   surv 0.873 (per-seed sd 0.045, 2nd half 0.863) temp 0.008 batt 0.119 lean cracked 0.213 rich cracked 0.100 use 0.199 disc 125/640
+R4 snap1 .008 full
+    shelter   surv 0.802 (per-seed sd 0.043, 2nd half 0.791) temp 0.005 batt 0.194 lean cracked 0.146 rich cracked 0.088 use 0.275 disc 99/640
+    NO-SHELTER surv 0.669 (per-seed sd 0.064, 2nd half 0.637) temp 0.011 batt 0.320 lean cracked 0.155 rich cracked 0.092 use 0.000 disc 90/640
+R4 snap1 .008 no_natural
+    shelter   surv 0.773 (per-seed sd 0.047, 2nd half 0.744) temp 0.006 batt 0.220 lean cracked 0.151 rich cracked 0.068 use 0.167 disc 86/640
+R4 snap1 .008 no_obs
+    shelter   surv 0.877 (per-seed sd 0.038, 2nd half 0.881) temp 0.014 batt 0.109 lean cracked 0.173 rich cracked 0.082 use 0.286 disc 99/640
+R4 snap1 .008 curiosity_0
+    shelter   surv 0.748 (per-seed sd 0.062, 2nd half 0.703) temp 0.008 batt 0.244 lean cracked 0.183 rich cracked 0.096 use 0.264 disc 114/640
+R4 snap1 .008 no_childhood
+    shelter   surv 0.900 (per-seed sd 0.035, 2nd half 0.912) temp 0.008 batt 0.092 lean cracked 0.214 rich cracked 0.094 use 0.257 disc 116/640

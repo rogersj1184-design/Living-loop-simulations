@@ -1,0 +1,16 @@
+wall 194.6 seeds (33161, 33162, 33163, 33164, 33165, 33166, 33167, 33168) gens 10
+R4 snap1 .008 full
+    shelter   surv 0.802 (per-seed sd 0.043, 2nd half 0.791) temp 0.005 batt 0.194 lean cracked 0.146 rich cracked 0.088 use 0.275 disc 99/640
+    NO-SHELTER surv 0.669 (per-seed sd 0.064, 2nd half 0.637) temp 0.011 batt 0.320 lean cracked 0.155 rich cracked 0.092 use 0.000 disc 90/640
+R3 snap1 .006 full
+    shelter   surv 0.769 (per-seed sd 0.051, 2nd half 0.744) temp 0.000 batt 0.231 lean cracked 0.178 rich cracked 0.093 use 0.183 disc 103/640
+    NO-SHELTER surv 0.680 (per-seed sd 0.074, 2nd half 0.666) temp 0.003 batt 0.317 lean cracked 0.164 rich cracked 0.086 use 0.000 disc 88/640
+R3 snap1 .008 full
+    shelter   surv 0.777 (per-seed sd 0.050, 2nd half 0.766) temp 0.009 batt 0.214 lean cracked 0.187 rich cracked 0.098 use 0.177 disc 102/640
+    NO-SHELTER surv 0.669 (per-seed sd 0.064, 2nd half 0.637) temp 0.011 batt 0.320 lean cracked 0.155 rich cracked 0.092 use 0.000 disc 90/640
+R4 snap1 .007 full
+    shelter   surv 0.781 (per-seed sd 0.046, 2nd half 0.797) temp 0.008 batt 0.211 lean cracked 0.184 rich cracked 0.091 use 0.284 disc 102/640
+    NO-SHELTER surv 0.691 (per-seed sd 0.031, 2nd half 0.625) temp 0.008 batt 0.302 lean cracked 0.181 rich cracked 0.083 use 0.000 disc 87/640
+R2 snap1 .008 ref full
+    shelter   surv 0.728 (per-seed sd 0.064, 2nd half 0.719) temp 0.009 batt 0.263 lean cracked 0.170 rich cracked 0.094 use 0.095 disc 111/640
+    NO-SHELTER surv 0.669 (per-seed sd 0.064, 2nd half 0.637) temp 0.011 batt 0.320 lean cracked 0.155 rich cracked 0.092 use 0.000 disc 90/640

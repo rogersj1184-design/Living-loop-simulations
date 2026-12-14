@@ -1,0 +1,19 @@
+wall 45.5
+snap1 drain .02
+    shelter   surv 0.057 temp 0.000 batt 0.943 lean cracked share 0.183 windbreak use 0.060 disc 1/192
+    NO-SHELTER surv 0.016 temp 0.000 batt 0.984 lean cracked share 0.172 windbreak use 0.000 disc 8/192
+snap1 drain .04
+    shelter   surv 0.005 temp 0.000 batt 0.995 lean cracked share 0.157 windbreak use 0.076 disc 2/192
+    NO-SHELTER surv 0.000 temp 0.000 batt 1.000 lean cracked share 0.195 windbreak use 0.000 disc 2/192
+snap1 drain .06
+    shelter   surv 0.000 temp 0.000 batt 1.000 lean cracked share 0.310 windbreak use 0.090 disc 1/192
+    NO-SHELTER surv 0.000 temp 0.000 batt 1.000 lean cracked share 0.360 windbreak use 0.000 disc 3/192
+snap1 drain .10
+    shelter   surv 0.000 temp 0.000 batt 1.000 lean cracked share 0.278 windbreak use 0.070 disc 1/192
+    NO-SHELTER surv 0.000 temp 0.000 batt 1.000 lean cracked share 0.237 windbreak use 0.000 disc 2/192
+snap1 drain .04 cold .007
+    shelter   surv 0.010 temp 0.000 batt 0.990 lean cracked share 0.305 windbreak use 0.073 disc 0/192
+    NO-SHELTER surv 0.000 temp 0.000 batt 1.000 lean cracked share 0.254 windbreak use 0.000 disc 0/192
+snap1 drain .06 cold .007
+    shelter   surv 0.000 temp 0.000 batt 1.000 lean cracked share 0.238 windbreak use 0.049 disc 1/192
+    NO-SHELTER surv 0.000 temp 0.000 batt 1.000 lean cracked share 0.255 windbreak use 0.000 disc 2/192

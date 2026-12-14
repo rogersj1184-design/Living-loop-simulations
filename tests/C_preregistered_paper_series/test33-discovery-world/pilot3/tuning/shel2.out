@@ -1,0 +1,2 @@
+snap2 .008 n 384 surv 0.771 temp deaths 0.0 | above-median shelter rate: share 0.508 surv 0.867 | below-median: surv 0.672 | never sheltered: surv 0.378 share never 0.234
+snap1 .007 n 384 surv 0.742 temp deaths 0.003 | above-median shelter rate: share 0.523 surv 0.856 | below-median: surv 0.617 | never sheltered: surv 0.337 share never 0.224

@@ -1,0 +1,4 @@
+no snap n 384 surv 0.706 temp deaths 0.003 | sheltered>=3 steps: share 0.604 surv 0.918 | sheltered<3: surv 0.382 | never sheltered: surv 0.287 share never 0.299
+snap1 .005 n 384 surv 0.747 temp deaths 0.003 | sheltered>=3 steps: share 0.669 surv 0.914 | sheltered<3: surv 0.409 | never sheltered: surv 0.312 share never 0.242
+snap1 .007 n 384 surv 0.74 temp deaths 0.005 | sheltered>=3 steps: share 0.628 surv 0.925 | sheltered<3: surv 0.427 | never sheltered: surv 0.346 share never 0.279
+snap2 .008 n 384 surv 0.771 temp deaths 0.0 | sheltered>=3 steps: share 0.669 surv 0.914 | sheltered<3: surv 0.48 | never sheltered: surv 0.378 share never 0.234
