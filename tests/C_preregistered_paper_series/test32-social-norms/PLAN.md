@@ -1,9 +1,14 @@
-# Test 32 PLAN - DRAFT (not locked, not hashed)
+# Test 32 PLAN - LOCKED
 
-DRAFT written Dec 14, 2026, after pilot 1 (pilot/, seeds 32001-32004); updated the same day after outcome learning
-was added (approved by James), after pilot 2 (pilot2/, seeds 32011-32014), and after James decided the learning rate
-is per-creature and heritable (pilot 3, seeds 32021-32024). NOT pre-registered yet: the SHA-256 will be recorded in
-DESIGN.md only after James approves.
+LOCKED Dec 14, 2026, 10:58 AM PT, after James approved locking and running the confirmatory study (Dec 14, 2026,
+10:57 AM PT). The SHA-256 of this file is recorded in DESIGN.md, README.md and LOCK.txt.
+
+History: draft written Dec 14, 2026, after pilot 1 (pilot/, seeds 32001-32004); updated the same day after outcome
+learning was added (approved by James), after pilot 2 (pilot2/, seeds 32011-32014), and after James decided the
+learning rate is per-creature and heritable (pilot 3, seeds 32021-32024).
+
+Acknowledged by James before locking: the capacity_control social decline seen in the pilots, and that the
+fast-learner (learning rate vs norm leadership) question rests on pilots with only 4 lineages per cell.
 
 ## Question
 Across generations in a shared leisure world, does social copying of successful peers (culture) produce a different

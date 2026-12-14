@@ -1,10 +1,9 @@
 # Test 32 - social norms in a shared leisure world (Dec 14, 2026)
 
-Status: design and three pilots (pilot 2 adds outcome learning of token rules; pilot 3 uses the per-creature heritable learning rate James chose). PLAN.md is a DRAFT and is NOT hashed or locked. The confirmatory run has NOT been done;
-it waits for James's approval.
+Status: design and three pilots (pilot 2 adds outcome learning of token rules; pilot 3 uses the per-creature heritable learning rate James chose). PLAN.md was LOCKED on Dec 14, 2026, 10:58 AM PT (approved by James 10:57 AM PT); SHA-256 472654dda59acb4a2e3103b9f5aafbeef91390a0c1a5d3a907ce29db4649bdcc (see LOCK.txt). Before locking, James acknowledged the capacity_control social decline seen in the pilots and the 4-lineage limit on the fast-learner question.
 
 - DESIGN.md: design, metric definitions, pilot findings and fixes, open question.
-- PLAN.md: draft pre-registration (hypotheses, outcomes, seeds 42000-42019, sample size, Holm family).
+- PLAN.md: LOCKED pre-registration (hypotheses, outcomes, seeds 42000-42019, sample size, Holm family).
 - code/t32_world.py: shared A3 world, tokens, norms, transmission. Built on the Test 31 code copied unchanged into code/.
 - code/t32_run.py: runs lineages. Pilot: cd code && /workspace/ll-venv/bin/python t32_run.py ../pilot pilot 32001 32002 32003 32004 10
 - code/t32_analyze.py: cd code && /workspace/ll-venv/bin/python t32_analyze.py ../pilot pilot > ../pilot/pilot_summary.txt

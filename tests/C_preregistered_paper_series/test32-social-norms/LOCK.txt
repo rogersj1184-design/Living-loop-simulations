@@ -1,0 +1,9 @@
+Test 32 PLAN.md lock
+Status: LOCKED
+Locked: Dec 14, 2026, 10:58 AM PT (approved by James Dec 14, 2026, 10:57 AM PT)
+PLAN.md SHA-256: 472654dda59acb4a2e3103b9f5aafbeef91390a0c1a5d3a907ce29db4649bdcc
+Code at lock: code/t32_world.py SHA-256 5f3c02026bcda0e8ca4259186a0fd2338f84a0f97907850b3ff11b55042802af
+Model: models/B_1.npy SHA-256 cae0aa552eea3e358580e5ab08aea6c2c16a7bba4584e51e489c79f1703954bb
+Acknowledged by James before locking: the capacity_control social decline seen in the pilots, and the 4-lineage
+limit on the fast-learner (learning rate vs norm leadership) question.
+Verify: sha256sum PLAN.md
