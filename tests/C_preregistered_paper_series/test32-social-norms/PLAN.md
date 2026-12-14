@@ -1,8 +1,8 @@
 # Test 32 PLAN - DRAFT (not locked, not hashed)
 
-DRAFT written Dec 14, 2026, after the pilot (pilot/, seeds 32001-32004). NOT pre-registered yet: the SHA-256 will be
-recorded in DESIGN.md only after James approves. Open question in DESIGN.md (whether token rules should learn from
-outcomes) may change the design before locking.
+DRAFT written Dec 14, 2026, after pilot 1 (pilot/, seeds 32001-32004); updated the same day after outcome learning
+was added (approved by James) and pilot 2 (pilot2/, seeds 32011-32014). NOT pre-registered yet: the SHA-256 will be
+recorded in DESIGN.md only after James approves. The outcome-learning rate (0.02 now) is still open; see DESIGN.md.
 
 ## Question
 Across generations in a shared leisure world, does social copying of successful peers (culture) produce a different
@@ -13,6 +13,11 @@ trajectory of group outcomes and norms than inheritance from parents (genes)? An
 - 8 creatures on the shared Test 31 A3 leisure world; 400 steps per generation; 10 generations per lineage.
 - Tokens: observers within 3 tiles give with p = sigmoid(-1 + w . f); each token +0.05 TD reward to the receiver.
 - Seeded norm: respect, kindness, cooperation at weight 1.0; five non-seeded features start at 0.
+- Outcome learning: 20 steps after giving a token, the giver scores 0.5 x receiver battery change (death = -1) +
+  0.5 x group mean battery change (dead = 0), compares with its running baseline, and updates every active feature
+  (seeded and non-seeded): w_k += 0.02 x advantage x f_k, clipped to [-3, 3].
+- Learned rules: social copying passes the model's learned end-of-life rule; inheritance passes the parent's birth
+  rule plus mutation; none resets to the seeded rule.
 - Transmission: social (copy top-2 token earners; token rule fully, brain w = B_1 + 0.75 x (model w - B_1); copying
   error SD 0.10 token weights, 0.05 brain weights), inherit (parent by tokens + 1; birth weights + mutation, same SD),
   none (B_1 + seeded rule).
@@ -21,8 +26,9 @@ trajectory of group outcomes and norms than inheritance from parents (genes)? An
 ## Seeds and sample size
 - Confirmatory lineage seeds 42000-42019: 20 lineages per cell, 120 lineages, 1,200 lineage-generations,
   9,600 creature-lives. Seeds shared across cells.
-- Sample size from the pilot: paired SD of the lineage ratchet-slope difference (social - inherit) was 0.0028
-  (core_plus_three) and 0.0011 (capacity_control), from only 4 pairs, so uncertain. With 20 pairs, a two-sided
+- Sample size from the pilots: paired SD of the lineage ratchet-slope difference (social - inherit) was 0.0028
+  (core_plus_three) and 0.0011 (capacity_control) in pilot 1, and 0.0031 and 0.0073 in pilot 2, from only 4 pairs
+  each, so uncertain. With 20 pairs, a two-sided
   paired test at alpha .05 has about 80% power for a difference of about 1.8 x SD / sqrt(20): roughly 0.0011 for
   core_plus_three and 0.0004 for capacity_control. The pilot capacity_control difference was -0.0080, well above that.
 - Runtime estimate: about 0.22 s wall per lineage-generation on 8 cores, so about 4-5 minutes wall for the full run.
@@ -46,7 +52,8 @@ seed 32). Holm correction across the 3 confirmatory tests H1-H3.
 ## Secondary (reported, not in the Holm family)
 - social vs inherit, and core_plus_three vs capacity_control, on agreement, persistence, seeded retention, complexity.
 - social vs none and inherit vs none, descriptive.
-- Unseeded norms: count of lineages with at least one, per cell, with Wilson 95% CIs; Fisher exact tests descriptive.
+- Unseeded norms: count of lineages with at least one, per cell, with Wilson 95% CIs; Fisher exact tests descriptive
+  (social vs inherit, social vs none). Also the generation-by-generation group-mean weight of each feature.
 - Survival and battery deaths per cell and generation; LOOK share and builds + deposits by generation.
 - Transmission check: newborn-to-source similarity.
 

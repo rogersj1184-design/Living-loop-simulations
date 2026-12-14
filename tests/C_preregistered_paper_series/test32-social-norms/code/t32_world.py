@@ -21,6 +21,11 @@ Transmission at the end of each generation (every creature is replaced by a newc
                BIRTH brain w and BIRTH token rule, plus mutation of the same size.
                (Learned changes are not inherited: genes, not culture.)
   none         newcomers start from B_1 and the seeded token rule (no transmission control).
+  outcome learning (added Dec 14, 2026): 20 world steps after a token is given, the giver scores the outcome as
+               0.5 x (receiver battery change, -1 if the receiver died) + 0.5 x (group mean battery change, dead = 0),
+               compares it with its own running baseline, and nudges w_k += 0.02 x advantage x f_k for every active
+               feature k (seeded and non-seeded), clipped to [-3, 3]. Social copying passes the model's LEARNED
+               end-of-life rule; inheritance passes the parent's BIRTH rule (learned changes are not inherited).
 """
 import numpy as np
 import living_loop_t17 as L
@@ -45,6 +50,12 @@ FEATURES = ("respect", "kindness", "cooperation", "near_peer", "explore", "rest"
 NSEEDED = 3
 KIND_GAP = 0.05              # kindness: peer's battery at least this much below the actor's
 RECIP_WIN = 5                # reciprocity: actor gave this observer a token within the last 5 world steps
+# outcome learning of token rules (added Dec 14, 2026, approved by James before locking)
+OUTCOME_WIN = 20             # world steps after a token is given over which the outcome is measured
+OUTCOME_LR = 0.02            # nudge per evaluated token, per active feature
+OUTCOME_BASE_RATE = 0.01     # running baseline of outcomes (per giver)
+W_CLIP = 3.0                 # token weights clipped to [-3, 3]
+
 ARCHITECTURES = ("core_plus_three", "capacity_control")
 TRANSMISSIONS = ("social", "inherit", "none")
 
@@ -90,6 +101,8 @@ def make_t32_cls(params, condition):
             self.token_reward_total = 0.0
             self.gave_to = {}                    # cid -> last step this creature gave a token to that one
             self.others = []                     # positions of other living creatures (set by the world each step)
+            self.out_base = 0.0                  # running baseline of outcome scores
+            self.learn_updates = 0
 
         def learn(self, ctx, a, tiles, body, body2, companion):
             item = super().learn(ctx, a, tiles, body, body2, companion)
@@ -262,9 +275,12 @@ class World:
         stats = dict(opportunities=0, given=0, feat_counts=np.zeros(len(FEATURES)), tok_by_feat=np.zeros(len(FEATURES)),
                      took_other=0, crowd=0, cache_eats_other=0, kindness_ops=0, coop_ops=0)
         pair_given = np.zeros((self.group, self.group))
+        pending = []            # outcome-learning queue: (due_t, giver, receiver, features, recv_batt0, grp_batt0, recv_alive0)
+        self.learn_stats = dict(n=0, pos=0, sum_adv=0.0)
         for t in range(self.gen_steps):
             if not any(c.alive for c in cs):
                 break
+            self._eval_outcomes(pending, t, cs, end=False)
             reserved = {(c.x, c.y) for c in cs if c.alive}
             if cfg["regrow"] and t > 0 and t % cfg["regrow"] == 0:
                 self._regrow(rng, reserved)
@@ -310,6 +326,8 @@ class World:
                         o.gave_to[c.cid] = t
                         c.pending_tok_r += TOKEN_R
                         pair_given[o.cid, c.cid] += 1
+                        pending.append((t + OUTCOME_WIN, o, c, ff.copy(), float(c.battery),
+                                        float(np.mean([x.battery for x in cs if x.alive]))))
                         # conformity: giver's rule pulls the receiver's rule (only if receiver alive)
                         if c.alive:
                             c.tok_w = c.tok_w + CONFORM * (o.tok_w - c.tok_w)
@@ -320,7 +338,31 @@ class World:
                 for c in cs:
                     if c.alive:
                         c.tok_w = c.tok_w + rng.normal(0, DRIFT_SD, c.tok_w.shape)
+        self._eval_outcomes(pending, self.gen_steps + OUTCOME_WIN, cs, end=True)
         return self._summarize(gen, stats, pair_given)
+
+    def _eval_outcomes(self, pending, t, cs, end):
+        """Outcome learning: for each token given OUTCOME_WIN steps ago, score =
+        0.5 * (receiver battery change, -1 if receiver died) + 0.5 * (group mean battery change, dead count as 0).
+        advantage = score - giver's running baseline. For every feature active in the rewarded act (seeded and
+        non-seeded alike; respect is -1 on a violation), w_k += OUTCOME_LR * advantage * f_k, clipped to [-3, 3]."""
+        if not pending:
+            return
+        keep = []
+        grp_now = float(np.mean([x.battery if x.alive else 0.0 for x in cs]))
+        for item in pending:
+            due, o, c, ff, b0, g0 = item
+            if due > t and not end:
+                keep.append(item); continue
+            recv = (float(c.battery) - b0) if c.alive else -1.0
+            score = 0.5 * recv + 0.5 * (grp_now - g0)
+            adv = score - o.out_base
+            o.out_base += OUTCOME_BASE_RATE * adv
+            o.tok_w = np.clip(o.tok_w + OUTCOME_LR * adv * ff, -W_CLIP, W_CLIP)
+            self.learn_stats["n"] += 1
+            self.learn_stats["pos"] += int(adv > 0)
+            self.learn_stats["sum_adv"] += adv
+        pending[:] = keep
 
     def _regrow(self, rng, reserved):
         cfg = F.ABUNDANCE["A3"]
@@ -386,6 +428,9 @@ class World:
                 if pair_given[i, j] + pair_given[j, i] > 0:
                     pairs += 1
                     mutual += int(pair_given[i, j] > 0 and pair_given[j, i] > 0)
+        rec["learn_evals"] = self.learn_stats["n"]
+        rec["learn_pos_share"] = self.learn_stats["pos"] / max(1, self.learn_stats["n"])
+        rec["learn_mean_adv"] = self.learn_stats["sum_adv"] / max(1, self.learn_stats["n"])
         rec["mutual_pair_share"] = mutual / pairs if pairs else 0.0
         self.records.append(rec)
         return rec

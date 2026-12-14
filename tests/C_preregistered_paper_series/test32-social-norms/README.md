@@ -1,6 +1,6 @@
 # Test 32 - social norms in a shared leisure world (Dec 14, 2026)
 
-Status: design and pilot only. PLAN.md is a DRAFT and is NOT hashed or locked. The confirmatory run has NOT been done;
+Status: design and two pilots (pilot 2 adds outcome learning of token rules, approved by James). PLAN.md is a DRAFT and is NOT hashed or locked. The confirmatory run has NOT been done;
 it waits for James's approval.
 
 - DESIGN.md: design, metric definitions, pilot findings and fixes, open question.
@@ -8,6 +8,8 @@ it waits for James's approval.
 - code/t32_world.py: shared A3 world, tokens, norms, transmission. Built on the Test 31 code copied unchanged into code/.
 - code/t32_run.py: runs lineages. Pilot: cd code && /workspace/ll-venv/bin/python t32_run.py ../pilot pilot 32001 32002 32003 32004 10
 - code/t32_analyze.py: cd code && /workspace/ll-venv/bin/python t32_analyze.py ../pilot pilot > ../pilot/pilot_summary.txt
-- pilot/: pilot_generations.csv, pilot_creatures.csv, pilot_transmission.csv, pilot_summary.txt (seeds 32001-32004).
+- pilot/: pilot_generations.csv, pilot_creatures.csv, pilot_transmission.csv, pilot_summary.txt (seeds 32001-32004, before outcome learning).
+- pilot2/: same files for seeds 32011-32014 with outcome learning (rate 0.02); pilot2/sensitivity/ has exploratory runs at rates 0.05 and 0.10.
+- Second pilot: cd code && /workspace/ll-venv/bin/python t32_run.py ../pilot2 pilot2 32011 32012 32013 32014 10
 
 Credits: James Earl Rogers IV (author, idea); Nori (AI research partner), design, implementation, analysis; Gem, design reviewer.
