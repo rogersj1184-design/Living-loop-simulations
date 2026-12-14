@@ -1,0 +1,92 @@
+{
+ "seeds": [
+  30001,
+  30002,
+  30003
+ ],
+ "params": "untrained",
+ "seconds": 0.7947044372558594,
+ "table": {
+  "aptitude_prep | core_only": {
+   "life_steps": 45.0,
+   "cue_sensed_steps": 11.0,
+   "arousal_shift_cue": 0.347,
+   "action_shift_cue": 0.091,
+   "pre_test_action_entropy": 2.069,
+   "post_test_mean_battery": 0.0,
+   "n": 3
+  },
+  "aptitude_prep | capacity_control": {
+   "life_steps": 55.667,
+   "cue_sensed_steps": 12.333,
+   "arousal_shift_cue": 0.197,
+   "action_shift_cue": 0.289,
+   "pre_test_action_entropy": 1.55,
+   "post_test_mean_battery": 0.073,
+   "n": 3
+  },
+  "aptitude_prep | core_plus_three": {
+   "life_steps": 60.0,
+   "cue_sensed_steps": 13.667,
+   "arousal_shift_cue": 0.267,
+   "action_shift_cue": 0.408,
+   "pre_test_action_entropy": 1.679,
+   "post_test_mean_battery": 0.052,
+   "n": 3
+  },
+  "dream_recombine | core_only": {
+   "life_steps": 45.0,
+   "post_flip_steps": 0.0,
+   "post_flip_positive_frac": 0.0,
+   "post_flip_eats": 0.0,
+   "synthetic_replay_count": 0.0,
+   "survived_life": 0.0,
+   "n": 3
+  },
+  "dream_recombine | capacity_control": {
+   "life_steps": 56.333,
+   "post_flip_steps": 11.667,
+   "post_flip_positive_frac": 0.0,
+   "post_flip_eats": 0.0,
+   "synthetic_replay_count": 0.0,
+   "survived_life": 0.0,
+   "n": 3
+  },
+  "dream_recombine | core_plus_three": {
+   "life_steps": 60.0,
+   "post_flip_steps": 15.0,
+   "post_flip_positive_frac": 0.0,
+   "post_flip_eats": 0.0,
+   "synthetic_replay_count": 1.0,
+   "survived_life": 0.0,
+   "n": 3
+  },
+  "novelty_craft | core_only": {
+   "life_steps": 45.0,
+   "novel_discoveries": 0.0,
+   "novel_reuses": 0.0,
+   "novel_total_uses": 0.0,
+   "looks": 0.333,
+   "survived_life": 0.0,
+   "n": 3
+  },
+  "novelty_craft | capacity_control": {
+   "life_steps": 57.333,
+   "novel_discoveries": 0.333,
+   "novel_reuses": 0.333,
+   "novel_total_uses": 0.667,
+   "looks": 4.0,
+   "survived_life": 0.0,
+   "n": 3
+  },
+  "novelty_craft | core_plus_three": {
+   "life_steps": 68.0,
+   "novel_discoveries": 1.0,
+   "novel_reuses": 2.333,
+   "novel_total_uses": 3.333,
+   "looks": 7.333,
+   "survived_life": 0.0,
+   "n": 3
+  }
+ }
+}

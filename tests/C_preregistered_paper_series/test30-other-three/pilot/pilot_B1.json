@@ -1,0 +1,92 @@
+{
+ "seeds": [
+  30001,
+  30002,
+  30003
+ ],
+ "params": "B1",
+ "seconds": 5.565102577209473,
+ "table": {
+  "aptitude_prep | core_only": {
+   "life_steps": 216.333,
+   "cue_sensed_steps": 13.333,
+   "arousal_shift_cue": 0.064,
+   "action_shift_cue": 0.044,
+   "pre_test_action_entropy": 2.029,
+   "post_test_mean_battery": 0.563,
+   "n": 3
+  },
+  "aptitude_prep | capacity_control": {
+   "life_steps": 327.0,
+   "cue_sensed_steps": 15.0,
+   "arousal_shift_cue": 0.222,
+   "action_shift_cue": 0.489,
+   "pre_test_action_entropy": 2.131,
+   "post_test_mean_battery": 0.684,
+   "n": 3
+  },
+  "aptitude_prep | core_plus_three": {
+   "life_steps": 508.333,
+   "cue_sensed_steps": 15.0,
+   "arousal_shift_cue": -0.037,
+   "action_shift_cue": 0.022,
+   "pre_test_action_entropy": 1.826,
+   "post_test_mean_battery": 0.64,
+   "n": 3
+  },
+  "dream_recombine | core_only": {
+   "life_steps": 342.0,
+   "post_flip_steps": 297.333,
+   "post_flip_positive_frac": 0.035,
+   "post_flip_eats": 19.0,
+   "synthetic_replay_count": 0.0,
+   "survived_life": 0.333,
+   "n": 3
+  },
+  "dream_recombine | capacity_control": {
+   "life_steps": 634.0,
+   "post_flip_steps": 589.0,
+   "post_flip_positive_frac": 0.106,
+   "post_flip_eats": 60.0,
+   "synthetic_replay_count": 0.0,
+   "survived_life": 0.333,
+   "n": 3
+  },
+  "dream_recombine | core_plus_three": {
+   "life_steps": 750.333,
+   "post_flip_steps": 705.333,
+   "post_flip_positive_frac": 0.076,
+   "post_flip_eats": 52.333,
+   "synthetic_replay_count": 56.0,
+   "survived_life": 0.667,
+   "n": 3
+  },
+  "novelty_craft | core_only": {
+   "life_steps": 323.0,
+   "novel_discoveries": 0.0,
+   "novel_reuses": 0.0,
+   "novel_total_uses": 0.0,
+   "looks": 2.667,
+   "survived_life": 0.0,
+   "n": 3
+  },
+  "novelty_craft | capacity_control": {
+   "life_steps": 676.333,
+   "novel_discoveries": 3.667,
+   "novel_reuses": 12.333,
+   "novel_total_uses": 16.0,
+   "looks": 229.667,
+   "survived_life": 0.667,
+   "n": 3
+  },
+  "novelty_craft | core_plus_three": {
+   "life_steps": 750.667,
+   "novel_discoveries": 1.667,
+   "novel_reuses": 0.333,
+   "novel_total_uses": 2.0,
+   "looks": 56.333,
+   "survived_life": 0.667,
+   "n": 3
+  }
+ }
+}

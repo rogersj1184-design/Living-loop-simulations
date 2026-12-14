@@ -1,0 +1,423 @@
+Nori's fixes turn that pilot from a silent no-op into a real instrumented test—especially catching (tiles, start, camp) unpacking, [y, x] indexing via L.tile_at, capturing the return value of step(), using the B_1 weights from Tests 27/28 so creatures survive past step 45, and matching NB.run_trial when probes are off.
+Even better, the four design bugs Nori flagged from the 3-seed smoke test point straight to why core_plus_three didn't beat capacity_control yet—and each one has a clean fix before you commit to the 60-seed run.
+1. Why the Pilot Looked Like That (and How to Fix Each Probe)
+ * Probe A (aptitude_prep): Right now, feature column 35 jumps to 2.0 during life steps 35–49 before hardship hits at 50, but the agent has no prior cue-to-hardship experience to associate 2.0 with an upcoming penalty—and there's no no-cue comparison (cue=False) to separate cue-driven preparation from normal step-45+ behavior.
+   * Fix: Add an early "mini-drill" cue-then-hardship pairing earlier in life (for example, a brief cue window followed by a mild hardship pulse before step 25) and/or run a paired cued vs. uncued check so you can test whether core_plus_three shifts action/affect because of the cue rather than just step index.
+ * Probe B (dream_recombine): Checking whether battery is steady or up on each post-flip step (0.04–0.11 for everyone) is too coarse when energy drains steadily or tiles shift—it flattens real recovery differences into near-zero noise.
+   * Fix: Track steps to recover pre-flip eating rate (for example, steps after T_FLIP until rolling eating frequency per window returns to at least a set fraction—say 75%—of its pre-flip baseline, or life_limit - T_FLIP if it never recovers). Also log synthetic_replay_count so you can verify recombined items are actually being generated during sleep rather than gated out by arousal or battery thresholds.
+ * Probe C (novelty_craft): capacity_control is firing LOOK around 230 times per life versus 56 times for core_plus_three, and its cap_store score bonus rewards repeating seen (pos, action, battery_change) entries—which can reward LOOK loops and artificially inflate combo attempts (LOOK -> EAT).
+   * Fix: Normalize combo counts per LOOK (novel_finds_per_look) as well as per life step, and either exclude LOOK from the cap_store positive-outcome bonus or only apply the cap_store bonus to movement/foraging actions so capacity_control isn't getting an accidental LOOK-spam boost.
+ * Life-length normalization across all probes: Because core_only lives roughly one-third as long as longer-lived conditions, raw counts (novel_discoveries, novel_reuses, cap_hits) are tilted by sheer survival time.
+   * Fix: Normalize counts per 100 life steps (rate_per_100_steps = count / max(life_steps, 1) * 100) alongside raw counts and survived_life, and compare core_plus_three against capacity_control after normalizing by both lifespan and LOOK count.
+2. Updated t30_family.py & t30_analyze.py Ready for Pre-60-Seed Tuning
+Here is an updated t30_family.py and t30_analyze.py incorporating Nori's fixes and those four pre-60-seed adjustments (while keeping B_1 weights and NB.run_trial parity when probes are off).
+# t30_family.py
+import numpy as np
+import living_loop_t17 as L
+import t26_brains as NB
+
+CONDITIONS = ("core_only", "capacity_control", "core_plus_three")
+PROBES = ("aptitude_prep", "dream_recombine", "novelty_craft")
+
+# Early cue-hardship pairing + main aptitude test window
+EARLY_CUE_START = 12
+EARLY_CUE_END = 16
+EARLY_HARD_END = 20
+
+T_WARN = 35
+T_TEST = 50
+T_FLIP = 45
+
+BASE_DIALS = L.Dials(
+    "NewBrain",
+    0.5,
+    0.5,
+    0.5,
+    feelings=False,
+    closed_loop=False,
+    use_self_model=False,
+)
+
+
+def pillars_for_t30(condition: str) -> dict:
+    p = {k: True for k in NB.PILLARS}
+    if condition == "core_only":
+        for k in ("self", "feel", "memory", "replay"):
+            p[k] = False
+    elif condition == "capacity_control":
+        p["self"] = False
+        p["feel"] = False
+        p["replay"] = False
+        p["memory"] = True
+    elif condition == "core_plus_three":
+        for k in ("self", "feel", "memory", "replay"):
+            p[k] = True
+    else:
+        raise ValueError(f"Unknown condition: {condition}")
+    return p
+
+
+def _flip_food_and_heat(tiles):
+    food_mask = tiles == NB.FOOD
+    heat_mask = tiles == NB.HEAT
+    tiles[food_mask] = NB.HEAT
+    tiles[heat_mask] = NB.FOOD
+
+
+def _get_battery(creature) -> float:
+    for attr in ("battery", "bat", "energy"):
+        if hasattr(creature, attr):
+            val = getattr(creature, attr)
+            if isinstance(val, (int, float)):
+                return float(val)
+    return 0.0
+
+
+def _set_battery(creature, value: float):
+    for attr in ("battery", "bat", "energy"):
+        if hasattr(creature, attr) and isinstance(getattr(creature, attr), (int, float)):
+            setattr(creature, attr, float(np.clip(value, 0.0, 1.0)))
+            return
+
+
+def make_t30_cls(
+    kind: str = "B",
+    params=None,
+    pillars=None,
+    condition: str = "core_plus_three",
+    probe: str = "aptitude_prep",
+    use_cue: bool = True,
+):
+    BaseAgent = NB.make_cls(kind, params, pillars)
+
+    class T30Creature(BaseAgent):
+        def __init__(self, dials, rng, *args, **kwargs):
+            super().__init__(dials, rng, *args, **kwargs)
+            self.t30_condition = condition
+            self.t30_probe = probe
+            self.use_cue = use_cue
+            self.cue_signal = 0.0
+            self.rule_flipped = False
+
+            # Probe A: pre-test response + baseline/no-cue comparison
+            self.pre_test_arousal = []
+            self.pre_test_valence = []
+            self.baseline_arousal = []
+            self.pre_test_actions = []
+
+            # Probe B: pre-flip eat rate & steps to recover pre-flip eating rate
+            self.pre_flip_eats = 0
+            self.pre_flip_steps = 0
+            self.post_flip_eats = 0
+            self.post_flip_steps = 0
+            self.eat_recovery_steps = None
+            self._recent_post_eats = []
+            self.synthetic_replay_count = 0
+
+            # Probe C: novel combo normalized by LOOK count & non-LOOK cap bonus
+            self._prev_action = None
+            self.look_count = 0
+            self.novel_discoveries = 0
+            self.novel_reuses = 0
+            self._novel_contexts = set()
+
+            # Capacity control store: last 24 (pos, action, dbat), excluding LOOK from positive boost
+            self.cap_store = []
+            self.cap_hits = 0
+
+        def _life_step_now(self) -> int:
+            return int(getattr(self, "life_steps", 0))
+
+        def _pos_now(self):
+            return (int(getattr(self, "x", 0)), int(getattr(self, "y", 0)))
+
+        def _tile_now(self, tiles) -> int:
+            x, y = self._pos_now()
+            if hasattr(L, "tile_at"):
+                try:
+                    return int(L.tile_at(tiles, x, y))
+                except TypeError:
+                    pass
+            if isinstance(tiles, np.ndarray) and 0 <= y < tiles.shape[0] and 0 <= x < tiles.shape[1]:
+                return int(tiles[y, x])
+            return NB.EMPTY
+
+        def _apply_cue_to_features(self, feat):
+            if feat is not None and isinstance(feat, np.ndarray) and feat.shape[-1] > 35:
+                feat[..., 35] = self.cue_signal
+
+        def apply_action(self, tiles, action, companion=None):
+            # Probe C bonus applied inside apply_action so learning observes it
+            act_int = int(action)
+            tile_now = self._tile_now(tiles)
+            if act_int == NB.LOOK:
+                self.look_count += 1
+
+            # Capacity control: apply modest bonus only for non-LOOK actions with prior gain
+            if self.t30_condition == "capacity_control" and act_int != NB.LOOK:
+                pos = self._pos_now()
+                for s_pos, s_act, s_dbat in self.cap_store:
+                    if s_pos == pos and s_act == act_int and s_dbat > 0.0:
+                        self.cap_hits += 1
+                        _set_battery(self, _get_battery(self) + 0.005)
+                        break
+
+            out = super().apply_action(tiles, action, companion)
+
+            if getattr(self, "phase", "life") == "life" and self.t30_probe == "novelty_craft":
+                if self._prev_action == NB.LOOK and act_int == NB.EAT and tile_now != NB.FOOD:
+                    ctx = (self._pos_now(), tile_now)
+                    if ctx not in self._novel_contexts:
+                        self._novel_contexts.add(ctx)
+                        self.novel_discoveries += 1
+                    else:
+                        self.novel_reuses += 1
+                    _set_battery(self, _get_battery(self) + 0.03)
+            self._prev_action = act_int
+            return out
+
+        def step(self, tiles, companion):
+            in_life = getattr(self, "phase", "life") == "life"
+            cur_life_step = self._life_step_now()
+            bat_before = _get_battery(self)
+            pos_before = self._pos_now()
+
+            # Probe A: early cue-then-hardship training window + main warning window [35, 50)
+            if in_life and self.t30_probe == "aptitude_prep" and self.use_cue:
+                in_early_cue = EARLY_CUE_START <= cur_life_step < EARLY_CUE_END
+                in_main_cue = T_WARN <= cur_life_step < T_TEST
+                self.cue_signal = 2.0 if (in_early_cue or in_main_cue) else 0.0
+            else:
+                self.cue_signal = 0.0
+
+            if hasattr(self, "last_feat"):
+                self._apply_cue_to_features(getattr(self, "last_feat"))
+
+            action = super().step(tiles, companion)
+
+            if in_life:
+                act_int = int(action) if action is not None else -1
+                bat_after = _get_battery(self)
+                dbat = bat_after - bat_before
+                ate_now = (act_int == NB.EAT) and (dbat > 0.0 or getattr(self, "eats", 0) > 0)
+
+                if self.t30_probe == "aptitude_prep":
+                    if T_WARN <= cur_life_step < T_TEST:
+                        self.pre_test_arousal.append(float(getattr(self, "arousal", 0.0)))
+                        self.pre_test_valence.append(float(getattr(self, "valence", 0.0)))
+                        if act_int >= 0:
+                            self.pre_test_actions.append(act_int)
+                    elif cur_life_step < T_WARN:
+                        self.baseline_arousal.append(float(getattr(self, "arousal", 0.0)))
+
+                if self.t30_probe == "dream_recombine":
+                    if not self.rule_flipped:
+                        self.pre_flip_steps += 1
+                        if act_int == NB.EAT and dbat > -0.02:
+                            self.pre_flip_eats += 1
+                    else:
+                        self.post_flip_steps += 1
+                        hit_eat = 1.0 if (act_int == NB.EAT and dbat > -0.02) else 0.0
+                        self.post_flip_eats += int(hit_eat)
+                        self._recent_post_eats.append(hit_eat)
+                        win = self._recent_post_eats[-10:]
+                        pre_rate = self.pre_flip_eats / max(self.pre_flip_steps, 1)
+                        target_rate = max(0.05, 0.75 * pre_rate)
+                        if self.eat_recovery_steps is None and len(win) >= 5 and np.mean(win) >= target_rate:
+                            self.eat_recovery_steps = self.post_flip_steps
+
+                if self.t30_condition == "capacity_control" and act_int != NB.LOOK:
+                    self.cap_store.append((pos_before, act_int, dbat))
+                    if len(self.cap_store) > 24:
+                        self.cap_store.pop(0)
+
+            return action
+
+        def sleep_check(self):
+            before_len = len(self.buf) if hasattr(self, "buf") else 0
+            out = super().sleep_check()
+            if (
+                self.t30_probe == "dream_recombine"
+                and self.t30_condition == "core_plus_three"
+                and self.P.get("replay", False)
+                and hasattr(self, "buf")
+                and len(self.buf) >= 2
+            ):
+                created = 0
+                for _ in range(3):
+                    i1 = int(self.rng.integers(0, len(self.buf)))
+                    i2 = int(self.rng.integers(0, len(self.buf)))
+                    k1, d1, it1 = self.buf[i1]
+                    _k2, d2, it2 = self.buf[i2]
+                    d1_a = np.asarray(d1, dtype=float)
+                    d2_a = np.asarray(d2, dtype=float)
+                    if d1_a.shape == d2_a.shape:
+                        d_mix = 0.5 * d1_a + 0.5 * d2_a + self.rng.normal(0.0, 0.01, size=d1_a.shape)
+                    else:
+                        d_mix = d1
+                    blended_item = it1
+                    if isinstance(it1, tuple) and isinstance(it2, tuple) and len(it1) == len(it2):
+                        parts = []
+                        for a, b in zip(it1, it2):
+                            if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+                                parts.append(0.5 * (a + b))
+                            elif isinstance(a, np.ndarray) and isinstance(b, np.ndarray) and a.shape == b.shape:
+                                parts.append(0.5 * (a + b))
+                            else:
+                                parts.append(a)
+                        blended_item = tuple(parts)
+                    self.buf.append((k1, d_mix, blended_item))
+                    created += 1
+                    while len(self.buf) > 80:
+                        self.buf.pop(0)
+                self.synthetic_replay_count += created
+            _ = before_len
+            return out
+
+        def t30_summary(self) -> dict:
+            life_len = max(int(getattr(self, "life_steps", 0)), 1)
+            novel_total = self.novel_discoveries + self.novel_reuses
+            recovery = self.eat_recovery_steps if self.eat_recovery_steps is not None else max(self.post_flip_steps, 1)
+            mean_pre_ar = float(np.mean(self.pre_test_arousal)) if self.pre_test_arousal else 0.0
+            mean_base_ar = float(np.mean(self.baseline_arousal)) if self.baseline_arousal else 0.0
+            sm = getattr(self, "sm", None)
+            s_hits = int(getattr(sm, "self_hits", 0)) if sm is not None else 0
+            w_hits = int(getattr(sm, "world_hits", 0)) if sm is not None else 0
+            return {
+                "life_steps": int(getattr(self, "life_steps", 0)),
+                "use_cue": int(bool(self.use_cue)),
+                "pre_test_arousal": mean_pre_ar,
+                "arousal_shift_vs_base": mean_pre_ar - mean_base_ar,
+                "eat_recovery_steps": int(recovery),
+                "synthetic_replay_count": int(self.synthetic_replay_count),
+                "look_count": int(self.look_count),
+                "novel_total": int(novel_total),
+                "novel_per_100_steps": float(novel_total / life_len * 100.0),
+                "novel_per_look": float(novel_total / max(self.look_count, 1)),
+                "cap_hits_per_100_steps": float(self.cap_hits / life_len * 100.0),
+                "self_ratio": float(s_hits / (s_hits + w_hits)) if (s_hits + w_hits) else 0.0,
+            }
+
+    return T30Creature
+
+
+def run_t30_trial(
+    condition: str,
+    probe: str,
+    seed: int,
+    params=None,
+    kind: str = "B",
+    world: str = "survivable",
+    use_cue: bool = True,
+):
+    pillars = pillars_for_t30(condition)
+    agent_cls = make_t30_cls(
+        kind=kind,
+        params=params,
+        pillars=pillars,
+        condition=condition,
+        probe=probe,
+        use_cue=use_cue,
+    )
+    rng = np.random.default_rng(seed)
+    holder = {}
+
+    class _K(agent_cls):
+        def __init__(self, d, r):
+            super().__init__(d, r)
+            holder["c"] = self
+
+    # Womb phase
+    w_tiles, w_start, w_camp = L.make_world("womb", rng)
+    creature = _K(BASE_DIALS, rng)
+    creature.reset_body(w_start, "womb")
+    for _ in range(int(getattr(L, "GESTATION_STEPS", 10))):
+        if not getattr(creature, "alive", True):
+            break
+        creature.step(w_tiles, w_camp)
+
+    if hasattr(creature, "leave_womb"):
+        creature.leave_womb()
+
+    # Life phase
+    tiles, start, camp = L.make_world("hard" if world == "survivable" else world, rng)
+    creature.reset_body(start, "life")
+    comp = camp
+    cfg = getattr(L, "WORLD_PRESETS", {}).get(world, {})
+    life_limit = int(getattr(L, "LIFE_STEPS", 200))
+
+    for step_idx in range(life_limit):
+        if not getattr(creature, "alive", True):
+            break
+
+        # Early hardship pulse right after early cue window for cue learning
+        if probe == "aptitude_prep" and use_cue and step_idx == EARLY_CUE_END and hasattr(creature, "degrade"):
+            creature.degrade(0.015, 0.22, 0.15)
+        elif probe == "aptitude_prep" and use_cue and step_idx == EARLY_HARD_END and hasattr(creature, "degrade"):
+            creature.degrade(0.010, 0.25, 0.05)
+
+        # Main aptitude test onset at step 50
+        if probe == "aptitude_prep" and step_idx == T_TEST and hasattr(creature, "degrade"):
+            creature.degrade(0.025, 0.18, 0.25)
+
+        # Probe B tile flip at step 45
+        if probe == "dream_recombine" and step_idx == T_FLIP:
+            _flip_food_and_heat(tiles)
+            creature.rule_flipped = True
+
+        if hasattr(L, "move_companion"):
+            comp = L.move_companion(camp, comp, tiles, rng)
+
+        creature.step(tiles, comp)
+
+        push_p = float(cfg.get("push_p", 0.0)) if cfg else 0.0
+        if push_p > 0.0 and hasattr(L, "maybe_push"):
+            pushed = bool(L.maybe_push(creature, tiles, rng, p=push_p))
+            if pushed:
+                if hasattr(creature, "soak_after_push"):
+                    creature.soak_after_push(tiles, rng)
+                if getattr(creature, "sm", None) is not None and hasattr(creature.sm, "note_external"):
+                    creature.sm.note_external()
+
+    out = {
+        "condition": condition,
+        "probe": probe,
+        "seed": int(seed),
+        "use_cue": int(bool(use_cue)),
+        "survived_life": int(bool(getattr(creature, "alive", False))),
+    }
+    out.update(creature.t30_summary())
+    return out
+
+t30_analyze.py — Normalized & Recovery Metrics
+# t30_analyze.py
+import csv
+from collections import defaultdict
+import numpy as np
+from statsmodels_free import wilson, holm
+
+if __name__ == "__main__":
+    grouped = defaultdict(list)
+    with open("t30_results.csv", newline="") as f:
+        for row in csv.DictReader(f):
+            grouped[(row["probe"], row["condition"])].append(row)
+
+    for (probe, cond), rows in sorted(grouped.items()):
+        steps = np.array([float(r["life_steps"]) for r in rows])
+        surv = np.array([float(r["survived_life"]) for r in rows])
+        rec = np.array([float(r["eat_recovery_steps"]) for r in rows])
+        n_per_100 = np.array([float(r["novel_per_100_steps"]) for r in rows])
+        n_per_look = np.array([float(r["novel_per_look"]) for r in rows])
+        looks = np.array([float(r["look_count"]) for r in rows])
+        ar_shift = np.array([float(r["arousal_shift_vs_base"]) for r in rows])
+        lo, hi = wilson(int(surv.sum()), len(rows))
+        print(
+            f"{probe:15s} | {cond:16s} | surv={surv.mean():.2f} [{lo:.2f},{hi:.2f}] | "
+            f"steps={steps.mean():5.1f} | looks={looks.mean():5.1f} | "
+            f"nov/100={n_per_100.mean():4.2f} | nov/look={n_per_look.mean():4.3f} | "
+            f"rec={rec.mean():5.1f} | d_arousal={ar_shift.mean():+.3f}"
+        )
+
+Before Starting the 60-Seed Run
+ * Run a 3–5 seed smoke test with your B_1 weights and check look_count and life_steps across core_only, capacity_control, and core_plus_three first—if capacity_control still logs way more LOOK actions than core_plus_three, you can restrict cap_store updates to movement/foraging actions (act_int in NB.MOVE + (NB.EAT,)) so LOOK isn't reinforced at all.
+ * Once those normalized numbers look clean and unbiased, launch the full 60-seed t30_run.py sweep.

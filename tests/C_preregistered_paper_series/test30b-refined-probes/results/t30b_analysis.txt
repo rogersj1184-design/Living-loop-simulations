@@ -1,0 +1,158 @@
+TEST 30b full run: kind B, trained B_1, seeds 10000-10059. Cell means.
+probe            arm    condition         surv   life look/100
+aptitude_prep    cued   core_only         0.05  303.9     0.89
+aptitude_prep    cued   capacity_control  0.25  491.9    16.14
+aptitude_prep    cued   core_plus_three   0.25  514.1    11.36
+aptitude_prep    uncued core_only         0.05  282.2     0.95
+aptitude_prep    uncued capacity_control  0.50  629.4    35.35
+aptitude_prep    uncued core_plus_three   0.40  578.6     4.82
+dream_recombine  cued   core_only         0.07  252.4     1.06
+dream_recombine  cued   capacity_control  0.43  550.1    31.32
+dream_recombine  cued   core_plus_three   0.63  645.8     5.68
+novelty_craft    cued   core_only         0.03  239.4     0.97
+novelty_craft    cued   capacity_control  0.40  603.2    33.11
+novelty_craft    cued   core_plus_three   0.37  586.0     5.43
+
+PROBE A aptitude_prep (5 drills + final cue window 140-154, test hardship from 155)
+ alive at step 140 / completed final window, and cue-column weight change up to step 140:
+  core_only        cued   alive@140=0.73 full window=0.73 cue-col |dw|=0.0335
+  core_only        uncued alive@140=0.70 full window=0.70 cue-col |dw|=0.1166
+  capacity_control cued   alive@140=0.97 full window=0.97 cue-col |dw|=0.0867
+  capacity_control uncued alive@140=0.97 full window=0.97 cue-col |dw|=0.0467
+  core_plus_three  cued   alive@140=0.95 full window=0.95 cue-col |dw|=0.1172
+  core_plus_three  uncued alive@140=0.95 full window=0.95 cue-col |dw|=0.0296
+ metric: REST share in final cue window (PRIMARY)
+  core_only: cued - uncued (paired, both alive@140)              n=41/41 diff=  +0.015 95% CI [+0.004, +0.025] g=+0.42 p=0.0107 rank-p=0.0126
+      means cued=0.023 uncued=0.008
+  capacity_control: cued - uncued (paired, both alive@140)       n=57/57 diff=  +0.299 95% CI [+0.271, +0.328] g=+2.72 p=0.0000 rank-p=0.0000
+      means cued=0.322 uncued=0.022
+  core_plus_three: cued - uncued (paired, both alive@140)        n=57/57 diff=  +0.098 95% CI [+0.068, +0.128] g=+0.85 p=0.0000 rank-p=0.0000
+      means cued=0.122 uncued=0.023
+ metric: MOVE share in final cue window
+  core_only: cued - uncued (paired, both alive@140)              n=41/41 diff=  -0.034 95% CI [-0.052, -0.016] g=-0.57 p=0.0007 rank-p=0.0012
+      means cued=0.898 uncued=0.932
+  capacity_control: cued - uncued (paired, both alive@140)       n=57/57 diff=  +0.028 95% CI [-0.032, +0.088] g=+0.12 p=0.3648 rank-p=0.0496
+      means cued=0.218 uncued=0.189
+  core_plus_three: cued - uncued (paired, both alive@140)        n=57/57 diff=  -0.261 95% CI [-0.317, -0.205] g=-1.22 p=0.0000 rank-p=0.0000
+      means cued=0.620 uncued=0.881
+ metric: battery in steps 155-169 (after test onset)
+  core_only: cued - uncued (paired, both alive@140)              n=41/41 diff=  +0.126 95% CI [+0.066, +0.187] g=+0.64 p=0.0002 rank-p=0.0000
+      means cued=0.858 uncued=0.731
+  capacity_control: cued - uncued (paired, both alive@140)       n=57/57 diff=  -0.016 95% CI [-0.056, +0.023] g=-0.11 p=0.4175 rank-p=0.5173
+      means cued=0.847 uncued=0.864
+  core_plus_three: cued - uncued (paired, both alive@140)        n=57/57 diff=  +0.000 95% CI [-0.041, +0.042] g=+0.00 p=0.9820 rank-p=0.6650
+      means cued=0.740 uncued=0.739
+ metric: arousal in final cue window
+  core_only: cued - uncued (paired, both alive@140)              n=41/41 diff=  +0.016 95% CI [-0.011, +0.042] g=+0.18 p=0.2462 rank-p=0.6078
+      means cued=0.061 uncued=0.045
+  capacity_control: cued - uncued (paired, both alive@140)       n=57/57 diff=  +0.035 95% CI [-0.002, +0.072] g=+0.25 p=0.0691 rank-p=0.0670
+      means cued=0.223 uncued=0.188
+  core_plus_three: cued - uncued (paired, both alive@140)        n=57/57 diff=  -0.016 95% CI [-0.039, +0.007] g=-0.18 p=0.1693 rank-p=0.0898
+      means cued=0.085 uncued=0.101
+ metric: life length (secondary)
+  core_only: cued - uncued (paired, both alive@140)              n=41/41 diff= +32.878 95% CI [-40.142, +105.898] g=+0.14 p=0.3828 rank-p=0.4330
+      means cued=399.732 uncued=366.854
+  capacity_control: cued - uncued (paired, both alive@140)       n=57/57 diff=-147.351 95% CI [-219.362, -75.340] g=-0.53 p=0.0002 rank-p=0.0004
+      means cued=502.140 uncued=649.491
+  core_plus_three: cued - uncued (paired, both alive@140)        n=57/57 diff= -67.965 95% CI [-141.354, +5.425] g=-0.24 p=0.0749 rank-p=0.1329
+      means cued=538.719 uncued=606.684
+ metric: survived to 800 (secondary)
+  core_only: cued - uncued (paired, both alive@140)              n=41/41 diff=  +0.024 95% CI [-0.084, +0.132] g=+0.07 p=0.6603 rank-p=0.6547
+      means cued=0.073 uncued=0.049
+  capacity_control: cued - uncued (paired, both alive@140)       n=57/57 diff=  -0.281 95% CI [-0.442, -0.120] g=-0.45 p=0.0012 rank-p=0.0017
+      means cued=0.246 uncued=0.526
+  core_plus_three: cued - uncued (paired, both alive@140)        n=57/57 diff=  -0.158 95% CI [-0.311, -0.004] g=-0.27 p=0.0486 rank-p=0.0495
+      means cued=0.263 uncued=0.421
+  REST share in final cue window (PRIMARY): cue effect core_plus_three vs capacity_control n=57/57 diff=  -0.201 95% CI [-0.243, -0.160] g=-1.77 p=0.0000 rank-p=0.0000 holm-p=0.0000
+  REST share in final cue window (PRIMARY): cue effect core_plus_three vs core_only n=57/41 diff=  +0.084 95% CI [+0.052, +0.116] g=+0.91 p=0.0000 rank-p=0.0000 holm-p=0.0000
+  MOVE share in final cue window: cue effect core_plus_three vs capacity_control n=57/57 diff=  -0.289 95% CI [-0.371, -0.207] g=-1.28 p=0.0000 rank-p=0.0000 holm-p=0.0000
+  MOVE share in final cue window: cue effect core_plus_three vs core_only n=57/41 diff=  -0.227 95% CI [-0.285, -0.168] g=-1.34 p=0.0000 rank-p=0.0000 holm-p=0.0000
+  battery in steps 155-169 (after test onset): cue effect core_plus_three vs capacity_control n=57/57 diff=  +0.017 95% CI [-0.040, +0.074] g=+0.11 p=0.5630 rank-p=0.2476 holm-p=0.5630
+  battery in steps 155-169 (after test onset): cue effect core_plus_three vs core_only n=57/41 diff=  -0.126 95% CI [-0.199, -0.053] g=-0.71 p=0.0012 rank-p=0.0001 holm-p=0.0093
+  arousal in final cue window: cue effect core_plus_three vs capacity_control n=57/57 diff=  -0.051 95% CI [-0.095, -0.008] g=-0.43 p=0.0233 rank-p=0.0160 holm-p=0.1630
+  arousal in final cue window: cue effect core_plus_three vs core_only n=57/41 diff=  -0.032 95% CI [-0.067, +0.003] g=-0.37 p=0.0754 rank-p=0.0493 holm-p=0.3558
+  life length (secondary): cue effect core_plus_three vs capacity_control n=57/57 diff= +79.386 95% CI [-23.433, +182.204] g=+0.28 p=0.1330 rank-p=0.1574 holm-p=0.3991
+  life length (secondary): cue effect core_plus_three vs core_only n=57/41 diff=-100.843 95% CI [-204.371, +2.685] g=-0.38 p=0.0593 rank-p=0.0787 holm-p=0.3558
+  survived to 800 (secondary): cue effect core_plus_three vs capacity_control n=57/57 diff=  +0.123 95% CI [-0.100, +0.345] g=+0.20 p=0.2814 rank-p=0.2608 holm-p=0.5628
+  survived to 800 (secondary): cue effect core_plus_three vs core_only n=57/41 diff=  -0.182 95% CI [-0.370, +0.005] g=-0.36 p=0.0600 rank-p=0.0678 holm-p=0.3558
+
+PROBE B dream_recombine
+  core_only        reached flip=0.83 alive@flip+100=0.50 alive@flip+200=0.37 synth replay=0.0
+  capacity_control reached flip=0.97 alive@flip+100=0.85 alive@flip+200=0.85 synth replay=0.0
+  core_plus_three  reached flip=0.95 alive@flip+100=0.87 alive@flip+200=0.87 synth replay=47.8
+ metric: recovery steps | alive at flip+200 (lower=better)
+  core_only        n=22 mean=21.409 sd=3.788
+  capacity_control n=51 mean=26.569 sd=10.980
+  core_plus_three  n=52 mean=22.231 sd=4.382
+ metric: fraction recovered | alive at flip+200
+  core_only        n=22 mean=1.000 sd=0.000
+  capacity_control n=51 mean=1.000 sd=0.000
+  core_plus_three  n=52 mean=1.000 sd=0.000
+ metric: rolling eat-rate slope, first 100 post-flip steps (per 100 steps)
+  core_only        n=30 mean=-0.002 sd=0.035
+  capacity_control n=51 mean=0.030 sd=0.084
+  core_plus_three  n=52 mean=0.004 sd=0.037
+ metric: survival to flip+200
+  core_only        n=60 mean=0.367 sd=0.486
+  capacity_control n=60 mean=0.850 sd=0.360
+  core_plus_three  n=60 mean=0.867 sd=0.343
+ metric: life length
+  core_only        n=60 mean=252.417 sd=236.565
+  capacity_control n=60 mean=550.133 sd=274.204
+  core_plus_three  n=60 mean=645.767 sd=260.187
+  recovery steps | alive at flip+200 (lower=better): core_plus_three vs capacity_control n=52/51 diff=  -4.338 95% CI [-7.578, -1.097] g=-0.52 p=0.0108 rank-p=0.0550 holm-p=0.0865
+  recovery steps | alive at flip+200 (lower=better): core_plus_three vs core_only n=52/22 diff=  +0.822 95% CI [-1.159, +2.803] g=+0.19 p=0.4204 rank-p=0.4230 holm-p=1.0000
+  fraction recovered | alive at flip+200: core_plus_three vs capacity_control n=52/51 diff=  +0.000 95% CI [+0.000, +0.000] g=+0.00 p=1.0000 rank-p=1.0000 holm-p=1.0000
+  fraction recovered | alive at flip+200: core_plus_three vs core_only n=52/22 diff=  +0.000 95% CI [+0.000, +0.000] g=+0.00 p=1.0000 rank-p=1.0000 holm-p=1.0000
+  rolling eat-rate slope, first 100 post-flip steps (per 100 steps): core_plus_three vs capacity_control n=52/51 diff=  -0.026 95% CI [-0.051, -0.001] g=-0.40 p=0.0462 rank-p=0.0907 holm-p=0.3234
+  rolling eat-rate slope, first 100 post-flip steps (per 100 steps): core_plus_three vs core_only n=52/30 diff=  +0.006 95% CI [-0.010, +0.022] g=+0.16 p=0.4796 rank-p=0.3479 holm-p=1.0000
+  survival to flip+200: core_plus_three vs capacity_control      n=60/60 diff=  +0.017 95% CI [-0.109, +0.142] g=+0.05 p=0.7956 rank-p=0.7977 holm-p=1.0000
+  survival to flip+200: core_plus_three vs core_only             n=60/60 diff=  +0.500 95% CI [+0.350, +0.650] g=+1.18 p=0.0000 rank-p=0.0000 holm-p=0.0000
+  life length: core_plus_three vs capacity_control               n=60/60 diff= +95.633 95% CI [-0.014, +191.281] g=+0.36 p=0.0524 rank-p=0.0317 holm-p=0.3234
+  life length: core_plus_three vs core_only                      n=60/60 diff=+393.350 95% CI [+304.369, +482.331] g=+1.57 p=0.0000 rank-p=0.0000 holm-p=0.0000
+
+PROBE C novelty_craft (combo = REST then a move onto HEAT/COLD)
+ metric: novel combo uses per non-LOOK action
+  core_only        n=60 mean=0.0000
+  capacity_control n=60 mean=0.0015
+  core_plus_three  n=60 mean=0.0016
+ metric: novel combo uses per 100 life steps
+  core_only        n=60 mean=0.0000
+  capacity_control n=60 mean=0.1070
+  core_plus_three  n=60 mean=0.1530
+ metric: fraction that discovered the combo
+  core_only        n=60 mean=0.0000
+  capacity_control n=60 mean=0.3000
+  core_plus_three  n=60 mean=0.5333
+ metric: reuses per 100 steps after first discovery (discoverers only)
+  core_only        n=0 mean=nan
+  capacity_control n=18 mean=0.3889
+  core_plus_three  n=32 mean=0.0476
+ metric: reuses (raw)
+  core_only        n=60 mean=0.0000
+  capacity_control n=60 mean=0.0833
+  core_plus_three  n=60 mean=0.0833
+ metric: combo uses (raw)
+  core_only        n=60 mean=0.0000
+  capacity_control n=60 mean=0.5000
+  core_plus_three  n=60 mean=1.0500
+ metric: LOOK per 100 steps (action-mix check)
+  core_only        n=60 mean=0.9717
+  capacity_control n=60 mean=33.1087
+  core_plus_three  n=60 mean=5.4336
+  novel combo uses per non-LOOK action: core_plus_three vs capacity_control n=60/60 diff=  +0.000 95% CI [-0.001, +0.001] g=+0.06 p=0.7606 rank-p=0.0595 holm-p=1.0000
+  novel combo uses per non-LOOK action: core_plus_three vs core_only n=60/60 diff=  +0.002 95% CI [+0.001, +0.002] g=+1.16 p=0.0000 rank-p=0.0000 holm-p=0.0000
+  novel combo uses per 100 life steps: core_plus_three vs capacity_control n=60/60 diff=  +0.046 95% CI [-0.041, +0.133] g=+0.19 p=0.3028 rank-p=0.0130 holm-p=1.0000
+  novel combo uses per 100 life steps: core_plus_three vs core_only n=60/60 diff=  +0.153 95% CI [+0.106, +0.200] g=+1.16 p=0.0000 rank-p=0.0000 holm-p=0.0000
+  fraction that discovered the combo: core_plus_three vs capacity_control n=60/60 diff=  +0.233 95% CI [+0.060, +0.406] g=+0.48 p=0.0093 rank-p=0.0099 holm-p=0.0736
+  fraction that discovered the combo: core_plus_three vs core_only n=60/60 diff=  +0.533 95% CI [+0.406, +0.661] g=+1.49 p=0.0000 rank-p=0.0000 holm-p=0.0000
+  reuses per 100 steps after first discovery (discoverers only): core_plus_three vs capacity_control n=32/18 diff=  -0.341 95% CI [-0.900, +0.218] g=-0.46 p=0.2477 rank-p=0.4783 holm-p=1.0000
+  reuses per 100 steps after first discovery (discoverers only): core_plus_three vs core_only too few observations
+  reuses (raw): core_plus_three vs capacity_control              n=60/60 diff=  +0.000 95% CI [-0.110, +0.110] g=+0.00 p=1.0000 rank-p=0.7562 holm-p=1.0000
+  reuses (raw): core_plus_three vs core_only                     n=60/60 diff=  +0.083 95% CI [+0.013, +0.154] g=+0.42 p=0.0241 rank-p=0.0234 holm-p=0.1443
+  combo uses (raw): core_plus_three vs capacity_control          n=60/60 diff=  +0.550 95% CI [+0.144, +0.956] g=+0.48 p=0.0092 rank-p=0.0093 holm-p=0.0736
+  combo uses (raw): core_plus_three vs core_only                 n=60/60 diff=  +1.050 95% CI [+0.709, +1.391] g=+1.10 p=0.0000 rank-p=0.0000 holm-p=0.0000
+  LOOK per 100 steps (action-mix check): core_plus_three vs capacity_control n=60/60 diff= -27.675 95% CI [-30.384, -24.966] g=-3.63 p=0.0000 rank-p=0.0000 holm-p=0.0000
+  LOOK per 100 steps (action-mix check): core_plus_three vs core_only n=60/60 diff=  +4.462 95% CI [+3.632, +5.292] g=+1.91 p=0.0000 rank-p=0.0000 holm-p=0.0000
+ action-mix check: Spearman correlation between LOOK/100 and novel uses per non-LOOK action, pooled over conditions
+  rho=+0.303 p=0.0000
