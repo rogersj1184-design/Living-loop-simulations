@@ -6,7 +6,7 @@ Credits: James Earl Rogers IV (author, idea); Nori (AI research partner), design
 James) and checked in pilot 2. Later the same day James decided the learning rate should be per-creature and
 heritable (pilot 3). PLAN.md was LOCKED on Dec 14, 2026, 10:58 AM PT (approved by James 10:57 AM PT), SHA-256 472654dda59acb4a2e3103b9f5aafbeef91390a0c1a5d3a907ce29db4649bdcc
 (see LOCK.txt). Before locking, James acknowledged the capacity_control social decline seen in the pilots and the
-4-lineage limit on the fast-learner question. The confirmatory results are in results/.
+4-lineage limit on the fast-learner question. The confirmatory run was done the same day; results are in results/RESULTS.md.
 
 ## Why
 Test 31 was a clean negative / boundary result: abundance and leisure alone, for a solitary creature, did not give
