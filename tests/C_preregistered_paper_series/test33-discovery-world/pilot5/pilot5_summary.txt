@@ -1,0 +1,46 @@
+Test 33 pilot 5 summary (exploratory, not locked), Dec 14, 2026
+Design: pilot 4 rules (free-will childhood, two-parent birth-brain inheritance), full condition, seeds 33601-33606, 6 lineages x 15 generations per arm, 99.6 s wall.
+Arms: p4base (pilot 4 rules), mandatory (5a hard stay-near-parents rule during childhood; copying stays the child's choice),
+remove (5b remove the first witnessed purposeful discoverer 200 steps = half a generation later; if that falls after step 400, the removal carries into the next generation, where the inventor returns as a parent),
+techtree (5c: shells left by eaten cracked nuts + water = cup; stick + sharp stone = better cracker; windbreak pile + leaf = roofed shelter), all3 (a+b+c).
+Fixes before the run: tech-tree pairs could only be formed by dropping while standing on the target tile, so pushes could never make them; pushes onto matching pairs are now allowed. Pilot 4 still reproduces (seed 33401 full, generations 0-2 survived 7, 6, 7).
+
+arm        survival  discoverers  strict  piles/gen  cracks/gen  lean cracked share  near parents  near other adults  near peers  parent share of childhood copies
+p4base     0.639     97/720       17      3.96       11.83       0.187               0.502         0.668              0.812       0.173
+mandatory  0.744     111/720      13      3.42       12.09       0.142               0.605         0.608              0.753       0.215
+remove     0.633     98/720       11      4.34       11.52       0.187               0.508         0.660              0.812       0.162
+techtree   0.660     52/720        5      2.89        9.33       0.120               0.539         0.671              0.807       0.174
+all3       0.781     72/720        7      3.17       10.44       0.135               0.630         0.625              0.769       0.209
+
+Discoverer share by generation: flat in every arm (no ratchet). Traits: tinkering baseline falls from 0.174 to 0.081-0.095 in every arm, faster than or like the neutral control; curiosity falls to about 0.02. Parent-following preference fell in p4base (0.606 -> 0.430), remove and techtree, and stayed high in mandatory (0.639) and all3 (0.647), where following is forced anyway.
+
+(a) Mandatory childhood: kids spent 60.5% of childhood steps near parents (50.2% with free choice), copied parents more (21.5% vs 17.3% of childhood copies), and survived better (0.744 vs 0.639). Forcing kids near parents helped survival here, the opposite of what a cost of lost freedom would predict; likely because parents and shelter/food areas overlap, or because free choice sends kids wandering. Discoverers slightly higher (111 vs 97).
+
+(b) Remove inventor:
+remove arm: 42 witnessed inventors in 90 generation-runs; all were removed (20 in the same generation, 22 carried into the next generation as a returning parent). 30 of 42 removals hit a living inventor.
+  Same-generation removals (20): others' cracks per 100 steps 2.02 between discovery and removal vs 1.49 after; at least one later crack by someone else after 65% of removals; on average 1.15 other crackers afterwards.
+  Carried removals (22): others' cracks per 100 steps 2.71 in the discovery generation after discovery vs 2.23 in the next generation after removal; someone else cracked after 100%; on average 4.09 others.
+all3 arm: 34 inventors; same-generation removals 11 (others' rate 1.18 -> 0.62, someone else cracked after 45%); carried 21 (4.34 -> 1.93, 100%).
+Cracking declines naturally over a generation in every arm (p4base: 7.9 cracks per 100 steps in steps 0-50, 1.1 in steps 350-400), so part of the drop after removal is time, not the loss.
+Discoverer share overall was unchanged by removal (remove 0.136 vs p4base 0.135).
+Caveat: a carried removal blocks that next generation from naming its own inventor, so later removals in that lineage are skipped.
+Reading: techniques are not held by one inventor; other creatures keep cracking after the inventor is gone, mostly because cracking is common and often accidental, not because of a stored tradition.
+
+(c) Tech tree:
+techtree arm: 413 better crackers, 39 cups, 17 roofed shelters made by creatures (all3: 451, 42, 10). None made by nature.
+Better crackers were never used: 0 nut_cracker cracks in either arm. Cups were drunk 13 times (techtree) and 7 (all3). Roofed shelters give no extra benefit over a plain windbreak (shelter code unchanged).
+Inventing lives (made at least one invention kind): 320/720 techtree, 344/720 all3. Distinct kinds per inventing life: techtree 1 kind 298, 2 kinds 21, 3 kinds 1; all3 1 kind 324, 2 kinds 20. So building on ideas across kinds is rare.
+Inventors were not more tinkering-prone: above-median tinkering baseline invented at 0.458 vs 0.431 below median (techtree); all3 0.461 vs 0.494.
+Inventions did not grow across generations: crackers per generation 21, 19, 25 ... 23; cups and roofs rare throughout.
+Discoverers halved in tech-tree arms (52 and 72 of 720 vs 97), probably because shells, leaves and sharp stones crowd the grid and soak up pushes.
+Reading: second-level combinations get made, mostly better crackers by pushing, but they are not used, not improved, and not accumulated. No ratchet.
+
+Modified copies and contagion (from cascade logs; refinement = a mutated copy followed by a gain):
+pilot 3 full 161 refinements by 144 lives (55 refiners below-median tinkering); pilot 4 full 119 by 107 (46 below median);
+pilot 5 refinements: p4base 126, mandatory 124, remove 111, techtree 118, all3 142. So creatures do modify copied routines, and many modifiers are not natural tinkerers.
+Whether a modification improved on the copied original is not logged, so "improved" cannot be answered from these data.
+Does witnessing a refinement convert non-tinkerers? Surviving below-median-tinkering lives, share that later made a successful refinement:
+  pilot 3 full: targeted 0.084 vs non-targets 0.136; pilot 4 full: 0.171 vs 0.088;
+  pilot 5: p4base 0.203 vs 0.105; mandatory 0.220 vs 0.097; remove 0.288 vs 0.094; techtree 0.071 vs 0.110; all3 0.128 vs 0.089.
+  Crack share and discoverer share of targets vs non-targets are about equal or mixed.
+Reading: witnessing sometimes goes with more later refinement, but not consistently, and targets are creatures that happened to be near a refiner, so proximity confounds it. No clear conversion effect.

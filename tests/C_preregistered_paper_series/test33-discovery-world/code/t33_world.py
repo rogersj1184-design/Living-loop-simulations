@@ -104,6 +104,27 @@ TINK_LIFE_CAP = 0.30       # max rise above the inherited baseline within one li
 
 PARAMS = None
 
+# ---- pilot 4: free-will childhood and two-parent brain inheritance (off = pilot 3 rules) ----
+P4 = False                 # pilot 4 childhood: parent bias is a preference the child acts on by its own choice
+BRAIN_TWO_PARENT = False   # pilot 4: brain inherited from the two genetic parents (know-how still learned, not inherited)
+BRAIN_MIX_NOISE = 0.05
+PF_LO, PF_HI = 0.30, 0.90  # heritable parent-following preference, gen 0 range
+PF_MUT_SD = 0.08
+PF_CLIP = (0.02, 0.98)
+PL_LO, PL_HI = 0.40, 0.90  # heritable parent-learning preference, gen 0 range
+PL_MUT_SD = 0.08
+PL_CLIP = (0.05, 0.95)
+P_COPY_OTHER_YOUNG = 0.5   # young creature's chance to copy a witnessed non-parent (adult or peer), fixed
+NEAR = 2                   # "near" = Manhattan distance <= 2
+
+# ---- pilot 5 (exploratory) ----
+MANDATORY_CHILD = False    # (a) hard stay-near rule during childhood; copying stays the child's own choice
+REMOVE_INVENTOR = False    # (b) remove the first witnessed purposeful discoverer half a generation later
+REMOVE_DELAY = 200
+TECH_TREE = False          # (c) second-level hidden combinations built on earlier ones
+N_LEAF, N_SHARP, N_WATER = 6, 3, 3
+CUP_DRINK, CUP_DRINKS = 0.15, 3
+
 
 def max_seq_repeat(c):
     from collections import Counter
@@ -159,6 +180,17 @@ def inherit_neutral(seed, gen, cid, parents):
     logs = [np.log(p.neutral) for p in parents]
     base = r.uniform(min(logs), max(logs))
     return float(np.clip(np.exp(base + r.normal(0, TINK_MUT_SD)), *TINK_CLIP))
+
+
+def draw_pref(seed, cid, tag, lo, hi):
+    r = np.random.default_rng([int(seed), 0, int(cid), tag])
+    return float(r.uniform(lo, hi))
+
+
+def inherit_pref(seed, gen, cid, parents, attr, tag, sd, clip):
+    r = np.random.default_rng([int(seed), int(gen), int(cid), tag])
+    vals = [getattr(p, attr) for p in parents]
+    return float(np.clip(r.uniform(min(vals), max(vals)) + r.normal(0, sd), *clip))
 
 
 def make_cls(condition):
@@ -244,6 +276,14 @@ class World:
             objs[interior[i]] = ["stick"]; i += 1
         for _ in range(N_SLOPE):
             slopes.add(interior[i]); i += 1
+        self.water = set()
+        if TECH_TREE:
+            for _ in range(N_LEAF):
+                objs[interior[i]] = ["leaf"]; i += 1
+            for _ in range(N_SHARP):
+                objs[interior[i]] = ["sharp"]; i += 1
+            for _ in range(N_WATER):
+                self.water.add(interior[i]); i += 1
         starts = interior[i:i + self.group]
         # natural demonstrations need rocks that sit on slopes with a nut just downhill: seed up to 2 such pairs
         placed = 0
@@ -309,6 +349,8 @@ class World:
             c.tinker = draw_tinker(self.seed, i)
             c.tinker_base = c.tinker
             c.neutral = draw_neutral(self.seed, i)
+            c.p_follow_par = draw_pref(self.seed, i, 33041, PF_LO, PF_HI)
+            c.p_learn_par = draw_pref(self.seed, i, 33042, PL_LO, PL_HI)
             self.everyone.append(c)
         self.prev_adults = None
 
@@ -322,14 +364,22 @@ class World:
         for i in range(self.group):
             c = self._new(i, np.random.default_rng([self.seed, gen, i, 7]))
             self._gestate(c)
-            src = old[int(self.rng.choice(top))]
-            c.w = PARAMS + COPY_ALPHA * (src.w - PARAMS) + self.rng.normal(0, COPY_SD_W, src.w.shape)
-            c.birth_w = c.w.copy()
             p1 = old[int(gp_rng.choice(len(old), p=fit / fit.sum()))]
             q = fit.copy(); q[p1.cid] = 0.0
             if q.sum() <= 0:
                 q = fit
             p2 = old[int(gp_rng.choice(len(old), p=q / q.sum()))]
+            if BRAIN_TWO_PARENT:
+                # pilot 4: brain from the two genetic parents (their inherited birth brains);
+                # routines learned during life are not passed on
+                mid = 0.5 * (p1.birth_w + p2.birth_w)
+                c.w = PARAMS + COPY_ALPHA * (mid - PARAMS) + self.rng.normal(0, BRAIN_MIX_NOISE, mid.shape)
+            else:
+                src = old[int(self.rng.choice(top))]
+                c.w = PARAMS + COPY_ALPHA * (src.w - PARAMS) + self.rng.normal(0, COPY_SD_W, src.w.shape)
+            c.birth_w = c.w.copy()
+            c.p_follow_par = inherit_pref(self.seed, gen, i, [p1, p2], "p_follow_par", 33041, PF_MUT_SD, PF_CLIP)
+            c.p_learn_par = inherit_pref(self.seed, gen, i, [p1, p2], "p_learn_par", 33042, PL_MUT_SD, PL_CLIP)
             if self.cfg["curiosity"]:
                 c.curiosity = inherit_curiosity(self.seed, gen, i, [p1, p2])
             c.parent_cid = p1.cid
@@ -349,6 +399,7 @@ class World:
         a.w = o.w.copy()
         a.curiosity = 0.0
         a.is_parent = True
+        a.routines = list(getattr(o, "routines", []))   # pilot 4: adults keep the routines they learned in life
         return a
 
     # ------------------------------------------------------------- physics helpers
@@ -385,9 +436,42 @@ class World:
                 return
             self.nuts.add(p)
             return
+        if TECH_TREE:
+            if obj == "shell" and p in getattr(self, "water", set()):
+                self.cups[p] = CUP_DRINKS
+                self.inventions.append(dict(t=t, kind="cup", actor=actor, cause=cause))
+                return
+            if (obj == "stick" and "sharp" in self.objs_at(p)) or (obj == "sharp" and "stick" in self.objs_at(p)):
+                self.objs.setdefault(p, []).append(obj)
+                self.objs[p].append("cracker")
+                self.inventions.append(dict(t=t, kind="better_cracker", actor=actor, cause=cause))
+                return
+            if obj == "nut" and "cracker" in self.objs_at(p):
+                self.objs.setdefault(p, []).append("nut")
+                self.crack(p, cause, t, actor, "nut_cracker")
+                self.objs[p].remove("nut")
+                return
+            if obj == "leaf" and sum(1 for o in self.objs_at(p) if o == "stick") >= PILE_WINDBREAK:
+                self.objs.setdefault(p, []).append("leaf")
+                self.inventions.append(dict(t=t, kind="roofed_shelter", actor=actor, cause=cause))
+                return
         self.objs.setdefault(p, []).append(obj)
         if obj == "stick" and sum(1 for o in self.objs[p] if o == "stick") >= PILE_WINDBREAK:
             self.piles.append(dict(t=t, pos=p, cause=cause, actor=actor))
+
+    def _pair_ok(self, carry, p):
+        here = self.objs_at(p)
+        if carry == "shell" and p in getattr(self, "water", set()):
+            return True
+        if carry == "stick" and "sharp" in here:
+            return True
+        if carry == "sharp" and "stick" in here:
+            return True
+        if carry == "leaf" and sum(1 for o in here if o == "stick") >= PILE_WINDBREAK:
+            return True
+        if carry == "nut" and "cracker" in here:
+            return True
+        return False
 
     def remove_obj(self, p, obj):
         self.objs[p].remove(obj)
@@ -402,6 +486,20 @@ class World:
         self.lean_hidden = set()
         self.n_nut = N_NUT_P3 if N_NUT_P3 else N_NUT
         self.cracked = set()
+        self.cups = {}          # tile -> drinks left
+        self.inventions = []    # dict(t, kind, actor, cause)
+        self.inventor = None    # (cid, gen) of first witnessed purposeful discoverer
+        self.remove_at = None
+        self.removed = None
+        # pilot 5b: a removal due after the end of a generation carries into the next one (the inventor returns as a parent)
+        pend = getattr(self, "pending_removal", None)
+        self.pending_removal = None
+        if REMOVE_INVENTOR and pend is not None:
+            pc = [o for o in (self.prev_adults or []) if o.cid == pend[0]]
+            if pc:
+                self.inventor = pc[0]
+                self.remove_at = pend[1]
+                self.carried_removal = True
         kids = self.everyone
         parents = []
         if self.cfg["childhood"] and self.prev_adults is not None:
@@ -422,7 +520,8 @@ class World:
             c.imitations = 0
             c.acts = []
             c.imit_queue = []
-            c.routines = []
+            if not (P4 and getattr(c, "is_parent", False)):
+                c.routines = []          # pilot 4: returning adults keep the routines they learned
             c.refine_track = None
             c.wind_hits = 0
             c.sheltered = 0
@@ -448,6 +547,11 @@ class World:
             c.sheltered = 0
             c.lean_food_val = c.lean_crack_val = c.rich_food_val = c.rich_crack_val = 0.0
             c.lean_eats_cracked = 0
+        for c in kids:
+            c.ch_steps = c.ch_near_par = c.ch_near_adult = c.ch_near_peer = 0
+            c.ch_choice_parent = c.ch_choice_other = c.ch_choice_own = 0
+            c.ch_copy_parent = c.ch_copy_other_adult = c.ch_copy_peer = c.ch_copy_nature = 0
+            c.adult_steps = c.adult_near_par = 0
         self.cracks, self.piles = [], []
         self.refine_events, self.cascade = [], []
         pending = []       # witnessed events: dict(t, pos, actor, seq, cause)
@@ -507,9 +611,18 @@ class World:
                             c.temp = float(max(0.0, c.temp - WIND_COLD))   # pilot 2: cold wind chills the unsheltered
                         c.wind_hits += 1
                         c.check_alive()
+            if REMOVE_INVENTOR and self.remove_at is not None and self.removed is None and t >= self.remove_at:
+                inv = self.inventor
+                self.removed = dict(cid=inv.cid, t=t, alive_before=bool(inv.alive), carried=int(getattr(self, "carried_removal", False)))
+                self.carried_removal = False
+                if inv.alive:
+                    inv.alive = False
+                    inv.death = "removed"
             # observational learning: resolve witnessed events
             self._resolve_witness(t, pending, stats, final=False)
         self._resolve_witness(self.gen_steps + WITNESS_WIN, pending, stats, final=True)
+        if REMOVE_INVENTOR and self.remove_at is not None and self.removed is None and self.inventor is not None:
+            self.pending_removal = (self.inventor.cid, self.remove_at - self.gen_steps)
         self.everyone = kids
         return self._summarize(gen, stats)
 
@@ -539,6 +652,59 @@ class World:
             self.lean_hidden = set(fl) - keep
         else:
             self.lean_hidden = set()
+
+    def _parents_of(self, c):
+        ids = {getattr(c, "parent_cid", -1), getattr(c, "parent2_cid", -2)}
+        return [pc for pc in (self.prev_adults or []) if pc.alive and pc.cid in ids]
+
+    @staticmethod
+    def _dist(a, b):
+        return abs(a.x - b.x) + abs(a.y - b.y)
+
+    def _step_toward(self, c, o):
+        dx, dy = o.x - c.x, o.y - c.y
+        if abs(dx) >= abs(dy):
+            return 1 if dx > 0 else 3
+        return 2 if dy > 0 else 0
+
+    def _child_choice(self, c):
+        """Pilot 4: a young creature picks among options with its own preferences. Nothing is forced."""
+        c._chosen_action = None
+        allp = self._parents_of(c)
+        pars = [p for p in allp if self._dist(p, c) > 1]
+        others = [o for o in self.everyone if o is not c and o.alive and o not in allp and self._dist(o, c) > 1]
+        pf = c.p_follow_par
+        opts, wts = ["own"], [1.0 - pf]
+        if pars:
+            opts.append("parent"); wts.append(pf)
+        if others:
+            opts.append("other"); wts.append(0.5 * (1.0 - pf) if pars else 0.5)
+        wts = np.array(wts, float); wts = wts / wts.sum()
+        pick = opts[int(c.rng.choice(len(opts), p=wts))]
+        if pick == "parent":
+            tgt = min(pars, key=lambda p: self._dist(p, c))
+            c._chosen_action = self._step_toward(c, tgt); c.ch_choice_parent += 1; c.follow_steps += 1
+        elif pick == "other":
+            tgt = min(others, key=lambda o: self._dist(o, c))
+            c._chosen_action = self._step_toward(c, tgt); c.ch_choice_other += 1
+        else:
+            c.ch_choice_own += 1
+
+    def _proximity(self, c):
+        pars = self._parents_of(c)
+        if not pars and not self.prev_adults:
+            return
+        near_par = any(self._dist(p, c) <= NEAR for p in pars)
+        if getattr(c, "childhood", False):
+            c.ch_steps += 1
+            c.ch_near_par += int(near_par)
+            adults = [o for o in self.everyone if getattr(o, "is_parent", False) and o.alive and o not in pars]
+            peers = [o for o in self.kids if o is not c and o.alive]
+            c.ch_near_adult += int(any(self._dist(o, c) <= NEAR for o in adults))
+            c.ch_near_peer += int(any(self._dist(o, c) <= NEAR for o in peers))
+        elif pars:
+            c.adult_steps += 1
+            c.adult_near_par += int(near_par)
 
     def _sheltered(self, p):
         for (x, y), lst in self.objs.items():
@@ -592,14 +758,25 @@ class World:
         c.feel_now(v, body)
         ctx = c.context(v, body, c.food_target(v))
         # refined routine replay (copy then refine): reuse own best kept routine occasionally
-        if not c.imit_queue and c.routines and not getattr(c, "is_parent", False) and c.rng.random() < 0.02:
+        if not c.imit_queue and c.routines and (P4 or not getattr(c, "is_parent", False)) and c.rng.random() < 0.02:
             best = max(c.routines, key=lambda r_: r_[1])
             if best[1] > 0:
                 c.imit_queue = list(best[0]); c.refined_used += 1
         imitating = bool(c.imit_queue)
         a = int(c.policy(ctx))
-        # childhood: follow the genetic parent when farther than 1 tile
-        if getattr(c, "childhood", False) and not imitating and a in L.MOVE_ACTS:
+        # pilot 5a: hard stay-near rule during childhood (movement only; copying stays the child's choice)
+        if MANDATORY_CHILD and getattr(c, "childhood", False) and not imitating and a in L.MOVE_ACTS:
+            pars = [q for q in self._parents_of(c)]
+            if pars:
+                tgt = min(pars, key=lambda q: self._dist(q, c))
+                if self._dist(tgt, c) > NEAR:
+                    a = self._step_toward(c, tgt); c.follow_steps += 1
+        # pilot 4: the child itself chooses whether to head toward a parent, another creature, or follow its own policy
+        elif P4 and getattr(c, "childhood", False) and not imitating and a in L.MOVE_ACTS:
+            self._child_choice(c)
+            a = c._chosen_action if c._chosen_action is not None else a
+        # childhood (pilot 3 and earlier): follow the genetic parent when farther than 1 tile
+        elif (not P4) and getattr(c, "childhood", False) and not imitating and a in L.MOVE_ACTS:
             par = self._parent_of(c)
             if par is not None and par.alive and abs(par.x - c.x) + abs(par.y - c.y) > 1 and c.rng.random() < P_FOLLOW:
                 dx, dy = par.x - c.x, par.y - c.y
@@ -609,6 +786,8 @@ class World:
                     a = 2 if dy > 0 else 0
                 c.follow_steps += 1
         c.acts.append(a)
+        if not getattr(c, "is_parent", False):
+            self._proximity(c)
         if imitating and c.refine_track is not None:
             c.refine_track["left"] -= 1
         pos0 = (c.x, c.y)
@@ -660,11 +839,24 @@ class World:
                 if obj == "stick":
                     dest_ok = can and r not in self.nuts and r not in self.food and r not in self.cracked and \
                         all(o == "stick" for o in self.objs_at(r)) and not any(o.alive and (o.x, o.y) == r for o in self.everyone)
+                    if TECH_TREE and can and not dest_ok and "sharp" in self.objs_at(r) \
+                            and not any(o.alive and (o.x, o.y) == r for o in self.everyone):
+                        dest_ok = True      # pilot 5: a stick can be pushed onto a sharp stone
                 elif obj == "nut":
                     dest_ok = can and (self.free_for_object(r) or (all(o == "stick" for o in self.objs_at(r)) and bool(self.objs_at(r))
                                        and r not in self.nuts and not any(o.alive and (o.x, o.y) == r for o in self.everyone)))
-                else:  # rock
+                    if TECH_TREE and can and not dest_ok and "cracker" in self.objs_at(r) \
+                            and not any(o.alive and (o.x, o.y) == r for o in self.everyone):
+                        dest_ok = True      # pilot 5: a nut can be pushed onto a better cracker
+                else:  # rock (and, in pilot 5, leaf, sharp stone, shell, cracker)
                     dest_ok = can and (self.free_for_object(r) or (r in self.nuts and not self.objs_at(r)))
+                    if TECH_TREE and can and not dest_ok and not any(o.alive and (o.x, o.y) == r for o in self.everyone):
+                        if obj == "shell" and r in self.water:
+                            dest_ok = True  # pilot 5: a shell can be pushed onto water
+                        elif obj == "sharp" and "stick" in self.objs_at(r) and r not in self.nuts:
+                            dest_ok = True  # pilot 5: a sharp stone can be pushed onto a stick
+                        elif obj == "leaf" and sum(1 for o in self.objs_at(r) if o == "stick") >= PILE_WINDBREAK:
+                            dest_ok = True  # pilot 5: a leaf can be pushed onto a windbreak pile
                 if not dest_ok:
                     if STEP_ONTO_BLOCKED:
                         c.x, c.y = q      # pilot 2: object that cannot be pushed is stepped over (stood on), not a wall
@@ -707,7 +899,8 @@ class World:
                 c.pickups += 1
                 return "pickup"
             # drop
-            if self.objs_at(p) and not (c.carry == "stick" and all(o == "stick" for o in self.objs_at(p))):
+            if self.objs_at(p) and not (c.carry == "stick" and all(o == "stick" for o in self.objs_at(p))) \
+                    and not (TECH_TREE and self._pair_ok(c.carry, p)):
                 return ""
             if p in self.food or p in self.cracked:
                 return ""
@@ -742,7 +935,15 @@ class World:
                     c.lean_crack_val += NUT_GAIN; c.lean_eats_cracked += 1
                 else:
                     c.rich_crack_val += NUT_GAIN
+                if TECH_TREE:
+                    self.objs.setdefault(p, []).append("shell")
                 return "eat_cracked"
+            if TECH_TREE and p in self.cups and self.cups[p] > 0:
+                c.battery = min(1.0, c.battery + CUP_DRINK)
+                c.food_value += CUP_DRINK
+                self.cups[p] -= 1
+                c.cup_drinks = getattr(c, "cup_drinks", 0) + 1
+                return "drink"
             return ""
         if a == 4:   # REST
             c.battery -= 0.007
@@ -773,6 +974,13 @@ class World:
             c.crack_seqs.append(tuple(c.acts[-IMIT_LEN:]))
             if self._recent_witness(c, t):
                 stats["disc_after_witness"] += 1
+            if REMOVE_INVENTOR and self.inventor is None and is_discoverer(c) and not getattr(c, "is_parent", False):
+                seen = any(o is not c and o.alive and abs(o.x - k["pos"][0]) + abs(o.y - k["pos"][1]) <= OBS_R for o in self.kids)
+                if seen:
+                    self.inventor = c
+                    self.inventor_t = t
+                    self.remove_at = t + REMOVE_DELAY
+                    c.witnessed_inventor = True
         for k in self.piles[before_p:]:
             stats["creature_piles"] += 1
             c.piles_made += 1
@@ -833,6 +1041,12 @@ class World:
                     p_im = P_IMITATE_PARENT if (getattr(o, "childhood", False) and from_parent) else P_IMITATE
                     if getattr(o, "childhood", False) and e.get("actor_parent") and not from_parent:
                         p_im = P_IMITATE * 0.5   # during childhood other adults are imitated less
+                    is_par_actor = bool(e.get("actor_parent")) and e["actor"] in (o.parent_cid, getattr(o, "parent2_cid", -2))
+                    if P4:
+                        if getattr(o, "childhood", False):
+                            p_im = o.p_learn_par if is_par_actor else P_COPY_OTHER_YOUNG
+                        else:
+                            p_im = P_IMITATE
                     if o.rng.random() < p_im and e["seq"]:
                         seq = list(e["seq"])
                         mutated = False
@@ -847,6 +1061,15 @@ class World:
                         o.imitations += 1
                         stats["imitations"] += 1
                         stats["imit_from_parent"] += int(from_parent)
+                        if getattr(o, "childhood", False):
+                            if e["cause"] == "nature":
+                                o.ch_copy_nature = getattr(o, "ch_copy_nature", 0) + 1
+                            elif e.get("actor_parent") and e["actor"] in (o.parent_cid, getattr(o, "parent2_cid", -2)):
+                                o.ch_copy_parent = getattr(o, "ch_copy_parent", 0) + 1
+                            elif e.get("actor_parent"):
+                                o.ch_copy_other_adult = getattr(o, "ch_copy_other_adult", 0) + 1
+                            else:
+                                o.ch_copy_peer = getattr(o, "ch_copy_peer", 0) + 1
                         stats["imit_after_natural"] += int(e["cause"] == "nature")
         pending[:] = keep
 
@@ -883,6 +1106,22 @@ class World:
                    neutral_sd=float(np.std([c.neutral for c in cs])),
                    discoverers=sum(1 for c in cs if is_discoverer(c)),
                    strict_discoverers=sum(1 for c in cs if c.cracks_made >= 5),
+                   p_follow_par_mean=float(np.mean([getattr(c, "p_follow_par", 0.0) for c in cs])),
+                   p_learn_par_mean=float(np.mean([getattr(c, "p_learn_par", 0.0) for c in cs])),
+                   ch_steps=sum(getattr(c, "ch_steps", 0) for c in cs), ch_near_par=sum(getattr(c, "ch_near_par", 0) for c in cs),
+                   ch_near_adult=sum(getattr(c, "ch_near_adult", 0) for c in cs), ch_near_peer=sum(getattr(c, "ch_near_peer", 0) for c in cs),
+                   ch_choice_parent=sum(getattr(c, "ch_choice_parent", 0) for c in cs), ch_choice_other=sum(getattr(c, "ch_choice_other", 0) for c in cs),
+                   ch_choice_own=sum(getattr(c, "ch_choice_own", 0) for c in cs),
+                   ch_copy_parent=sum(getattr(c, "ch_copy_parent", 0) for c in cs), ch_copy_other_adult=sum(getattr(c, "ch_copy_other_adult", 0) for c in cs),
+                   ch_copy_peer=sum(getattr(c, "ch_copy_peer", 0) for c in cs),
+                   inv_cup=sum(1 for e in self.inventions if e["kind"] == "cup" and e["cause"] == "creature"),
+                   inv_cracker=sum(1 for e in self.inventions if e["kind"] == "better_cracker" and e["cause"] == "creature"),
+                   inv_roof=sum(1 for e in self.inventions if e["kind"] == "roofed_shelter" and e["cause"] == "creature"),
+                   inv_nature=sum(1 for e in self.inventions if e["cause"] != "creature"),
+                   inventor_cid=(self.inventor.cid if self.inventor is not None else -1),
+                   inventor_t=(getattr(self, "inventor_t", -1) if self.inventor is not None else -1),
+                   removed_t=(self.removed["t"] if self.removed else -1),
+                   removed_was_alive=(int(self.removed["alive_before"]) if self.removed else -1),
                    lean_food_val=round(sum(c.lean_food_val for c in cs), 3),
                    lean_crack_val=round(sum(c.lean_crack_val for c in cs), 3),
                    rich_food_val=round(sum(c.rich_food_val for c in cs), 3),
@@ -901,7 +1140,18 @@ class World:
                                      parent2=getattr(c, "parent2_cid", -1), tinker_base=f"{c.tinker_base:.5f}",
                                      lean_food_val=round(c.lean_food_val, 3), lean_crack_val=round(c.lean_crack_val, 3),
                                      rich_food_val=round(c.rich_food_val, 3), rich_crack_val=round(c.rich_crack_val, 3),
-                                     strict_discoverer=int(c.cracks_made >= 5)))
+                                     strict_discoverer=int(c.cracks_made >= 5),
+                                     p_follow_par=f"{getattr(c, 'p_follow_par', 0.0):.5f}", p_learn_par=f"{getattr(c, 'p_learn_par', 0.0):.5f}",
+                                     ch_steps=getattr(c, "ch_steps", 0), ch_near_par=getattr(c, "ch_near_par", 0),
+                                     ch_near_adult=getattr(c, "ch_near_adult", 0), ch_near_peer=getattr(c, "ch_near_peer", 0),
+                                     ch_choice_parent=getattr(c, "ch_choice_parent", 0), ch_choice_other=getattr(c, "ch_choice_other", 0),
+                                     ch_choice_own=getattr(c, "ch_choice_own", 0), ch_copy_parent=getattr(c, "ch_copy_parent", 0),
+                                     ch_copy_other_adult=getattr(c, "ch_copy_other_adult", 0), ch_copy_peer=getattr(c, "ch_copy_peer", 0),
+                                     ch_copy_nature=getattr(c, "ch_copy_nature", 0),
+                                     adult_steps=getattr(c, "adult_steps", 0), adult_near_par=getattr(c, "adult_near_par", 0),
+                                     witnessed_inventor=int(getattr(c, "witnessed_inventor", False)),
+                                     cup_drinks=getattr(c, "cup_drinks", 0),
+                                     inv_kinds="|".join(sorted(set(e["kind"] for e in self.inventions if e["cause"] == "creature" and e["actor"] == c.cid and not getattr(c, "is_parent", False))))))
         for e in self.cascade:
             self.cascade_log.append(dict(seed=self.seed, cond=self.cond, gen=gen, **e))
         for e in self.refine_events:

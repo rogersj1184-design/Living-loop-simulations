@@ -1,0 +1,236 @@
+
+######## seed 33501: 4000 generations ########
+block      surv  disc/life strict/life crack_users piles_cr/gen crack_cr/gen lean_cracked overall_cracked_value shelter imit/gen refined_used?
+    0-  400 0.775 0.150    0.015     0.652      3.56      12.22      0.164      0.096     0.264  51.1
+  400-  800 0.744 0.144    0.012     0.629      3.71      11.86      0.156      0.095     0.275  51.8
+  800- 1200 0.753 0.131    0.013     0.641      3.66      11.62      0.161      0.093     0.281  52.4
+ 1200- 1600 0.748 0.144    0.015     0.629      3.62      11.85      0.167      0.095     0.278  50.9
+ 1600- 2000 0.748 0.140    0.015     0.660      3.80      12.26      0.171      0.097     0.276  50.7
+ 2000- 2400 0.721 0.132    0.010     0.631      3.58      11.79      0.154      0.092     0.273  52.1
+ 2400- 2800 0.743 0.130    0.014     0.643      3.53      11.82      0.148      0.091     0.268  49.1
+ 2800- 3200 0.729 0.140    0.012     0.627      3.69      11.77      0.164      0.094     0.286  48.9
+ 3200- 3600 0.728 0.148    0.018     0.652      3.47      12.34      0.170      0.097     0.266  51.1
+ 3600- 4000 0.735 0.126    0.014     0.639      3.57      11.69      0.161      0.091     0.276  50.3
+traits by block (neutral, tinkering baseline, curiosity, parent-follow pref, parent-learn pref):
+      0-  400 0.532  0.023  0.028  0.184  0.421
+    400-  800 0.316  0.014  0.021  0.284  0.556
+    800- 1200 0.088  0.018  0.039  0.227  0.678
+   1200- 1600 0.075  0.009  0.130  0.228  0.663
+   1600- 2000 0.013  0.010  0.156  0.243  0.448
+   2000- 2400 0.047  0.035  0.483  0.297  0.636
+   2400- 2800 0.048  0.012  0.716  0.197  0.352
+   2800- 3200 0.074  0.013  0.525  0.294  0.519
+   3200- 3600 0.021  0.178  0.613  0.233  0.469
+   3600- 4000 0.016  0.123  0.671  0.165  0.640
+  trend neutral_mean       log-slope per 1000 gens -0.728 (p 0); first 100 mean 0.152, last 100 mean 0.023
+  trend tinker_base_mean   log-slope per 1000 gens +0.412 (p 2.42e-210); first 100 mean 0.019, last 100 mean 0.046
+  trend curiosity_mean     log-slope per 1000 gens +1.098 (p 0); first 100 mean 0.019, last 100 mean 0.613
+  trend p_follow_par_mean  log-slope per 1000 gens -0.015 (p 0.0582); first 100 mean 0.208, last 100 mean 0.188
+  trend p_learn_par_mean   log-slope per 1000 gens -0.003 (p 0.647); first 100 mean 0.432, last 100 mean 0.615
+crack combos by block (creature-made):
+      0-  800 nut_sticks: 6196, rock_nut: 3435
+    800- 1600 nut_sticks: 6087, rock_nut: 3300
+   1600- 2400 nut_sticks: 6110, rock_nut: 3511
+   2400- 3200 nut_sticks: 6143, rock_nut: 3293
+   3200- 4000 nut_sticks: 6304, rock_nut: 3307
+building and handling by block: pile-maker share of lives, pickups/life, drops/life, pushes/life
+      0-  400 pile-makers 0.282  pickups 1.85 drops 1.29 pushes 16.4
+    400-  800 pile-makers 0.285  pickups 1.71 drops 1.16 pushes 16.2
+    800- 1200 pile-makers 0.283  pickups 1.80 drops 1.25 pushes 16.3
+   1200- 1600 pile-makers 0.291  pickups 1.74 drops 1.20 pushes 16.3
+   1600- 2000 pile-makers 0.301  pickups 1.77 drops 1.21 pushes 16.4
+   2000- 2400 pile-makers 0.278  pickups 1.71 drops 1.17 pushes 16.1
+   2400- 2800 pile-makers 0.286  pickups 1.73 drops 1.17 pushes 16.4
+   2800- 3200 pile-makers 0.294  pickups 1.64 drops 1.09 pushes 16.0
+   3200- 3600 pile-makers 0.279  pickups 1.81 drops 1.27 pushes 16.4
+   3600- 4000 pile-makers 0.291  pickups 1.79 drops 1.23 pushes 16.0
+childhood proximity by block: near parents, near other adults, near peers; copies parent share
+      0-  400 0.365 0.668 0.808  parent share 0.112
+    400-  800 0.407 0.664 0.803  parent share 0.141
+    800- 1200 0.382 0.669 0.801  parent share 0.160
+   1200- 1600 0.382 0.659 0.799  parent share 0.165
+   1600- 2000 0.388 0.667 0.802  parent share 0.122
+   2000- 2400 0.406 0.663 0.804  parent share 0.165
+   2400- 2800 0.364 0.662 0.802  parent share 0.087
+   2800- 3200 0.411 0.663 0.804  parent share 0.141
+   3200- 3600 0.386 0.663 0.796  parent share 0.119
+   3600- 4000 0.350 0.668 0.800  parent share 0.157
+ratchet: cracked/step slope per 1000 gens -0.00001 (p 0.641); discoverer share slope per 1000 gens -0.0029 (p 0.0705)
+deaths: {'survived': 23750, 'battery': 8113, 'temperature': 137}
+
+######## seed 33502: 4000 generations ########
+block      surv  disc/life strict/life crack_users piles_cr/gen crack_cr/gen lean_cracked overall_cracked_value shelter imit/gen refined_used?
+    0-  400 0.755 0.134    0.015     0.640      3.88      11.78      0.159      0.093     0.275  51.5
+  400-  800 0.767 0.147    0.013     0.639      3.51      11.95      0.159      0.094     0.267  51.1
+  800- 1200 0.752 0.140    0.015     0.642      3.74      12.17      0.169      0.098     0.269  51.1
+ 1200- 1600 0.761 0.141    0.015     0.637      3.68      11.95      0.162      0.095     0.275  51.4
+ 1600- 2000 0.766 0.132    0.013     0.637      3.60      11.60      0.154      0.092     0.274  50.7
+ 2000- 2400 0.762 0.138    0.013     0.648      3.51      12.14      0.168      0.095     0.263  50.8
+ 2400- 2800 0.765 0.137    0.013     0.642      3.67      12.02      0.165      0.094     0.262  51.2
+ 2800- 3200 0.764 0.133    0.015     0.652      3.54      11.88      0.161      0.093     0.264  52.7
+ 3200- 3600 0.709 0.134    0.013     0.638      3.54      11.77      0.165      0.097     0.262  50.7
+ 3600- 4000 0.742 0.140    0.013     0.636      3.67      11.97      0.165      0.095     0.272  52.0
+traits by block (neutral, tinkering baseline, curiosity, parent-follow pref, parent-learn pref):
+      0-  400 0.321  0.256  0.028  0.239  0.487
+    400-  800 0.604  0.211  0.017  0.183  0.558
+    800- 1200 0.168  0.143  0.009  0.242  0.571
+   1200- 1600 0.146  0.438  0.010  0.261  0.432
+   1600- 2000 0.053  0.494  0.007  0.215  0.466
+   2000- 2400 0.016  0.572  0.005  0.219  0.334
+   2400- 2800 0.003  0.558  0.006  0.191  0.476
+   2800- 3200 0.004  0.333  0.011  0.250  0.588
+   3200- 3600 0.003  0.034  0.004  0.322  0.511
+   3600- 4000 0.002  0.011  0.002  0.252  0.620
+  trend neutral_mean       log-slope per 1000 gens -1.685 (p 0); first 100 mean 0.085, last 100 mean 0.003
+  trend tinker_base_mean   log-slope per 1000 gens -0.546 (p 5.44e-220); first 100 mean 0.073, last 100 mean 0.009
+  trend curiosity_mean     log-slope per 1000 gens -0.525 (p 0); first 100 mean 0.019, last 100 mean 0.001
+  trend p_follow_par_mean  log-slope per 1000 gens +0.062 (p 8.34e-15); first 100 mean 0.330, last 100 mean 0.328
+  trend p_learn_par_mean   log-slope per 1000 gens +0.024 (p 0.000459); first 100 mean 0.553, last 100 mean 0.474
+crack combos by block (creature-made):
+      0-  800 nut_sticks: 6282, rock_nut: 3210
+    800- 1600 nut_sticks: 6356, rock_nut: 3290
+   1600- 2400 nut_sticks: 6195, rock_nut: 3302
+   2400- 3200 nut_sticks: 6191, rock_nut: 3367
+   3200- 4000 nut_sticks: 6094, rock_nut: 3402
+building and handling by block: pile-maker share of lives, pickups/life, drops/life, pushes/life
+      0-  400 pile-makers 0.303  pickups 1.80 drops 1.23 pushes 16.3
+    400-  800 pile-makers 0.283  pickups 1.90 drops 1.34 pushes 16.4
+    800- 1200 pile-makers 0.292  pickups 1.78 drops 1.24 pushes 16.5
+   1200- 1600 pile-makers 0.286  pickups 1.96 drops 1.40 pushes 16.3
+   1600- 2000 pile-makers 0.292  pickups 2.01 drops 1.44 pushes 16.3
+   2000- 2400 pile-makers 0.275  pickups 1.93 drops 1.37 pushes 16.3
+   2400- 2800 pile-makers 0.295  pickups 1.95 drops 1.38 pushes 16.3
+   2800- 3200 pile-makers 0.287  pickups 1.88 drops 1.31 pushes 16.4
+   3200- 3600 pile-makers 0.272  pickups 1.59 drops 1.05 pushes 15.9
+   3600- 4000 pile-makers 0.293  pickups 1.79 drops 1.24 pushes 16.2
+childhood proximity by block: near parents, near other adults, near peers; copies parent share
+      0-  400 0.379 0.667 0.804  parent share 0.126
+    400-  800 0.366 0.665 0.798  parent share 0.133
+    800- 1200 0.389 0.665 0.802  parent share 0.149
+   1200- 1600 0.398 0.668 0.799  parent share 0.112
+   1600- 2000 0.385 0.670 0.805  parent share 0.111
+   2000- 2400 0.377 0.663 0.799  parent share 0.087
+   2400- 2800 0.365 0.664 0.795  parent share 0.121
+   2800- 3200 0.396 0.666 0.801  parent share 0.150
+   3200- 3600 0.422 0.665 0.806  parent share 0.140
+   3600- 4000 0.390 0.665 0.801  parent share 0.146
+ratchet: cracked/step slope per 1000 gens +0.00000 (p 0.813); discoverer share slope per 1000 gens -0.0010 (p 0.517)
+deaths: {'survived': 24140, 'battery': 7667, 'temperature': 193}
+
+######## seed 33503: 4000 generations ########
+block      surv  disc/life strict/life crack_users piles_cr/gen crack_cr/gen lean_cracked overall_cracked_value shelter imit/gen refined_used?
+    0-  400 0.768 0.140    0.014     0.657      3.50      12.11      0.170      0.097     0.262  49.9
+  400-  800 0.763 0.137    0.014     0.648      3.52      11.82      0.160      0.095     0.266  51.7
+  800- 1200 0.777 0.137    0.015     0.641      3.43      11.85      0.166      0.093     0.280  50.6
+ 1200- 1600 0.757 0.131    0.015     0.636      3.57      11.70      0.156      0.093     0.277  51.9
+ 1600- 2000 0.754 0.136    0.014     0.645      3.49      11.85      0.163      0.095     0.275  52.3
+ 2000- 2400 0.725 0.123    0.017     0.637      3.61      11.53      0.163      0.096     0.266  49.4
+ 2400- 2800 0.709 0.136    0.017     0.630      3.60      11.81      0.167      0.097     0.282  48.9
+ 2800- 3200 0.749 0.136    0.013     0.626      3.66      11.71      0.168      0.095     0.270  48.4
+ 3200- 3600 0.775 0.134    0.013     0.643      3.49      11.67      0.162      0.091     0.267  48.4
+ 3600- 4000 0.770 0.140    0.016     0.639      3.65      11.91      0.168      0.094     0.269  50.6
+traits by block (neutral, tinkering baseline, curiosity, parent-follow pref, parent-learn pref):
+      0-  400 0.175  0.117  0.010  0.243  0.285
+    400-  800 0.099  0.066  0.008  0.198  0.603
+    800- 1200 0.051  0.062  0.018  0.165  0.668
+   1200- 1600 0.093  0.033  0.030  0.218  0.586
+   1600- 2000 0.174  0.005  0.058  0.220  0.678
+   2000- 2400 0.440  0.001  0.092  0.256  0.616
+   2400- 2800 0.656  0.003  0.023  0.313  0.481
+   2800- 3200 0.501  0.003  0.030  0.278  0.414
+   3200- 3600 0.714  0.004  0.056  0.182  0.423
+   3600- 4000 0.575  0.027  0.061  0.163  0.579
+  trend neutral_mean       log-slope per 1000 gens +0.652 (p 0); first 100 mean 0.128, last 100 mean 0.392
+  trend tinker_base_mean   log-slope per 1000 gens -0.869 (p 0); first 100 mean 0.117, last 100 mean 0.044
+  trend curiosity_mean     log-slope per 1000 gens +0.472 (p 0); first 100 mean 0.012, last 100 mean 0.030
+  trend p_follow_par_mean  log-slope per 1000 gens -0.012 (p 0.137); first 100 mean 0.388, last 100 mean 0.178
+  trend p_learn_par_mean   log-slope per 1000 gens +0.000 (p 0.964); first 100 mean 0.262, last 100 mean 0.300
+crack combos by block (creature-made):
+      0-  800 nut_sticks: 6274, rock_nut: 3297
+    800- 1600 nut_sticks: 6147, rock_nut: 3272
+   1600- 2400 nut_sticks: 6051, rock_nut: 3299
+   2400- 3200 nut_sticks: 6073, rock_nut: 3334
+   3200- 4000 nut_sticks: 6179, rock_nut: 3254
+building and handling by block: pile-maker share of lives, pickups/life, drops/life, pushes/life
+      0-  400 pile-makers 0.275  pickups 1.79 drops 1.21 pushes 16.5
+    400-  800 pile-makers 0.276  pickups 1.77 drops 1.21 pushes 16.2
+    800- 1200 pile-makers 0.273  pickups 1.89 drops 1.32 pushes 16.0
+   1200- 1600 pile-makers 0.282  pickups 1.93 drops 1.36 pushes 16.3
+   1600- 2000 pile-makers 0.283  pickups 1.80 drops 1.26 pushes 16.2
+   2000- 2400 pile-makers 0.278  pickups 1.75 drops 1.21 pushes 16.0
+   2400- 2800 pile-makers 0.281  pickups 1.64 drops 1.11 pushes 15.9
+   2800- 3200 pile-makers 0.285  pickups 1.78 drops 1.22 pushes 16.3
+   3200- 3600 pile-makers 0.279  pickups 1.78 drops 1.21 pushes 16.1
+   3600- 4000 pile-makers 0.292  pickups 1.79 drops 1.23 pushes 16.2
+childhood proximity by block: near parents, near other adults, near peers; copies parent share
+      0-  400 0.392 0.671 0.802  parent share 0.080
+    400-  800 0.366 0.666 0.802  parent share 0.146
+    800- 1200 0.352 0.661 0.802  parent share 0.155
+   1200- 1600 0.376 0.663 0.800  parent share 0.149
+   1600- 2000 0.377 0.665 0.803  parent share 0.157
+   2000- 2400 0.397 0.670 0.805  parent share 0.154
+   2400- 2800 0.424 0.666 0.802  parent share 0.126
+   2800- 3200 0.408 0.668 0.804  parent share 0.105
+   3200- 3600 0.369 0.668 0.804  parent share 0.105
+   3600- 4000 0.358 0.662 0.799  parent share 0.135
+ratchet: cracked/step slope per 1000 gens -0.00003 (p 0.117); discoverer share slope per 1000 gens -0.0001 (p 0.959)
+deaths: {'survived': 24148, 'battery': 7662, 'temperature': 190}
+
+######## seed 33504: 4000 generations ########
+block      surv  disc/life strict/life crack_users piles_cr/gen crack_cr/gen lean_cracked overall_cracked_value shelter imit/gen refined_used?
+    0-  400 0.764 0.144    0.020     0.652      3.85      12.19      0.166      0.096     0.282  50.0
+  400-  800 0.745 0.138    0.012     0.652      3.59      12.17      0.174      0.096     0.262  51.3
+  800- 1200 0.775 0.135    0.015     0.644      3.74      12.07      0.159      0.094     0.283  50.5
+ 1200- 1600 0.756 0.135    0.014     0.653      3.98      12.18      0.158      0.097     0.297  51.9
+ 1600- 2000 0.756 0.139    0.017     0.646      3.76      12.17      0.158      0.095     0.276  50.1
+ 2000- 2400 0.739 0.133    0.013     0.646      3.57      11.92      0.161      0.096     0.258  50.7
+ 2400- 2800 0.743 0.144    0.015     0.633      3.81      11.94      0.164      0.095     0.276  50.1
+ 2800- 3200 0.724 0.149    0.018     0.642      3.65      12.33      0.166      0.100     0.283  50.0
+ 3200- 3600 0.771 0.145    0.016     0.667      3.81      12.30      0.160      0.095     0.281  51.0
+ 3600- 4000 0.763 0.138    0.017     0.650      3.63      12.09      0.165      0.096     0.282  48.8
+traits by block (neutral, tinkering baseline, curiosity, parent-follow pref, parent-learn pref):
+      0-  400 0.350  0.043  0.047  0.215  0.406
+    400-  800 0.280  0.030  0.018  0.237  0.475
+    800- 1200 0.106  0.008  0.034  0.202  0.349
+   1200- 1600 0.170  0.011  0.018  0.290  0.458
+   1600- 2000 0.386  0.029  0.023  0.253  0.414
+   2000- 2400 0.727  0.100  0.045  0.254  0.562
+   2400- 2800 0.700  0.007  0.191  0.257  0.443
+   2800- 3200 0.603  0.003  0.132  0.306  0.557
+   3200- 3600 0.626  0.008  0.160  0.223  0.430
+   3600- 4000 0.465  0.048  0.060  0.227  0.309
+  trend neutral_mean       log-slope per 1000 gens +0.332 (p 2.8e-297); first 100 mean 0.268, last 100 mean 0.387
+  trend tinker_base_mean   log-slope per 1000 gens -0.206 (p 5.08e-42); first 100 mean 0.040, last 100 mean 0.076
+  trend curiosity_mean     log-slope per 1000 gens +0.497 (p 0); first 100 mean 0.078, last 100 mean 0.042
+  trend p_follow_par_mean  log-slope per 1000 gens +0.025 (p 0.00114); first 100 mean 0.264, last 100 mean 0.196
+  trend p_learn_par_mean   log-slope per 1000 gens -0.002 (p 0.813); first 100 mean 0.602, last 100 mean 0.383
+crack combos by block (creature-made):
+      0-  800 nut_sticks: 6366, rock_nut: 3378
+    800- 1600 nut_sticks: 6305, rock_nut: 3394
+   1600- 2400 nut_sticks: 6251, rock_nut: 3385
+   2400- 3200 nut_sticks: 6196, rock_nut: 3510
+   3200- 4000 nut_sticks: 6324, rock_nut: 3430
+building and handling by block: pile-maker share of lives, pickups/life, drops/life, pushes/life
+      0-  400 pile-makers 0.300  pickups 1.75 drops 1.19 pushes 16.4
+    400-  800 pile-makers 0.282  pickups 1.79 drops 1.23 pushes 16.3
+    800- 1200 pile-makers 0.299  pickups 1.89 drops 1.33 pushes 16.2
+   1200- 1600 pile-makers 0.308  pickups 1.74 drops 1.18 pushes 16.6
+   1600- 2000 pile-makers 0.292  pickups 1.77 drops 1.22 pushes 16.3
+   2000- 2400 pile-makers 0.279  pickups 1.73 drops 1.17 pushes 16.2
+   2400- 2800 pile-makers 0.290  pickups 1.73 drops 1.18 pushes 16.5
+   2800- 3200 pile-makers 0.287  pickups 1.60 drops 1.06 pushes 16.2
+   3200- 3600 pile-makers 0.306  pickups 1.93 drops 1.37 pushes 16.7
+   3600- 4000 pile-makers 0.285  pickups 1.76 drops 1.19 pushes 16.2
+childhood proximity by block: near parents, near other adults, near peers; copies parent share
+      0-  400 0.375 0.670 0.801  parent share 0.109
+    400-  800 0.385 0.660 0.798  parent share 0.124
+    800- 1200 0.380 0.672 0.807  parent share 0.092
+   1200- 1600 0.416 0.672 0.809  parent share 0.116
+   1600- 2000 0.394 0.669 0.805  parent share 0.108
+   2000- 2400 0.396 0.668 0.802  parent share 0.144
+   2400- 2800 0.390 0.662 0.802  parent share 0.107
+   2800- 3200 0.416 0.668 0.805  parent share 0.142
+   3200- 3600 0.376 0.670 0.802  parent share 0.111
+   3600- 4000 0.379 0.667 0.805  parent share 0.082
+ratchet: cracked/step slope per 1000 gens +0.00001 (p 0.476); discoverer share slope per 1000 gens +0.0012 (p 0.456)
+deaths: {'survived': 24114, 'battery': 7694, 'temperature': 192}

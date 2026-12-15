@@ -1,0 +1,168 @@
+
+######## pilot4: seeds ['33401', '33402', '33403', '33404', '33405', '33406', '33407', '33408'], 15 generations ########
+cond          surv   temp_deaths batt_deaths disc/lives strict/lives accidental crack_share_eats lean_cracked rich_cracked shelter_use cracked_eats/gen piles_cr/gen
+full          0.652      4        330       131/960     12         480      0.022        0.195       0.095      0.294       9.08      3.74
+no_natural    0.583      9        391       120/960     10         446      0.018        0.158       0.082      0.178       7.22      3.27
+no_obs        0.714      7        268       119/960      6         464      0.018        0.163       0.085      0.264       8.58      2.88
+curiosity_0   0.632      3        350       139/960     15         455      0.022        0.194       0.097      0.265       8.93      3.26
+no_childhood  0.880      4        111       168/960     14         529      0.021        0.195       0.093      0.245       11.93      2.79
+
+Survival by generation (share reaching step 400):
+  full          0.91 0.56 0.62 0.58 0.56 0.64 0.61 0.55 0.62 0.69 0.67 0.69 0.61 0.73 0.73
+  no_natural    0.97 0.50 0.59 0.48 0.59 0.58 0.50 0.47 0.59 0.64 0.58 0.52 0.58 0.53 0.62
+  no_obs        0.92 0.56 0.58 0.64 0.66 0.91 0.59 0.77 0.78 0.67 0.62 0.75 0.67 0.83 0.75
+  curiosity_0   0.88 0.59 0.62 0.55 0.53 0.53 0.66 0.56 0.66 0.58 0.61 0.70 0.69 0.55 0.78
+  no_childhood  0.91 0.86 0.92 0.83 0.83 0.88 0.83 0.94 0.91 0.88 0.86 0.92 0.84 0.92 0.89
+
+Discoverer share of lives by generation:
+  full          0.20 0.20 0.09 0.08 0.08 0.20 0.17 0.09 0.08 0.12 0.14 0.17 0.14 0.06 0.20
+  no_natural    0.09 0.14 0.08 0.17 0.09 0.14 0.16 0.11 0.08 0.17 0.19 0.11 0.06 0.11 0.17
+  no_obs        0.19 0.11 0.12 0.08 0.09 0.19 0.11 0.14 0.16 0.09 0.09 0.12 0.12 0.11 0.12
+  curiosity_0   0.12 0.08 0.22 0.19 0.20 0.12 0.14 0.09 0.17 0.14 0.09 0.22 0.14 0.12 0.11
+  no_childhood  0.20 0.09 0.12 0.19 0.30 0.12 0.22 0.22 0.12 0.09 0.22 0.09 0.23 0.20 0.19
+
+Traits by generation (mean over lineages): neutral, tinkering baseline, curiosity, parent-follow pref, parent-learn pref
+  full          neutral_mean       0.155 0.114 0.102 0.098 0.099 0.096 0.093 0.091 0.090 0.089 0.086 0.086 0.085 0.085 0.088
+  full          tinker_base_mean   0.143 0.091 0.075 0.075 0.066 0.065 0.065 0.067 0.066 0.066 0.066 0.065 0.066 0.065 0.065
+  full          curiosity_mean     0.056 0.043 0.039 0.035 0.031 0.029 0.028 0.027 0.028 0.027 0.026 0.027 0.027 0.028 0.029
+  full          p_follow_par_mean  0.576 0.605 0.561 0.560 0.533 0.508 0.498 0.509 0.515 0.528 0.508 0.513 0.508 0.518 0.507
+  full          p_learn_par_mean   0.651 0.642 0.628 0.622 0.637 0.630 0.636 0.624 0.635 0.655 0.673 0.672 0.679 0.672 0.644
+  no_natural    neutral_mean       0.155 0.137 0.125 0.125 0.129 0.131 0.133 0.137 0.138 0.136 0.136 0.132 0.129 0.128 0.134
+  no_natural    tinker_base_mean   0.143 0.093 0.092 0.089 0.079 0.076 0.075 0.078 0.076 0.076 0.074 0.073 0.074 0.074 0.072
+  no_natural    curiosity_mean     0.056 0.030 0.019 0.018 0.016 0.016 0.016 0.017 0.017 0.017 0.017 0.017 0.017 0.018 0.018
+  no_natural    p_follow_par_mean  0.576 0.600 0.584 0.589 0.560 0.523 0.532 0.565 0.563 0.588 0.588 0.600 0.583 0.575 0.554
+  no_natural    p_learn_par_mean   0.651 0.637 0.621 0.592 0.617 0.610 0.596 0.561 0.554 0.545 0.568 0.568 0.579 0.595 0.584
+  no_obs        neutral_mean       0.155 0.128 0.109 0.090 0.089 0.092 0.091 0.093 0.095 0.094 0.092 0.091 0.091 0.089 0.094
+  no_obs        tinker_base_mean   0.143 0.097 0.093 0.088 0.075 0.076 0.072 0.075 0.075 0.075 0.075 0.072 0.072 0.071 0.071
+  no_obs        curiosity_mean     0.056 0.028 0.026 0.022 0.019 0.016 0.015 0.018 0.018 0.018 0.019 0.019 0.017 0.018 0.018
+  no_obs        p_follow_par_mean  0.576 0.611 0.593 0.576 0.555 0.522 0.526 0.565 0.576 0.588 0.582 0.577 0.545 0.530 0.516
+  no_obs        p_learn_par_mean   0.651 0.642 0.659 0.671 0.667 0.652 0.661 0.643 0.650 0.651 0.674 0.676 0.688 0.689 0.671
+  curiosity_0   neutral_mean       0.155 0.119 0.102 0.106 0.105 0.099 0.101 0.107 0.107 0.105 0.107 0.107 0.109 0.109 0.113
+  curiosity_0   tinker_base_mean   0.143 0.085 0.082 0.081 0.071 0.071 0.068 0.066 0.066 0.066 0.067 0.067 0.067 0.064 0.063
+  curiosity_0   curiosity_mean     0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+  curiosity_0   p_follow_par_mean  0.576 0.601 0.574 0.573 0.577 0.550 0.551 0.542 0.545 0.540 0.507 0.491 0.467 0.467 0.439
+  curiosity_0   p_learn_par_mean   0.651 0.644 0.695 0.698 0.731 0.713 0.709 0.684 0.694 0.714 0.730 0.746 0.767 0.779 0.788
+  no_childhood  neutral_mean       0.155 0.114 0.104 0.099 0.099 0.095 0.094 0.101 0.100 0.099 0.096 0.096 0.097 0.095 0.098
+  no_childhood  tinker_base_mean   0.143 0.091 0.080 0.073 0.066 0.065 0.059 0.060 0.058 0.058 0.056 0.055 0.055 0.055 0.055
+  no_childhood  curiosity_mean     0.056 0.043 0.040 0.033 0.029 0.029 0.029 0.029 0.030 0.029 0.028 0.028 0.028 0.028 0.029
+  no_childhood  p_follow_par_mean  0.576 0.605 0.590 0.599 0.599 0.589 0.619 0.635 0.645 0.652 0.660 0.669 0.656 0.654 0.640
+  no_childhood  p_learn_par_mean   0.651 0.642 0.654 0.635 0.655 0.659 0.655 0.610 0.620 0.638 0.660 0.659 0.669 0.673 0.656
+
+Paired log change gen 1 -> last per lineage vs neutral control (Wilcoxon):
+  full          neutral -0.213; tinker -0.333 (above neutral 3/8, p=0.547); curiosity -0.478 (above neutral 3/8, p=0.312); p_follow_par -0.196 (above neutral 5/8, p=0.844); p_learn_par -0.020 (above neutral 4/8, p=0.383)
+  no_natural    neutral -0.193; tinker -0.355 (above neutral 3/8, p=0.641); curiosity -0.646 (above neutral 1/8, p=0.195); p_follow_par -0.081 (above neutral 3/8, p=1.000); p_learn_par -0.135 (above neutral 3/8, p=0.945)
+  no_obs        neutral -0.273; tinker -0.395 (above neutral 3/8, p=0.641); curiosity -0.690 (above neutral 3/8, p=0.312); p_follow_par -0.185 (above neutral 4/8, p=0.742); p_learn_par +0.033 (above neutral 4/8, p=0.312)
+  curiosity_0   neutral -0.143; tinker -0.391 (above neutral 2/8, p=0.055); p_follow_par -0.346 (above neutral 4/8, p=0.461); p_learn_par +0.201 (above neutral 6/8, p=0.055)
+  no_childhood  neutral -0.162; tinker -0.481 (above neutral 1/8, p=0.078); curiosity -0.363 (above neutral 2/8, p=0.195); p_follow_par +0.034 (above neutral 7/8, p=0.109); p_learn_par -0.016 (above neutral 6/8, p=0.383)
+
+Childhood (generations >= 1): share of childhood steps near parents / other adults / peers; choices; copies
+  full          near parents 0.522, near other adults 0.679, near peers 0.807; after childhood near parents 0.000 | move choices: parent 0.419, other creature 0.196, own policy 0.385 | childhood copies: from parents 763, other adults 1135, peers 2067 (parent share 0.192)
+  no_natural    near parents 0.536, near other adults 0.667, near peers 0.805; after childhood near parents 0.000 | move choices: parent 0.466, other creature 0.182, own policy 0.352 | childhood copies: from parents 694, other adults 1047, peers 2207 (parent share 0.176)
+  no_obs        near parents 0.592, near other adults 0.684, near peers 0.843; after childhood near parents 0.000 | move choices: parent 0.459, other creature 0.186, own policy 0.355 | childhood copies: from parents 0, other adults 0, peers 0 (parent share 0.000)
+  curiosity_0   near parents 0.525, near other adults 0.667, near peers 0.809; after childhood near parents 0.000 | move choices: parent 0.426, other creature 0.197, own policy 0.377 | childhood copies: from parents 835, other adults 1106, peers 2399 (parent share 0.192)
+  no_childhood  no childhood
+
+Ratchet (OLS slope per generation, mean over lineages):
+  full          cracked/step -0.00001  windbreak use +0.0039  lean cracked share -0.0006  discoverer share -0.0011
+  no_natural    cracked/step -0.00001  windbreak use +0.0039  lean cracked share -0.0031  discoverer share +0.0011
+  no_obs        cracked/step -0.00002  windbreak use +0.0008  lean cracked share -0.0017  discoverer share -0.0014
+  curiosity_0   cracked/step -0.00003  windbreak use +0.0038  lean cracked share +0.0023  discoverer share -0.0013
+  no_childhood  cracked/step +0.00002  windbreak use -0.0023  lean cracked share +0.0019  discoverer share +0.0012
+
+Reproduction: offspring slots of tinkerers (baseline above lineage-generation median) vs non-tinkerers; discoverers vs others
+  full          tinkerers minus non-tinkerers +0.036 (higher in 3/8); Spearman tinkering vs slots -0.002; discoverers 2.74 (n 118) vs others 1.89
+  no_natural    tinkerers minus non-tinkerers -0.129 (higher in 3/8); Spearman tinkering vs slots -0.005; discoverers 2.87 (n 109) vs others 1.88
+  no_obs        tinkerers minus non-tinkerers -0.138 (higher in 4/8); Spearman tinkering vs slots -0.016; discoverers 2.60 (n 111) vs others 1.91
+  curiosity_0   tinkerers minus non-tinkerers -0.094 (higher in 3/8); Spearman tinkering vs slots -0.006; discoverers 2.75 (n 132) vs others 1.87
+  no_childhood  tinkerers minus non-tinkerers -0.125 (higher in 4/8); Spearman tinkering vs slots -0.047; discoverers 2.24 (n 156) vs others 1.95
+
+Contagion cascades:
+  full          cascade rows 368
+  no_natural    cascade rows 372
+  no_obs        cascade rows 0
+  curiosity_0   cascade rows 348
+  no_childhood  cascade rows 301
+
+######## pilot3rules: seeds ['33401', '33402', '33403', '33404', '33405', '33406', '33407', '33408'], 15 generations ########
+cond          surv   temp_deaths batt_deaths disc/lives strict/lives accidental crack_share_eats lean_cracked rich_cracked shelter_use cracked_eats/gen piles_cr/gen
+full          0.792      6        194       134/960     18         511      0.019        0.165       0.088      0.280       9.55      3.98
+no_natural    0.761      5        224       127/960     12         487      0.017        0.163       0.075      0.168       8.27      3.70
+no_obs        0.872      8        115       131/960     11         539      0.018        0.148       0.087      0.263       9.96      3.65
+curiosity_0   0.749      9        232       137/960     21         477      0.020        0.168       0.091      0.299       9.28      3.98
+no_childhood  0.874     11        110       189/960     19         531      0.023        0.223       0.100      0.273       12.63      3.12
+
+Survival by generation (share reaching step 400):
+  full          0.91 0.73 0.84 0.84 0.80 0.72 0.83 0.81 0.75 0.88 0.72 0.70 0.78 0.78 0.78
+  no_natural    0.97 0.69 0.70 0.69 0.77 0.67 0.77 0.72 0.78 0.89 0.78 0.80 0.72 0.77 0.72
+  no_obs        0.92 0.84 0.89 0.94 0.89 0.83 0.78 0.84 0.81 0.91 0.83 0.86 0.86 0.94 0.94
+  curiosity_0   0.88 0.69 0.75 0.77 0.84 0.73 0.75 0.77 0.81 0.77 0.70 0.59 0.75 0.73 0.70
+  no_childhood  0.91 0.89 0.81 0.92 0.89 0.86 0.86 0.88 0.89 0.92 0.84 0.84 0.86 0.91 0.83
+
+Discoverer share of lives by generation:
+  full          0.20 0.16 0.16 0.05 0.12 0.14 0.17 0.12 0.11 0.16 0.11 0.08 0.20 0.12 0.19
+  no_natural    0.09 0.16 0.14 0.11 0.12 0.11 0.09 0.17 0.14 0.16 0.17 0.06 0.16 0.17 0.12
+  no_obs        0.19 0.11 0.11 0.03 0.16 0.16 0.11 0.17 0.16 0.16 0.09 0.12 0.11 0.17 0.20
+  curiosity_0   0.12 0.06 0.09 0.16 0.12 0.19 0.11 0.14 0.16 0.17 0.16 0.19 0.16 0.14 0.17
+  no_childhood  0.20 0.20 0.11 0.16 0.20 0.22 0.12 0.22 0.19 0.33 0.14 0.22 0.20 0.23 0.20
+
+Traits by generation (mean over lineages): neutral, tinkering baseline, curiosity, parent-follow pref, parent-learn pref
+  full          neutral_mean       0.155 0.114 0.086 0.085 0.081 0.078 0.076 0.079 0.081 0.081 0.084 0.082 0.084 0.083 0.088
+  full          tinker_base_mean   0.143 0.091 0.084 0.078 0.068 0.072 0.072 0.075 0.075 0.077 0.077 0.074 0.073 0.072 0.072
+  full          curiosity_mean     0.056 0.043 0.037 0.029 0.025 0.023 0.022 0.022 0.024 0.024 0.024 0.023 0.024 0.024 0.025
+  full          p_follow_par_mean  0.576 0.605 0.580 0.581 0.577 0.587 0.601 0.634 0.643 0.669 0.675 0.674 0.670 0.672 0.659
+  full          p_learn_par_mean   0.651 0.642 0.635 0.635 0.652 0.669 0.666 0.640 0.655 0.676 0.693 0.706 0.721 0.729 0.714
+  no_natural    neutral_mean       0.155 0.137 0.137 0.127 0.120 0.114 0.110 0.116 0.118 0.116 0.116 0.113 0.113 0.112 0.114
+  no_natural    tinker_base_mean   0.143 0.093 0.076 0.077 0.068 0.068 0.067 0.067 0.065 0.066 0.066 0.067 0.068 0.067 0.066
+  no_natural    curiosity_mean     0.056 0.030 0.021 0.014 0.013 0.012 0.011 0.012 0.012 0.012 0.012 0.011 0.011 0.011 0.011
+  no_natural    p_follow_par_mean  0.576 0.600 0.594 0.581 0.571 0.546 0.568 0.571 0.616 0.622 0.623 0.630 0.606 0.605 0.589
+  no_natural    p_learn_par_mean   0.651 0.637 0.653 0.643 0.636 0.648 0.661 0.632 0.626 0.631 0.652 0.653 0.659 0.666 0.648
+  no_obs        neutral_mean       0.155 0.128 0.129 0.113 0.112 0.111 0.111 0.114 0.110 0.112 0.113 0.109 0.109 0.109 0.113
+  no_obs        tinker_base_mean   0.143 0.097 0.090 0.081 0.076 0.077 0.072 0.072 0.072 0.072 0.071 0.069 0.069 0.069 0.068
+  no_obs        curiosity_mean     0.056 0.028 0.018 0.016 0.015 0.014 0.014 0.013 0.014 0.013 0.013 0.013 0.013 0.014 0.014
+  no_obs        p_follow_par_mean  0.576 0.611 0.595 0.593 0.612 0.567 0.585 0.598 0.624 0.643 0.645 0.648 0.628 0.634 0.615
+  no_obs        p_learn_par_mean   0.651 0.642 0.638 0.626 0.656 0.662 0.662 0.645 0.666 0.679 0.709 0.721 0.752 0.749 0.727
+  curiosity_0   neutral_mean       0.155 0.119 0.100 0.095 0.087 0.087 0.087 0.089 0.090 0.087 0.088 0.088 0.091 0.090 0.095
+  curiosity_0   tinker_base_mean   0.143 0.085 0.081 0.078 0.067 0.067 0.064 0.067 0.067 0.067 0.068 0.066 0.065 0.062 0.062
+  curiosity_0   curiosity_mean     0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+  curiosity_0   p_follow_par_mean  0.576 0.601 0.594 0.594 0.604 0.608 0.622 0.640 0.648 0.659 0.660 0.658 0.623 0.633 0.618
+  curiosity_0   p_learn_par_mean   0.651 0.644 0.673 0.665 0.676 0.667 0.657 0.632 0.618 0.625 0.663 0.679 0.694 0.688 0.679
+  no_childhood  neutral_mean       0.155 0.114 0.095 0.078 0.080 0.080 0.084 0.085 0.081 0.081 0.079 0.078 0.077 0.076 0.078
+  no_childhood  tinker_base_mean   0.143 0.091 0.078 0.071 0.065 0.067 0.061 0.064 0.062 0.064 0.063 0.063 0.062 0.061 0.059
+  no_childhood  curiosity_mean     0.056 0.043 0.035 0.032 0.027 0.028 0.028 0.029 0.030 0.032 0.030 0.029 0.029 0.029 0.030
+  no_childhood  p_follow_par_mean  0.576 0.605 0.596 0.602 0.600 0.587 0.614 0.630 0.646 0.667 0.680 0.690 0.673 0.679 0.667
+  no_childhood  p_learn_par_mean   0.651 0.642 0.652 0.632 0.655 0.649 0.650 0.637 0.645 0.652 0.664 0.675 0.692 0.701 0.677
+
+Paired log change gen 1 -> last per lineage vs neutral control (Wilcoxon):
+  full          neutral -0.342; tinker -0.299 (above neutral 4/8, p=0.742); curiosity -0.732 (above neutral 2/8, p=0.250); p_follow_par +0.081 (above neutral 7/8, p=0.016); p_learn_par +0.095 (above neutral 6/8, p=0.039)
+  no_natural    neutral -0.202; tinker -0.401 (above neutral 2/8, p=0.250); curiosity -1.010 (above neutral 1/8, p=0.023); p_follow_par -0.057 (above neutral 4/8, p=0.312); p_learn_par -0.034 (above neutral 5/8, p=0.641)
+  no_obs        neutral -0.148; tinker -0.354 (above neutral 3/8, p=0.312); curiosity -0.721 (above neutral 1/8, p=0.016); p_follow_par -0.005 (above neutral 5/8, p=0.383); p_learn_par +0.107 (above neutral 5/8, p=0.109)
+  curiosity_0   neutral -0.274; tinker -0.358 (above neutral 4/8, p=0.742); p_follow_par +0.033 (above neutral 6/8, p=0.109); p_learn_par +0.037 (above neutral 6/8, p=0.250)
+  no_childhood  neutral -0.324; tinker -0.467 (above neutral 4/8, p=0.461); curiosity -0.659 (above neutral 3/8, p=0.383); p_follow_par +0.094 (above neutral 8/8, p=0.008); p_learn_par +0.036 (above neutral 6/8, p=0.039)
+
+Childhood (generations >= 1): share of childhood steps near parents / other adults / peers; choices; copies
+  full          near parents 0.529, near other adults 0.610, near peers 0.720; after childhood near parents 0.000 | move choices: parent nan, other creature nan, own policy nan | childhood copies: from parents 684, other adults 566, peers 1829 (parent share 0.222)
+  no_natural    near parents 0.533, near other adults 0.618, near peers 0.722; after childhood near parents 0.000 | move choices: parent nan, other creature nan, own policy nan | childhood copies: from parents 689, other adults 479, peers 1973 (parent share 0.219)
+  no_obs        near parents 0.577, near other adults 0.622, near peers 0.736; after childhood near parents 0.000 | move choices: parent nan, other creature nan, own policy nan | childhood copies: from parents 0, other adults 0, peers 0 (parent share 0.000)
+  curiosity_0   near parents 0.533, near other adults 0.607, near peers 0.717; after childhood near parents 0.000 | move choices: parent nan, other creature nan, own policy nan | childhood copies: from parents 743, other adults 519, peers 1884 (parent share 0.236)
+  no_childhood  no childhood
+
+Ratchet (OLS slope per generation, mean over lineages):
+  full          cracked/step -0.00002  windbreak use -0.0003  lean cracked share +0.0008  discoverer share -0.0001
+  no_natural    cracked/step +0.00001  windbreak use +0.0026  lean cracked share +0.0004  discoverer share +0.0017
+  no_obs        cracked/step +0.00000  windbreak use +0.0040  lean cracked share +0.0013  discoverer share +0.0026
+  curiosity_0   cracked/step +0.00004  windbreak use -0.0019  lean cracked share +0.0005  discoverer share +0.0048
+  no_childhood  cracked/step +0.00001  windbreak use -0.0015  lean cracked share -0.0006  discoverer share +0.0036
+
+Reproduction: offspring slots of tinkerers (baseline above lineage-generation median) vs non-tinkerers; discoverers vs others
+  full          tinkerers minus non-tinkerers +0.098 (higher in 4/8); Spearman tinkering vs slots -0.009; discoverers 2.29 (n 122) vs others 1.95
+  no_natural    tinkerers minus non-tinkerers -0.009 (higher in 4/8); Spearman tinkering vs slots -0.026; discoverers 2.54 (n 119) vs others 1.92
+  no_obs        tinkerers minus non-tinkerers -0.112 (higher in 2/8); Spearman tinkering vs slots -0.024; discoverers 2.37 (n 118) vs others 1.94
+  curiosity_0   tinkerers minus non-tinkerers -0.174 (higher in 2/8); Spearman tinkering vs slots -0.026; discoverers 2.50 (n 126) vs others 1.92
+  no_childhood  tinkerers minus non-tinkerers +0.049 (higher in 4/8); Spearman tinkering vs slots -0.023; discoverers 2.34 (n 176) vs others 1.92
+
+Contagion cascades:
+  full          cascade rows 397
+  no_natural    cascade rows 281
+  no_obs        cascade rows 0
+  curiosity_0   cascade rows 328
+  no_childhood  cascade rows 369

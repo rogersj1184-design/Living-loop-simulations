@@ -1,0 +1,4 @@
+wall 27.2
+p4 both                full         surv 0.688 disc 37/256 strict 6 lean cracked 0.188 shelter 0.322 | childhood near parent 0.530 near other adult 0.643 near peer 0.798 | choices parent 6725 other 2516 own 4645 | copies parent 145 other adult 249 peer 525 | p_follow 0.55->0.82 p_learn 0.58->0.69 tinker 0.191->0.096
+p4 follow off          full         surv 0.832 disc 29/256 strict 4 lean cracked 0.171 shelter 0.283 | childhood near parent 0.285 near other adult 0.675 near peer 0.815 | choices parent 0 other 4917 own 9656 | copies parent 91 other adult 262 peer 441 | p_follow 0.00->0.00 p_learn 0.58->0.57 tinker 0.191->0.112
+p4 low follow          full         surv 0.762 disc 39/256 strict 4 lean cracked 0.158 shelter 0.296 | childhood near parent 0.397 near other adult 0.664 near peer 0.818 | choices parent 2783 other 3889 own 7531 | copies parent 160 other adult 295 peer 517 | p_follow 0.28->0.44 p_learn 0.58->0.59 tinker 0.191->0.120

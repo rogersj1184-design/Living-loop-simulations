@@ -404,3 +404,119 @@ Findings:
 - Consider measuring discovery as a rate per step alive, to separate skill from lifespan.
 - Next design steps already planned (two-parent reproduction of the whole brain plus childhood, meaningless signals,
   composable actions, combinable objects) may matter more than further pressure tuning.
+
+
+## Pilot 4: free-will childhood and two-parent brain inheritance (Dec 14, 2026, exploratory, not locked)
+James's direction (Dec 14, evening): free will and choice come first. Young creatures should tend to spend most of
+their time near their parents and learn from them, but must be able to choose to follow or learn from anyone. The
+parent bias must be a preference the creature acts on through its own choices, never a hard lock. Genes and know-how
+stay separate.
+
+### Rules changed from pilot 3 (switches P4 and BRAIN_TWO_PARENT in code/t33_world.py; off = pilot 3)
+- **Childhood movement is the child's own choice.** Pilot 3 overrode a child's move: during childhood, a child farther
+  than 1 tile from its first genetic parent was turned toward that parent on half of its moves. Pilot 4 removes the
+  override. When a young creature chooses to move, it picks among options: head toward the nearer of its two genetic
+  parents (weight = its parent-following preference), head toward the nearest other creature (weight = half of the
+  remaining preference), or do what its own policy chose (the rest). Nothing is forced; every option stays possible.
+- **Learning from anyone, by the child's own preference.** Pilot 3 set imitation chances during childhood (0.8 from
+  own parent, 0.25 from other adults, 0.5 otherwise). In pilot 4 a young creature copies a witnessed parent (either
+  genetic parent) with its heritable parent-learning preference, and copies any other witnessed actor (other adult,
+  peer, or nature) with chance 0.5. After childhood, anyone is copied at 0.5.
+- **Two heritable preference traits:** parent-following preference (gen 0 uniform 0.30-0.90) and parent-learning
+  preference (gen 0 uniform 0.40-0.90). Two genetic parents, child = uniform between parents + N(0, 0.08), clipped to
+  [0.02, 0.98] and [0.05, 0.95]. They are never 0 or 1, so no preference is a lock.
+- **Two-parent brain inheritance.** The offspring brain is the average of its two genetic parents' inherited (birth)
+  brains, pulled toward B_1 with alpha 0.75, plus noise SD 0.05. Pilot 3 copied the end-of-life brain of one of the
+  top 2 adults. Using birth brains keeps what a parent learned during its life out of the inheritance, so know-how
+  passes only by observation. Routines learned during life are not inherited. Returning adults keep the routines they
+  learned and can replay them during the offspring's childhood, so parents can demonstrate.
+- Kept: pilot 3 world (lean seasons, cold snaps, shelter radius 4), baseline-only tinkering inheritance, neutral control.
+
+### Runs
+- Tuning on seeds 33301-33306: the default parent-following range gave full survival about 0.62-0.69 over 15
+  generations; weaker ranges kept survival higher but cut time near parents. The default range was kept because it
+  matches the "tend to stay near parents" aim; the survival cost is reported.
+- Pilot 4: seeds 33401-33408, 8 lineages per condition, 15 generations, 139.4 s wall.
+- Matched baseline: pilot 3 rules on the same seeds 33401-33408, 145.8 s wall (pilot4/pilot3rules_same_seeds/).
+- Output: pilot4/pilot4_summary.txt.
+
+### Results (pilot 4 vs pilot 3 rules, same seeds)
+| condition | survival p4 | survival p3 rules | discoverers p4 | discoverers p3 rules | strict p4 | strict p3 rules | lean cracked share p4 | p3 rules | shelter use p4 | p3 rules |
+|---|---|---|---|---|---|---|---|---|---|---|
+| full | 0.652 | 0.792 | 131 | 134 | 12 | 18 | 0.195 | 0.165 | 0.294 | 0.280 |
+| no_natural | 0.583 | 0.761 | 120 | 127 | 10 | 12 | 0.158 | 0.163 | 0.178 | 0.168 |
+| no_obs | 0.714 | 0.872 | 119 | 131 | 6 | 11 | 0.163 | 0.148 | 0.264 | 0.263 |
+| curiosity_0 | 0.632 | 0.749 | 139 | 137 | 15 | 21 | 0.194 | 0.168 | 0.265 | 0.299 |
+| no_childhood | 0.880 | 0.874 | 168 | 189 | 14 | 19 | 0.195 | 0.223 | 0.245 | 0.273 |
+
+Discoverers and strict discoverers are counts of 960 lives. Full survival by generation in pilot 4: 0.91 in
+generation 0 (no parents yet), then 0.55-0.73 afterwards.
+
+Childhood, generations 1-14, full condition:
+| | near parents | near other adults | near peers | childhood copies from parents | from other adults | from peers | parent share of copies |
+|---|---|---|---|---|---|---|---|
+| pilot 4 | 0.522 | 0.679 | 0.807 | 763 | 1135 | 2067 | 0.192 |
+| pilot 3 rules | 0.529 | 0.610 | 0.720 | 684 | 566 | 1829 | 0.222 |
+
+Near = within 2 tiles; a step can be near more than one kind of creature. Pilot 4 move choices in childhood (full):
+toward a parent 0.419, toward another creature 0.196, own policy 0.385.
+
+Traits, full, mean log change gen 1 -> gen 14 vs neutral:
+- pilot 4: neutral -0.213; tinkering -0.333 (above neutral 3/8, p 0.55); curiosity -0.478 (3/8, p 0.31);
+  parent-following -0.196 (5/8, p 0.84); parent-learning -0.020 (4/8, p 0.38).
+- pilot 3 rules: neutral -0.342; tinkering -0.299 (4/8, p 0.74); curiosity -0.732 (2/8, p 0.25).
+Tinkerers vs non-tinkerers, offspring slots, full: pilot 4 +0.036 (tinkerers higher in 3/8); pilot 3 rules +0.098 (4/8).
+
+Ratchet, full: cracked food per step -0.00001 (pilot 4) and -0.00002 (pilot 3 rules); discoverer share -0.0011 and
+-0.0001 per generation. No ratchet.
+
+Findings:
+- **Free-will childhood did not change where kids spend time.** Time near parents stayed about 52-53% of childhood
+  steps, similar to the pilot 3 override. Kids were near peers on about 81% of childhood steps and near other adults
+  on 68%, so parents are not the main company of the young.
+- **Kids copied peers most.** Only about 19% of childhood copies came from parents (22% under pilot 3 rules).
+- **Survival fell** in every condition with childhood: full 0.652 vs 0.792. no_childhood was unchanged (0.880 vs
+  0.874), so the cost comes from the childhood changes, most likely young creatures choosing to follow others
+  instead of foraging. Tuning showed weaker following recovers survival.
+- **Tinkering is still not selected.** It fell faster than the neutral control in full, and tinkerers did not
+  clearly out-reproduce non-tinkerers.
+- Discoverers, cracked-nut share and shelter use were similar to pilot 3. No ratchet.
+
+
+## Long run: 4000 generations (Dec 14, 2026, exploratory, not locked)
+Pilot 4 rules, full condition, seeds 33501-33504, 4000 generations each, run in parallel (about 113-115 min wall each).
+Runner code/t33_longrun.py checkpoints every 250 generations (checkpoint.pkl) and resumes; resume was verified to match a straight run exactly, so each lineage can be extended. Analysis: code/t33_analyze_long.py, output longrun/longrun_summary.txt.
+
+Results, all four lineages:
+- Behaviour is flat across 4000 generations: survival about 0.71-0.81, discoverer share about 0.13-0.15, creature piles about 3.5-4 per generation, lean cracked share about 0.15-0.17, shelter use about 0.26-0.30, pile-maker share about 0.28. Nut-on-sticks vs rock-on-nut stays about 2:1.
+- No ratchet: cracked food per step slopes per 1000 generations between -0.00003 and +0.00001, none significant.
+- Traits wander like drift, differently in each lineage. Curiosity rose to 0.61 in 33501 but fell to 0.001 in 33502; the neutral control ended near 0.02 in 33501-33502 and near 0.39 in 33503-33504; tinkering ended between 0.009 and 0.12. No trait moved the same way in all lineages.
+- Childhood: near parents about 0.35-0.42 of childhood steps; parent share of childhood copies about 0.08-0.17.
+- Conclusion: no new behaviours, traditions, cooperation or ratchet emerged on their own over 4000 generations.
+
+## Pilot 5: mandatory childhood, remove the inventor, tech tree (Dec 14, 2026, exploratory, not locked; last pilot for now)
+James's additions: (a) a hard stay-near-parents rule for a fixed childhood, with copying still the child's own choice; (b) remove the first purposeful discoverer of a technique about half a generation after others witness it succeed, and see who keeps the technique alive; (c) deepen the hidden physics so discoveries build on earlier ones.
+Switches in code/t33_world.py (default off): MANDATORY_CHILD, REMOVE_INVENTOR (REMOVE_DELAY 200), TECH_TREE (shell left by an eaten cracked nut + water tile = cup, 3 drinks of +0.15; stick + sharp stone = better cracker; windbreak pile + leaf = roofed shelter). Runner: code/t33_run_p5.py.
+Fixes before the run: tech-tree pairs could only form by dropping while standing on the target, so they almost never formed (better cracker and roof never made). Pushes onto matching pairs are now allowed. A removal due after the end of a generation now carries into the next generation, where the inventor returns as a parent.
+Pilot 4 still reproduces with the switches off.
+Run: seeds 33601-33606, full condition, 6 lineages x 15 generations x 5 arms (p4base, mandatory, remove, techtree, all3), 99.6 s wall. Output: pilot5/pilot5_summary.txt.
+
+| arm | survival | discoverers / 720 | near parents in childhood | parent share of childhood copies |
+|---|---|---|---|---|
+| p4base | 0.639 | 97 | 0.502 | 0.173 |
+| mandatory | 0.744 | 111 | 0.605 | 0.215 |
+| remove | 0.633 | 98 | 0.508 | 0.162 |
+| techtree | 0.660 | 52 | 0.539 | 0.174 |
+| all3 | 0.781 | 72 | 0.630 | 0.209 |
+
+Findings:
+- Mandatory childhood raised time near parents and survival (0.744 vs 0.639). Forcing proximity helped here; it did not cost survival.
+- Remove inventor: the technique usually continued through others. After same-generation removals someone else cracked later in 65% (remove) and 45% (all3); after carried removals, in 100%. Cracking falls over the course of every generation anyway, so part of the rate drop is timing. Discoverer share overall unchanged (0.136 vs 0.135).
+- Tech tree: better crackers were made often (413 and 451) but never used to crack a nut; cups 39 and 42, drunk 13 and 7 times; roofed shelters 17 and 10, with no benefit beyond a plain windbreak. Most inventing lives made only one kind (298 of 320 in techtree). Inventors were not more tinkering-prone. Inventions did not grow over generations. Discoverers halved, likely because new objects crowd the grid.
+- Modified copies: creatures do alter copied routines (111-142 successful refinements per arm), many of them not natural tinkerers, but whether the change improved the original is not logged.
+- Contagion: witnessing a refinement sometimes went with more later refinement by low-tinkering survivors, sometimes not (pilot 3 opposite direction). Targets are near refiners by definition, so this is not clear evidence of conversion.
+- No ratchet in any arm.
+
+## Before writing a PLAN (after pilot 5)
+- Not ready to lock. Across pilots 1-5 and 4000 generations, discoveries happen but do not accumulate, tinkering is not selected, and nothing new emerges on its own.
+- Candidate missing ingredients: objects or techniques that persist and are worth reusing (better cracker unused), know-how that survives a generation as an object or place, rewards for combining, and logs that record whether a modified copy beat the original.
