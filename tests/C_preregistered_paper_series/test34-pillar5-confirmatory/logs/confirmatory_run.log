@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/thesis-paper/test34-pillar5-confirmatory/code/t34c_run.py", line 9, in <module>
+    import t33_base as B
+  File "/workspace/thesis-paper/test34-pillar5-confirmatory/code/t33_base.py", line 20, in <module>
+    import living_loop_t17 as L
+  File "/workspace/thesis-paper/test34-pillar5-confirmatory/code/living_loop_t17.py", line 22, in <module>
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
+first attempt 22:26:53 PST failed at import (system python3 lacks matplotlib) before any simulation ran; rerun with /workspace/ll-venv/bin/python
+36 confirmatory lineages x 25 generations in 308.5 s wall

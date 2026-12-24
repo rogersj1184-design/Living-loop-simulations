@@ -1,0 +1,49 @@
+VERDICT: CONFIRMED (P1a pass=True, P1b pass=True)
+p5_off: n=2400 surv 646 (0.2692) dmg 477 battery 1264 temp 13 food 13.880 hide 0.0829->0.1238 away 0.5130->0.5013 strike_avoid 0.5842 LOOK/life 2.70 (0.0120) pushes 11.57 stacks 2.23 strikes 2.12 life 223.9 episodes 223.9 (surv 400.0) recalls 0.0 changed 0.00 seq 0.00 both 871 blocks [0.2271, 0.2875, 0.2812, 0.2833, 0.2667]
+   wave 1: alive_start 2006 unharmed 0.623 strikes 0.660 hidden 0.082 away 0.516
+   wave 2: alive_start 1419 unharmed 0.625 strikes 0.925 hidden 0.123 away 0.516
+   wave 3: alive_start 1159 unharmed 0.601 strikes 1.110 hidden 0.131 away 0.511
+   wave 4: alive_start 871 unharmed 0.581 strikes 1.351 hidden 0.124 away 0.501
+p5_placebo: n=2400 surv 580 (0.2417) dmg 353 battery 1458 temp 9 food 13.620 hide 0.1016->0.1248 away 0.5143->0.4938 strike_avoid 0.6130 LOOK/life 2.85 (0.0128) pushes 12.83 stacks 2.42 strikes 2.05 life 221.7 episodes 221.7 (surv 400.0) recalls 186.2 changed 40.31 seq 32.61 both 817 blocks [0.1979, 0.2458, 0.2354, 0.25, 0.2792]
+   wave 1: alive_start 2054 unharmed 0.610 strikes 0.648 hidden 0.097 away 0.512
+   wave 2: alive_start 1406 unharmed 0.612 strikes 0.908 hidden 0.134 away 0.497
+   wave 3: alive_start 1123 unharmed 0.563 strikes 1.116 hidden 0.119 away 0.505
+   wave 4: alive_start 817 unharmed 0.496 strikes 1.308 hidden 0.125 away 0.494
+p5_on: n=2400 surv 791 (0.3296) dmg 383 battery 1217 temp 9 food 15.330 hide 0.1143->0.1431 away 0.5163->0.5224 strike_avoid 0.6337 LOOK/life 2.98 (0.0124) pushes 12.98 stacks 2.51 strikes 2.07 life 239.6 episodes 239.6 (surv 400.0) recalls 203.6 changed 37.51 seq 33.88 both 1005 blocks [0.2875, 0.2687, 0.3333, 0.3833, 0.375]
+   wave 1: alive_start 2116 unharmed 0.654 strikes 0.630 hidden 0.107 away 0.515
+   wave 2: alive_start 1487 unharmed 0.635 strikes 0.843 hidden 0.132 away 0.518
+   wave 3: alive_start 1250 unharmed 0.610 strikes 1.002 hidden 0.122 away 0.521
+   wave 4: alive_start 1005 unharmed 0.580 strikes 1.129 hidden 0.143 away 0.522
+PRIMARY:
+  survival p5_on vs p5_off: 791/2400 vs 646/2400; RD +6.04 pts [+3.46, +8.63]; Fisher p 5.6e-06; Holm 1.68e-05; seed wins 11/1/0 (W/L/T); Wilcoxon p 0.006348; sign p 0.006348
+  survival p5_on vs p5_placebo: 791/2400 vs 580/2400; RD +8.79 pts [+6.25, +11.34]; Fisher p 1.82e-11; Holm 7.27e-11; seed wins 11/1/0 (W/L/T); Wilcoxon p 0.001465; sign p 0.006348
+  damage deaths p5_on vs p5_off: 383/2400 vs 477/2400; RD -3.92 pts [-6.08, -1.75]; Fisher p 0.00046; Holm 0.00092; seed wins 9/2/1 (W/L/T); Wilcoxon p 0.004883; sign p 0.06543
+  damage deaths p5_on vs p5_placebo: 383/2400 vs 353/2400; RD +1.25 pts [-0.79, +3.29]; Fisher p 0.245; Holm 0.245; seed wins 4/7/1 (W/L/T); Wilcoxon p 0.1016; sign p 0.5488
+SECONDARY:
+  S1 cover-hiding change W1->W4 p5_on vs p5_off: 0.0280 vs 0.0397; wins 6/6/0; Wilcoxon p 0.5693 Holm 1; sign p 1
+  S1 cover-hiding change W1->W4 p5_on vs p5_placebo: 0.0280 vs 0.0229; wins 6/6/0; Wilcoxon p 0.7334 Holm 1; sign p 1
+  S2 evasion (away-move) change W1->W4 p5_on vs p5_off: 0.0060 vs -0.0121; wins 9/3/0; Wilcoxon p 0.02686 Holm 0.2109; sign p 0.146
+  S2 evasion (away-move) change W1->W4 p5_on vs p5_placebo: 0.0060 vs -0.0218; wins 11/1/0; Wilcoxon p 0.002441 Holm 0.0293; sign p 0.006348
+  S3 food eaten per life p5_on vs p5_off: 15.3300 vs 13.8796; wins 10/2/0; Wilcoxon p 0.003418 Holm 0.0376; sign p 0.03857
+  S3 food eaten per life p5_on vs p5_placebo: 15.3300 vs 13.6200; wins 11/1/0; Wilcoxon p 0.004883 Holm 0.04883; sign p 0.006348
+  S4 past-strike-spot avoidance p5_on vs p5_off: 0.6337 vs 0.5842; wins 12/0/0; Wilcoxon p 0.0004883 Holm 0.006836; sign p 0.0004883
+  S4 past-strike-spot avoidance p5_on vs p5_placebo: 0.6337 vs 0.6130; wins 7/5/0; Wilcoxon p 0.2036 Holm 1; sign p 0.7744
+  S5 LOOK actions per life p5_on vs p5_off: 2.9813 vs 2.6971; wins 9/3/0; Wilcoxon p 0.02637 Holm 0.2109; sign p 0.146
+  S5 LOOK actions per life p5_on vs p5_placebo: 2.9813 vs 2.8529; wins 7/5/0; Wilcoxon p 0.5186 Holm 1; sign p 0.7744
+  S5 pushes per life p5_on vs p5_off: 12.9846 vs 11.5713; wins 12/0/0; Wilcoxon p 0.0004883 Holm 0.006836; sign p 0.0004883
+  S5 pushes per life p5_on vs p5_placebo: 12.9846 vs 12.8292; wins 10/2/0; Wilcoxon p 0.1514 Holm 0.9082; sign p 0.03857
+  S5 tall stacks per life p5_on vs p5_off: 2.5129 vs 2.2325; wins 10/2/0; Wilcoxon p 0.004883 Holm 0.04883; sign p 0.03857
+  S5 tall stacks per life p5_on vs p5_placebo: 2.5129 vs 2.4167; wins 8/4/0; Wilcoxon p 0.3394 Holm 1; sign p 0.3877
+PER-SEED:
+  34401 | p5_off: surv 37/200 dmg 36 hide 0.066->0.051 away 0.499->0.481 food 11.32 | p5_placebo: surv 39/200 dmg 36 hide 0.114->0.163 away 0.506->0.495 food 13.04 | p5_on: surv 61/200 dmg 40 hide 0.119->0.113 away 0.527->0.516 food 14.46
+  34402 | p5_off: surv 66/200 dmg 32 hide 0.060->0.112 away 0.508->0.516 food 15.00 | p5_placebo: surv 58/200 dmg 35 hide 0.101->0.107 away 0.524->0.478 food 14.71 | p5_on: surv 69/200 dmg 33 hide 0.122->0.115 away 0.501->0.522 food 15.88
+  34403 | p5_off: surv 52/200 dmg 38 hide 0.086->0.092 away 0.519->0.523 food 13.47 | p5_placebo: surv 54/200 dmg 28 hide 0.057->0.146 away 0.534->0.516 food 14.65 | p5_on: surv 55/200 dmg 26 hide 0.111->0.120 away 0.498->0.520 food 13.35
+  34404 | p5_off: surv 61/200 dmg 40 hide 0.080->0.166 away 0.516->0.508 food 15.35 | p5_placebo: surv 57/200 dmg 25 hide 0.114->0.133 away 0.518->0.483 food 14.24 | p5_on: surv 62/200 dmg 35 hide 0.162->0.139 away 0.518->0.528 food 15.08
+  34405 | p5_off: surv 56/200 dmg 46 hide 0.081->0.150 away 0.498->0.462 food 14.45 | p5_placebo: surv 31/200 dmg 28 hide 0.055->0.101 away 0.497->0.459 food 11.26 | p5_on: surv 73/200 dmg 35 hide 0.117->0.240 away 0.511->0.521 food 16.57
+  34406 | p5_off: surv 65/200 dmg 40 hide 0.097->0.111 away 0.533->0.477 food 14.37 | p5_placebo: surv 47/200 dmg 35 hide 0.130->0.134 away 0.500->0.490 food 14.38 | p5_on: surv 59/200 dmg 40 hide 0.083->0.120 away 0.499->0.511 food 14.61
+  34407 | p5_off: surv 38/200 dmg 38 hide 0.085->0.134 away 0.518->0.488 food 12.31 | p5_placebo: surv 51/200 dmg 28 hide 0.110->0.150 away 0.510->0.500 food 13.99 | p5_on: surv 81/200 dmg 22 hide 0.102->0.156 away 0.524->0.534 food 16.39
+  34408 | p5_off: surv 47/200 dmg 45 hide 0.124->0.134 away 0.520->0.521 food 14.15 | p5_placebo: surv 41/200 dmg 29 hide 0.130->0.141 away 0.504->0.481 food 13.46 | p5_on: surv 74/200 dmg 29 hide 0.166->0.197 away 0.536->0.522 food 16.17
+  34409 | p5_off: surv 60/200 dmg 44 hide 0.081->0.113 away 0.514->0.499 food 15.31 | p5_placebo: surv 64/200 dmg 24 hide 0.146->0.121 away 0.507->0.517 food 15.01 | p5_on: surv 63/200 dmg 31 hide 0.093->0.123 away 0.504->0.518 food 15.73
+  34410 | p5_off: surv 47/200 dmg 37 hide 0.049->0.139 away 0.533->0.523 food 12.03 | p5_placebo: surv 31/200 dmg 31 hide 0.116->0.084 away 0.520->0.504 food 10.70 | p5_on: surv 55/200 dmg 27 hide 0.069->0.123 away 0.523->0.503 food 13.51
+  34411 | p5_off: surv 52/200 dmg 39 hide 0.064->0.098 away 0.477->0.490 food 13.47 | p5_placebo: surv 54/200 dmg 26 hide 0.050->0.083 away 0.533->0.489 food 13.89 | p5_on: surv 72/200 dmg 32 hide 0.070->0.091 away 0.516->0.527 food 15.66
+  34412 | p5_off: surv 65/200 dmg 42 hide 0.112->0.162 away 0.519->0.522 food 15.32 | p5_placebo: surv 53/200 dmg 28 hide 0.083->0.119 away 0.512->0.492 food 14.11 | p5_on: surv 67/200 dmg 33 hide 0.143->0.155 away 0.533->0.541 food 16.56

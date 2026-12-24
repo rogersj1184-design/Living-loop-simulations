@@ -1,0 +1,12 @@
+A easy FULL surv 23/40 thrive 32/40 builds 151.2 dep 10.4 wd 43.0 on_shelter 0.505 life 644
+A easy FULL_NOBUILD surv 26/40 thrive 33/40 builds 0.0 dep 0.0 wd 0.0 on_shelter 0.000 life 671
+A hard FULL surv 21/40 thrive 28/40 builds 138.5 dep 11.8 wd 38.3 on_shelter 0.532 life 597
+A hard FULL_NOBUILD surv 20/40 thrive 28/40 builds 0.0 dep 0.0 wd 0.0 on_shelter 0.000 life 560
+A hard_nolag FULL surv 8/40 thrive 15/40 builds 89.3 dep 6.3 wd 23.9 on_shelter 0.409 life 415
+A hard_nolag FULL_NOBUILD surv 14/40 thrive 24/40 builds 0.0 dep 0.0 wd 0.0 on_shelter 0.000 life 493
+B easy FULL surv 13/40 thrive 21/40 builds 10.5 dep 2.9 wd 0.1 on_shelter 0.015 life 502
+B easy FULL_NOBUILD surv 13/40 thrive 19/40 builds 0.0 dep 0.0 wd 0.0 on_shelter 0.000 life 535
+B hard FULL surv 7/40 thrive 11/40 builds 4.8 dep 2.6 wd 0.2 on_shelter 0.002 life 358
+B hard FULL_NOBUILD surv 7/40 thrive 14/40 builds 0.0 dep 0.0 wd 0.0 on_shelter 0.000 life 409
+B hard_nolag FULL surv 11/40 thrive 22/40 builds 11.6 dep 2.7 wd 0.4 on_shelter 0.044 life 478
+B hard_nolag FULL_NOBUILD surv 11/40 thrive 15/40 builds 0.0 dep 0.0 wd 0.0 on_shelter 0.000 life 415

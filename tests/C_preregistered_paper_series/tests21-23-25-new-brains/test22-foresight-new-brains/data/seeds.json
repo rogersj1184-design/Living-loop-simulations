@@ -1,0 +1,25 @@
+{
+ "test": "t22",
+ "seeds": [
+  52101,
+  52340
+ ],
+ "individuals": "seed index i -> individual 1 + i % 3",
+ "conditions": [
+  "FULL",
+  "NO_PREDICT",
+  "NO_SELF",
+  "NO_FEEL",
+  "NO_DAMAGE_SENSE",
+  "FULL_NOBUILD",
+  "OPEN",
+  "NO_MEMORY",
+  "NO_ENERGY_SENSE"
+ ],
+ "worlds": [
+  null
+ ],
+ "training_seeds_A": "5,000,000 + 220000 + run*100,000 + gen*100 + k (champion pick +90,000)",
+ "training_seeds_B": "6,000,000 + 220000 + chain*10,000 + i",
+ "pilot_seeds": "92201-92240 (pilot only, never reused)"
+}

@@ -1,0 +1,13 @@
+hard 50 surv last50 0.0 eats last50 0.0
+hard 100 surv last50 0.0 eats last50 0.0
+hard 150 surv last50 0.0 eats last50 0.0
+hard 200 surv last50 0.0 eats last50 0.0
+hard 250 surv last50 0.0 eats last50 0.0
+hard 300 surv last50 0.0 eats last50 0.02
+hard 350 surv last50 0.0 eats last50 0.14
+hard 400 surv last50 0.0 eats last50 0.24
+hard 450 surv last50 0.06 eats last50 35.58
+hard 500 surv last50 0.14 eats last50 77.28
+hard 550 surv last50 0.1 eats last50 63.88
+hard 600 surv last50 0.06 eats last50 50.12
+hard eval surv 7 /40

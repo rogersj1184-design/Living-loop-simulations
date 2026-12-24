@@ -1,0 +1,24 @@
+PLAN.md: OK
+code/B_1.npy: OK
+code/PILOT3_CODE_IDENTITY.txt: OK
+code/fits_common.py: OK
+code/living_loop_t17.py: OK
+code/self_model.py: OK
+code/statsmodels_free.py: OK
+code/t26_brains.py: OK
+code/t30b_family.py: OK
+code/t31_family.py: OK
+code/t33_base.py: OK
+code/t33_world_p5pre.py: OK
+code/t34_world.py: OK
+code/t34b_analyze.py: OK
+code/t34b_run.py: OK
+code/t34b_world.py: OK
+code/t34c_analyze.py: OK
+code/t34c_run.py: OK
+code/t34p3_analyze.py: OK
+code/t34p3_world.py: OK
+logs/override_diff.txt: OK
+logs/sanity_check.py: OK
+logs/sanity_dryrun_99901.json: OK
+exit=0

@@ -1,0 +1,190 @@
+{
+ "seed": 99901,
+ "gens": 3,
+ "identity": {
+  "both_real == p5_on": {
+   "generations_identical": true,
+   "creatures_identical": true,
+   "n_creature_rows": 24,
+   "sha_a": "78fad6e36c0ca394b10b5f4605a3f72353c98d462f65ea8f91182a935022cdd9",
+   "sha_b": "78fad6e36c0ca394b10b5f4605a3f72353c98d462f65ea8f91182a935022cdd9",
+   "survivors_a": 6,
+   "survivors_b": 6
+  },
+  "both_scram == p5_placebo": {
+   "generations_identical": true,
+   "creatures_identical": true,
+   "n_creature_rows": 24,
+   "sha_a": "f63c1e472146555fec540d5b5d88694e6b7879e613fd9f760406feb304985dcb",
+   "sha_b": "f63c1e472146555fec540d5b5d88694e6b7879e613fd9f760406feb304985dcb",
+   "survivors_a": 6,
+   "survivors_b": 6
+  },
+  "both_real != both_scram": true
+ },
+ "domain_audit": {
+  "both_real": {
+   "forage": {
+    "scrambled_expected": false,
+    "lives": 24,
+    "plac_equals_true": 24,
+    "plac_is_permutation": 24,
+    "plac_differs_in_order": 0,
+    "swaps": 0,
+    "recall_calls": 3881,
+    "recall_used_plac": 0,
+    "recall_used_real": 3881,
+    "ok": true
+   },
+   "threat": {
+    "scrambled_expected": false,
+    "lives": 20,
+    "plac_equals_true": 20,
+    "plac_is_permutation": 20,
+    "plac_differs_in_order": 0,
+    "swaps": 0,
+    "recall_calls": 1000,
+    "recall_used_plac": 0,
+    "recall_used_real": 1000,
+    "ok": true
+   },
+   "arm_ok": true
+  },
+  "both_scram": {
+   "forage": {
+    "scrambled_expected": true,
+    "lives": 24,
+    "plac_equals_true": 0,
+    "plac_is_permutation": 24,
+    "plac_differs_in_order": 24,
+    "swaps": 4224,
+    "recall_calls": 4620,
+    "recall_used_plac": 4620,
+    "recall_used_real": 0,
+    "ok": true
+   },
+   "threat": {
+    "scrambled_expected": true,
+    "lives": 21,
+    "plac_equals_true": 0,
+    "plac_is_permutation": 21,
+    "plac_differs_in_order": 21,
+    "swaps": 896,
+    "recall_calls": 1201,
+    "recall_used_plac": 1201,
+    "recall_used_real": 0,
+    "ok": true
+   },
+   "arm_ok": true
+  },
+  "forage_real_threat_scram": {
+   "forage": {
+    "scrambled_expected": false,
+    "lives": 24,
+    "plac_equals_true": 24,
+    "plac_is_permutation": 24,
+    "plac_differs_in_order": 0,
+    "swaps": 0,
+    "recall_calls": 3805,
+    "recall_used_plac": 0,
+    "recall_used_real": 3805,
+    "ok": true
+   },
+   "threat": {
+    "scrambled_expected": true,
+    "lives": 21,
+    "plac_equals_true": 1,
+    "plac_is_permutation": 21,
+    "plac_differs_in_order": 20,
+    "swaps": 694,
+    "recall_calls": 953,
+    "recall_used_plac": 953,
+    "recall_used_real": 0,
+    "ok": true
+   },
+   "arm_ok": true
+  },
+  "threat_real_forage_scram": {
+   "forage": {
+    "scrambled_expected": true,
+    "lives": 24,
+    "plac_equals_true": 0,
+    "plac_is_permutation": 24,
+    "plac_differs_in_order": 24,
+    "swaps": 3399,
+    "recall_calls": 3793,
+    "recall_used_plac": 3793,
+    "recall_used_real": 0,
+    "ok": true
+   },
+   "threat": {
+    "scrambled_expected": false,
+    "lives": 20,
+    "plac_equals_true": 20,
+    "plac_is_permutation": 20,
+    "plac_differs_in_order": 0,
+    "swaps": 0,
+    "recall_calls": 956,
+    "recall_used_plac": 0,
+    "recall_used_real": 956,
+    "ok": true
+   },
+   "arm_ok": true
+  },
+  "p5_on": {
+   "forage": {
+    "scrambled_expected": false,
+    "lives": 24,
+    "plac_equals_true": 24,
+    "plac_is_permutation": 24,
+    "plac_differs_in_order": 0,
+    "swaps": 0,
+    "recall_calls": 3881,
+    "recall_used_plac": 0,
+    "recall_used_real": 3881,
+    "ok": true
+   },
+   "threat": {
+    "scrambled_expected": false,
+    "lives": 20,
+    "plac_equals_true": 20,
+    "plac_is_permutation": 20,
+    "plac_differs_in_order": 0,
+    "swaps": 0,
+    "recall_calls": 1000,
+    "recall_used_plac": 0,
+    "recall_used_real": 1000,
+    "ok": true
+   },
+   "arm_ok": true
+  },
+  "p5_placebo": {
+   "forage": {
+    "scrambled_expected": true,
+    "lives": 24,
+    "plac_equals_true": 0,
+    "plac_is_permutation": 24,
+    "plac_differs_in_order": 24,
+    "swaps": 4224,
+    "recall_calls": 4620,
+    "recall_used_plac": 4620,
+    "recall_used_real": 0,
+    "ok": true
+   },
+   "threat": {
+    "scrambled_expected": true,
+    "lives": 21,
+    "plac_equals_true": 0,
+    "plac_is_permutation": 21,
+    "plac_differs_in_order": 21,
+    "swaps": 896,
+    "recall_calls": 1201,
+    "recall_used_plac": 1201,
+    "recall_used_real": 0,
+    "ok": true
+   },
+   "arm_ok": true
+  }
+ },
+ "all_pass": true
+}

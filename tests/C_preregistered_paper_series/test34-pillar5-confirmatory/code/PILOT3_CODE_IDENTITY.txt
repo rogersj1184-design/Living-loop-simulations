@@ -1,0 +1,39 @@
+Byte-for-byte identity check: confirmatory code/ vs Pilot 3 code/ (cmp), before lock
+IDENTICAL fits_common.py 7862b466029105bc76ddce1660868997f2e4c9fead47e4035c1c53056fc7d863
+IDENTICAL living_loop_t17.py baf15e11e5fc2d3fcd3c3fdb86d39183f3931e1a9241fa15ed7175a8a3a6bc4d
+IDENTICAL self_model.py 434b8145ff415db0f8f8c1fa22822247ef2271dc18d2ff06680dbb8426a183f7
+IDENTICAL statsmodels_free.py 458385942acde4cfab182c8ecf8262dbe582992e0c563d2e8e28101b07d365c5
+IDENTICAL t26_brains.py 5415bde1be72d605140e81f36f7890466d50e3737f00f7144389ef3c0dd5cac7
+IDENTICAL t30b_family.py cfc02601911f30c8461bf03d580e544be47474ba5f4554aea49c466534cf3365
+IDENTICAL t31_family.py 74d1a09631af6872636cad04d1dbe35a1c14d50f46c0961027f2c6ab708a3d10
+IDENTICAL t33_base.py eefd115347ad4799e7201867e51b60ae0df82536a1de0db57a54be9f9cc74fb2
+IDENTICAL t33_world_p5pre.py eefd115347ad4799e7201867e51b60ae0df82536a1de0db57a54be9f9cc74fb2
+IDENTICAL t34_world.py 67c7d4bb5a307bd026713ffc718e0ec4504918ffb6087e48ffc1f99e6eb7e649
+NEW (confirmatory-only) t34c_analyze.py db77bd16cc2d3117d2f07dd398b60a34945a09ff336e2ed5f93ddb9f28b92068
+NEW (confirmatory-only) t34c_run.py a17fd2a8e10f3b153be1465fbb2031d409db07bb3767448e52d88cad16be0721
+IDENTICAL t34p3_analyze.py 22580d61affcb4653ddb708ed1745a1d4e75f7d8935e1a4074514702cf0a3d3d
+IDENTICAL t34p3_world.py ecd9b1b1e888c5c685443ab83477e906aed20625e27b2ef7c0a7e5cd363621ce
+IDENTICAL B_1.npy cae0aa552eea3e358580e5ab08aea6c2c16a7bba4584e51e489c79f1703954bb
+Pilot 3 runner t34p3_run.py sha256: bfa3aa30fdb0b2c47080aafe29cd8d62f8700841abb5a60a57032c95301f19ef
+1c1,3
+< """Test 34 Pilot 3 runner - PILOT / EXPLORATORY."""
+---
+> """Test 34 Pillar 5 v2 CONFIRMATORY runner.
+> Identical to the Pilot 3 runner except: output file names (confirmatory_*) and the label.
+> World/brain/Pillar 5 code (t34p3_world.py etc.) is byte-for-byte identical to Pilot 3."""
+45,46c47,48
+<     write(f"{outdir}/pilot3_generations.csv", [r for x in res for r in x[0]])
+<     write(f"{outdir}/pilot3_creatures.csv", [r for x in res for r in x[1]])
+---
+>     write(f"{outdir}/confirmatory_generations.csv", [r for x in res for r in x[0]])
+>     write(f"{outdir}/confirmatory_creatures.csv", [r for x in res for r in x[1]])
+55c57
+<         label="PILOT / EXPLORATORY",
+---
+>         label="CONFIRMATORY (pre-registered)",
+58,59c60,61
+<     json.dump(params, open(f"{outdir}/pilot3_params.json", "w"), indent=1, default=str)
+<     print(len(tasks), "pilot lineages x", gens, "generations in", round(wall, 1), "s wall")
+---
+>     json.dump(params, open(f"{outdir}/confirmatory_params.json", "w"), indent=1, default=str)
+>     print(len(tasks), "confirmatory lineages x", gens, "generations in", round(wall, 1), "s wall")

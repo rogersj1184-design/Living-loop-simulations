@@ -1,0 +1,7 @@
+easy 50 surv last50 0.0 eats last50 0.02
+easy 100 surv last50 0.0 eats last50 0.0
+easy 150 surv last50 0.0 eats last50 0.0
+easy 200 surv last50 0.0 eats last50 0.48
+easy 250 surv last50 0.42 eats last50 160.12
+easy 300 surv last50 0.52 eats last50 116.66
+easy eval surv 13 /40

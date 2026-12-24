@@ -1,0 +1,28 @@
+{
+ "test": "t21",
+ "seeds": [
+  51101,
+  51340
+ ],
+ "individuals": "seed index i -> individual 1 + i % 3",
+ "conditions": [
+  "FULL",
+  "NO_SELF",
+  "NO_PREDICT",
+  "NO_FEEL",
+  "NO_DAMAGE_SENSE",
+  "NO_REPLAY",
+  "NO_REPAIR",
+  "OPEN",
+  "NO_MEMORY",
+  "NO_ENERGY_SENSE",
+  "NO_BODY_SENSE",
+  "FULL_NOBUILD"
+ ],
+ "worlds": [
+  null
+ ],
+ "training_seeds_A": "5,000,000 + 210000 + run*100,000 + gen*100 + k (champion pick +90,000)",
+ "training_seeds_B": "6,000,000 + 210000 + chain*10,000 + i",
+ "pilot_seeds": "92101-92140 (pilot only, never reused)"
+}

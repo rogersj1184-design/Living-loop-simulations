@@ -85,6 +85,13 @@ They are separate experiments. Always read the series folder as well as the numb
 | `test28-parent-infant-new-brains/` | The parent-infant loop (Test 19) with the new brains |
 | `test29-evolution-of-care-new-brains/` | Evolution of care (Test 20) with the new brains |
 | `loop-meter/` | The Loop Closure Index (LCI), one number for how closed a creature's loop is |
+| `tests21-23-25-new-brains/` | Dec 23, 2026: Tests 21, 22, 23 and 25 rerun with the new brains (summary, plans, lock hashes, code, data, results) |
+| `test34-pillar5-confirmatory/` | Dec 23, 2026: whole-life Pillar 5 memory, 12-seed confirmatory run; `pilots/` holds Pilots 1-3 |
+| `test34b-pillar5-dissection/` | Dec 23, 2026: 2x2 split of whole-life memory into foraging memory and threat memory |
+
+### Starter kit (`starter-kit/`)
+
+Added Dec 23, 2026. A mod-friendly copy of the locked Test 34b code, with `Living_Loop_Briefing_for_Josh.md` (goal, verified results, code map, and the compatibility rules for mods), `README.md`, and `smoke_test.sh` for a quick sanity run. Mods should subclass rather than edit the base files, add new sensor columns after column 41, and keep action IDs 0-6 and the output CSV column names, so results stay comparable with the locked runs.
 
 ## How to run
 

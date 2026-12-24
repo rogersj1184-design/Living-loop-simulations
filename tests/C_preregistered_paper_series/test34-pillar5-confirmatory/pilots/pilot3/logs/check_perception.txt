@@ -1,0 +1,5 @@
+PASS: Dedicated predator perception verified.
+  Nut   -> tile= 4 (HAZARD), East phi[8,9,36..41]= [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  Stack -> tile= 5 (WALL),   East phi[8,9,36..41]= [0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  Raider-> tile= 0 (EMPTY),  East phi[8,9,36..41]= [0.0, 0.0, 1.0, 0.83, 1.0, 1.0, 1.0, 0.0]
+  Hidden-> tile= 0 (EMPTY),  North phi[36..41]= [0.0, 0.0, 0.0, 0.0, 0.0, 1.0]

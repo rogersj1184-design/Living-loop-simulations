@@ -1,0 +1,7 @@
+hard_nolag 50 surv last50 0.0 eats last50 0.0
+hard_nolag 100 surv last50 0.0 eats last50 0.18
+hard_nolag 150 surv last50 0.0 eats last50 6.44
+hard_nolag 200 surv last50 0.36 eats last50 182.0
+hard_nolag 250 surv last50 0.28 eats last50 111.44
+hard_nolag 300 surv last50 0.2 eats last50 78.82
+hard_nolag eval surv 7 /40

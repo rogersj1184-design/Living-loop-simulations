@@ -1,0 +1,67 @@
+TEST 34 PILOT 3 - PILOT / EXPLORATORY - Complete Whole-Life Pillar 5 (v2) + Dedicated Predator Perception
+pilot seeds 34301-34303, 25 generations x 8 creatures per lineage = 600 creature-lives per arm; raiders ON, curiosity ON, dedicated predator perception ON in all arms
+
+== p5_off: survival 153/600 = 0.255 (Wilson 0.222-0.291); deaths battery 329, damage 116, temperature 2
+   per-seed survival [0.19, 0.21, 0.365]; gens 0-4 0.275, gens 5-24 0.250; mean life steps 220.9
+   per creature-life: strikes 2.09, food_eaten 13.59, food_stolen 0.50, pickups 1.09, pushes 12.10, pick_rock 0.12, pick_stick 0.42, carry_rock_steps 6.09, stack3_by_creature 2.19, object_hits_on_raiders_by_creature 0.052, raiders_driven_off 0
+   during raids: hidden from all live raiders 0.114 of creature-steps; near cover 0.190; moves toward raider 0.467, away 0.513
+   action mix overall: N 0.153, E 0.176, S 0.149, W 0.178, REST 0.137, EAT 0.194, LOOK 0.012 | during raids: N 0.159, E 0.182, S 0.154, W 0.178, REST 0.208, EAT 0.106, LOOK 0.013
+   whole-life memory: episodes/life 220.9 (survivors 400.0; threat 45.3, forage 175.7); recalls/life 0.0 (threat 0.0, forage 0.0); changed action/life 0.00; seq replays/life 0.00 (threat 0.00, forage 0.00)
+   site habits: near own past strike site (<=2 tiles) 0.397; near own past food site (<=2 tiles) 0.675
+   wave 1: alive_start 515; survived 0.940; unharmed 0.645; strikes/alive 0.637; hidden 0.104; away 0.518; toward 0.460; rest 0.052
+   wave 2: alive_start 345; survived 0.916; unharmed 0.612; strikes/alive 0.922; hidden 0.124; away 0.518; toward 0.468; rest 0.171
+   wave 3: alive_start 282; survived 0.826; unharmed 0.621; strikes/alive 1.117; hidden 0.123; away 0.494; toward 0.488; rest 0.380
+   wave 4: alive_start 217; survived 0.770; unharmed 0.544; strikes/alive 1.355; hidden 0.107; away 0.510; toward 0.463; rest 0.425
+   WITHIN-LIFE (same creatures alive at start of wave 1 and wave 4, n=217): strikes w1 0.438 -> w4 1.355; unharmed w1 0.710 -> w4 0.544; hidden 0.096 -> 0.107; away-moves 0.527 -> 0.510
+      subset struck in wave 1 (n=63): unharmed w4 0.587; strikes w4 1.190
+
+== p5_on: survival 184/600 = 0.307 (Wilson 0.271-0.345); deaths battery 320, damage 93, temperature 3
+   per-seed survival [0.215, 0.33, 0.375]; gens 0-4 0.375, gens 5-24 0.290; mean life steps 229.8
+   per creature-life: strikes 2.07, food_eaten 14.57, food_stolen 0.54, pickups 1.16, pushes 12.51, pick_rock 0.14, pick_stick 0.46, carry_rock_steps 7.38, stack3_by_creature 2.26, object_hits_on_raiders_by_creature 0.050, raiders_driven_off 0
+   during raids: hidden from all live raiders 0.112 of creature-steps; near cover 0.178; moves toward raider 0.455, away 0.518
+   action mix overall: N 0.152, E 0.172, S 0.147, W 0.172, REST 0.140, EAT 0.205, LOOK 0.013 | during raids: N 0.158, E 0.180, S 0.161, W 0.182, REST 0.190, EAT 0.114, LOOK 0.015
+   whole-life memory: episodes/life 229.8 (survivors 400.0; threat 47.2, forage 182.6); recalls/life 194.5 (threat 29.9, forage 164.6); changed action/life 35.78; seq replays/life 32.45 (threat 4.10, forage 28.35)
+   site habits: near own past strike site (<=2 tiles) 0.379; near own past food site (<=2 tiles) 0.699
+   wave 1: alive_start 521; survived 0.952; unharmed 0.643; strikes/alive 0.656; hidden 0.089; away 0.506; toward 0.478; rest 0.056
+   wave 2: alive_start 348; survived 0.925; unharmed 0.641; strikes/alive 0.914; hidden 0.115; away 0.523; toward 0.448; rest 0.162
+   wave 3: alive_start 285; survived 0.891; unharmed 0.575; strikes/alive 1.067; hidden 0.131; away 0.522; toward 0.436; rest 0.337
+   wave 4: alive_start 241; survived 0.822; unharmed 0.598; strikes/alive 1.154; hidden 0.135; away 0.545; toward 0.412; rest 0.356
+   WITHIN-LIFE (same creatures alive at start of wave 1 and wave 4, n=241): strikes w1 0.485 -> w4 1.154; unharmed w1 0.701 -> w4 0.598; hidden 0.110 -> 0.135; away-moves 0.506 -> 0.545
+      subset struck in wave 1 (n=72): unharmed w4 0.611; strikes w4 1.069
+
+== p5_placebo: survival 168/600 = 0.280 (Wilson 0.246-0.317); deaths battery 322, damage 105, temperature 5
+   per-seed survival [0.305, 0.18, 0.355]; gens 0-4 0.242, gens 5-24 0.290; mean life steps 232.4
+   per creature-life: strikes 2.13, food_eaten 14.39, food_stolen 0.45, pickups 1.02, pushes 12.59, pick_rock 0.10, pick_stick 0.39, carry_rock_steps 4.63, stack3_by_creature 2.29, object_hits_on_raiders_by_creature 0.057, raiders_driven_off 0
+   during raids: hidden from all live raiders 0.118 of creature-steps; near cover 0.173; moves toward raider 0.458, away 0.509
+   action mix overall: N 0.151, E 0.176, S 0.147, W 0.176, REST 0.140, EAT 0.197, LOOK 0.012 | during raids: N 0.163, E 0.187, S 0.154, W 0.187, REST 0.180, EAT 0.114, LOOK 0.015
+   whole-life memory: episodes/life 232.4 (survivors 400.0; threat 47.9, forage 184.4); recalls/life 197.0 (threat 30.4, forage 166.6); changed action/life 41.49; seq replays/life 35.28 (threat 5.36, forage 29.92)
+   site habits: near own past strike site (<=2 tiles) 0.401; near own past food site (<=2 tiles) 0.696
+   wave 1: alive_start 525; survived 0.954; unharmed 0.640; strikes/alive 0.636; hidden 0.099; away 0.516; toward 0.466; rest 0.057
+   wave 2: alive_start 374; survived 0.898; unharmed 0.594; strikes/alive 0.880; hidden 0.150; away 0.497; toward 0.460; rest 0.148
+   wave 3: alive_start 298; survived 0.856; unharmed 0.544; strikes/alive 1.124; hidden 0.124; away 0.511; toward 0.445; rest 0.322
+   wave 4: alive_start 227; survived 0.828; unharmed 0.568; strikes/alive 1.229; hidden 0.100; away 0.509; toward 0.440; rest 0.340
+   WITHIN-LIFE (same creatures alive at start of wave 1 and wave 4, n=227): strikes w1 0.454 -> w4 1.229; unharmed w1 0.683 -> w4 0.568; hidden 0.114 -> 0.100; away-moves 0.511 -> 0.509
+      subset struck in wave 1 (n=72): unharmed w4 0.597; strikes w4 1.278
+
+Rough Fisher exact tests on survival (pilot guides):
+   survival p5_on 0.307 vs p5_off 0.255: diff +5.2 pts, Fisher p = 0.0539, Holm p = 0.1617
+   survival p5_placebo 0.280 vs p5_off 0.255: diff +2.5 pts, Fisher p = 0.3613, Holm p = 0.6831
+   survival p5_on 0.307 vs p5_placebo 0.280: diff +2.7 pts, Fisher p = 0.3416, Holm p = 0.6831
+Rough Fisher exact tests on damage deaths (pilot guides):
+   damage deaths p5_on 93/600 vs p5_off 116/600: diff -23, Fisher p = 0.0939, Holm p = 0.2816
+   damage deaths p5_placebo 105/600 vs p5_off 116/600: diff -11, Fisher p = 0.4565, Holm p = 0.7846
+   damage deaths p5_on 93/600 vs p5_placebo 105/600: diff -12, Fisher p = 0.3923, Holm p = 0.7846
+Rough Fisher exact tests on battery deaths (pilot guides):
+   battery deaths p5_on 320/600 vs p5_off 329/600: diff -9, Fisher p = 0.6431, Holm p = 1.0000
+   battery deaths p5_placebo 322/600 vs p5_off 329/600: diff -7, Fisher p = 0.7281, Holm p = 1.0000
+   battery deaths p5_on 320/600 vs p5_placebo 322/600: diff -2, Fisher p = 0.9538, Holm p = 1.0000
+
+Wave 1 vs wave 4 unharmed rate (same creatures alive at start of both):
+   p5_off: n=217, unharmed w1 154/217 = 0.710, w4 118/217 = 0.544, Fisher p = 0.0005
+   p5_on: n=241, unharmed w1 169/241 = 0.701, w4 144/241 = 0.598, Fisher p = 0.0218
+   p5_placebo: n=227, unharmed w1 155/227 = 0.683, w4 129/227 = 0.568, Fisher p = 0.0152
+
+Survival by generation block (0-4, 5-9, 10-14, 15-19, 20-24):
+   p5_off: [0.275, 0.242, 0.208, 0.292, 0.258]
+   p5_on: [0.375, 0.2, 0.25, 0.325, 0.383]
+   p5_placebo: [0.242, 0.3, 0.225, 0.342, 0.292]

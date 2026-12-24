@@ -1,0 +1,4 @@
+SMOKE p5_off     (5.4s): surv=7/24, ep/life=248.9 (surv=400.0; T=49.2, F=199.7), recalls/life=0.0 (T=0.0, F=0.0), chg/life=0.0, seq_replays/life=0.0 (T=0.0, F=0.0)
+SMOKE p5_on      (4.9s): surv=3/24, ep/life=173.0 (surv=400.0; T=37.0, F=136.0), recalls/life=137.7 (T=20.2, F=117.5), chg/life=22.4, seq_replays/life=20.7 (T=2.5, F=18.2)
+SMOKE p5_placebo (5.4s): surv=5/24, ep/life=202.4 (surv=400.0; T=42.8, F=159.6), recalls/life=168.8 (T=28.9, F=140.0), chg/life=35.9, seq_replays/life=29.3 (T=4.1, F=25.2)
+SMOKE TEST PASSED ALL CHECKS.

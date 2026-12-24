@@ -1,0 +1,632 @@
+{
+ "A": {
+  "conditions": {
+   "FULL": {
+    "n": 240,
+    "surv": 94,
+    "thr": 164,
+    "comfort": 0.6535675,
+    "builds": 160.22083333333333,
+    "deposits": 4.645833333333333,
+    "withdrawals": 4.595833333333333,
+    "on_shelter": 0.4728245833333334,
+    "banked": 0.31587166666666666,
+    "life": 823.8541666666666,
+    "by_individual": {
+     "1": 26,
+     "2": 40,
+     "3": 28
+    }
+   },
+   "NO_PREDICT": {
+    "n": 240,
+    "surv": 85,
+    "thr": 147,
+    "comfort": 0.6086741666666666,
+    "builds": 142.9,
+    "deposits": 4.429166666666666,
+    "withdrawals": 4.366666666666666,
+    "on_shelter": 0.47085333333333335,
+    "banked": 0.30617999999999995,
+    "life": 772.6958333333333,
+    "by_individual": {
+     "1": 15,
+     "2": 43,
+     "3": 27
+    }
+   },
+   "NO_SELF": {
+    "n": 240,
+    "surv": 99,
+    "thr": 159,
+    "comfort": 0.6583166666666667,
+    "builds": 145.7125,
+    "deposits": 6.720833333333333,
+    "withdrawals": 3.925,
+    "on_shelter": 0.5007725,
+    "banked": 0.5037975,
+    "life": 832.4333333333333,
+    "by_individual": {
+     "1": 32,
+     "2": 34,
+     "3": 33
+    }
+   },
+   "NO_FEEL": {
+    "n": 240,
+    "surv": 97,
+    "thr": 158,
+    "comfort": 0.6571229166666667,
+    "builds": 157.275,
+    "deposits": 4.666666666666667,
+    "withdrawals": 4.329166666666667,
+    "on_shelter": 0.47019416666666664,
+    "banked": 0.32021208333333334,
+    "life": 829.0875,
+    "by_individual": {
+     "1": 23,
+     "2": 35,
+     "3": 39
+    }
+   },
+   "NO_DAMAGE_SENSE": {
+    "n": 240,
+    "surv": 99,
+    "thr": 160,
+    "comfort": 0.65682875,
+    "builds": 155.75,
+    "deposits": 4.945833333333334,
+    "withdrawals": 4.65,
+    "on_shelter": 0.47102875,
+    "banked": 0.34531750000000005,
+    "life": 828.5958333333333,
+    "by_individual": {
+     "1": 22,
+     "2": 42,
+     "3": 35
+    }
+   },
+   "FULL_NOBUILD": {
+    "n": 240,
+    "surv": 107,
+    "thr": 169,
+    "comfort": 0.67867375,
+    "builds": 0.0,
+    "deposits": 0.0,
+    "withdrawals": 0.0,
+    "on_shelter": 0.0,
+    "banked": 0.0,
+    "life": 847.9583333333334,
+    "by_individual": {
+     "1": 32,
+     "2": 41,
+     "3": 34
+    }
+   },
+   "OPEN": {
+    "n": 240,
+    "surv": 5,
+    "thr": 11,
+    "comfort": 0.09843458333333334,
+    "builds": 2.8666666666666667,
+    "deposits": 0.25833333333333336,
+    "withdrawals": 0.07083333333333333,
+    "on_shelter": 0.05023875,
+    "banked": 0.0218275,
+    "life": 161.425,
+    "by_individual": {
+     "1": 0,
+     "2": 0,
+     "3": 5
+    }
+   },
+   "NO_MEMORY": {
+    "n": 240,
+    "surv": 7,
+    "thr": 26,
+    "comfort": 0.17921666666666666,
+    "builds": 9.658333333333333,
+    "deposits": 0.55,
+    "withdrawals": 0.20833333333333334,
+    "on_shelter": 0.10331791666666666,
+    "banked": 0.04238291666666667,
+    "life": 258.22083333333336,
+    "by_individual": {
+     "1": 0,
+     "2": 4,
+     "3": 3
+    }
+   },
+   "NO_ENERGY_SENSE": {
+    "n": 240,
+    "surv": 54,
+    "thr": 124,
+    "comfort": 0.51052125,
+    "builds": 112.33333333333333,
+    "deposits": 5.5625,
+    "withdrawals": 5.720833333333333,
+    "on_shelter": 0.45482750000000005,
+    "banked": 0.3780483333333333,
+    "life": 666.1541666666667,
+    "by_individual": {
+     "1": 2,
+     "2": 24,
+     "3": 28
+    }
+   }
+  },
+  "primary": [
+   {
+    "cond": "NO_PREDICT",
+    "measure": "survived",
+    "p": 0.45023750438676263,
+    "holm": 1.0,
+    "ablation_minus_full_pts": -3.749999999999998,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_PREDICT",
+    "measure": "thriving",
+    "p": 0.12613533598980559,
+    "holm": 1.0,
+    "ablation_minus_full_pts": -7.08333333333333,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_SELF",
+    "measure": "survived",
+    "p": 0.7096750562152886,
+    "holm": 1.0,
+    "ablation_minus_full_pts": 2.0833333333333313,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_SELF",
+    "measure": "thriving",
+    "p": 0.6972236201627072,
+    "holm": 1.0,
+    "ablation_minus_full_pts": -2.083333333333337,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_FEEL",
+    "measure": "survived",
+    "p": 0.8520798354362292,
+    "holm": 1.0,
+    "ablation_minus_full_pts": 1.250000000000001,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_FEEL",
+    "measure": "thriving",
+    "p": 0.6272781485764234,
+    "holm": 1.0,
+    "ablation_minus_full_pts": -2.500000000000002,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_DAMAGE_SENSE",
+    "measure": "survived",
+    "p": 0.7096750562152886,
+    "holm": 1.0,
+    "ablation_minus_full_pts": 2.0833333333333313,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_DAMAGE_SENSE",
+    "measure": "thriving",
+    "p": 0.7700732767356345,
+    "holm": 1.0,
+    "ablation_minus_full_pts": -1.6666666666666718,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "FULL_NOBUILD",
+    "measure": "survived",
+    "p": 0.2668922609974393,
+    "holm": 1.0,
+    "ablation_minus_full_pts": 5.41666666666667,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "FULL_NOBUILD",
+    "measure": "thriving",
+    "p": 0.6921090722933333,
+    "holm": 1.0,
+    "ablation_minus_full_pts": 2.083333333333337,
+    "verdict": "replicated (both n.s.)"
+   }
+  ],
+  "secondary": [
+   {
+    "cond": "NO_PREDICT",
+    "measure": "comfort_frac MWU",
+    "p": 0.22084226347135394,
+    "holm": 1.0
+   },
+   {
+    "cond": "NO_SELF",
+    "measure": "comfort_frac MWU",
+    "p": 0.7102311395280856,
+    "holm": 1.0
+   },
+   {
+    "cond": "NO_FEEL",
+    "measure": "comfort_frac MWU",
+    "p": 0.8687742910007534,
+    "holm": 1.0
+   },
+   {
+    "cond": "NO_DAMAGE_SENSE",
+    "measure": "comfort_frac MWU",
+    "p": 0.9485682616133791,
+    "holm": 1.0
+   },
+   {
+    "cond": "FULL_NOBUILD",
+    "measure": "comfort_frac MWU",
+    "p": 0.23299239967975804,
+    "holm": 1.0
+   },
+   {
+    "cond": "NO_PREDICT",
+    "measure": "invest_acts MWU",
+    "p": 0.47406980245473873,
+    "holm": 1.0
+   },
+   {
+    "cond": "NO_PREDICT",
+    "measure": "mean_banked MWU",
+    "p": 0.36767589258023103,
+    "holm": 1.0
+   },
+   {
+    "cond": "NO_SELF",
+    "measure": "invest_acts MWU",
+    "p": 0.5731249279051385,
+    "holm": 1.0
+   },
+   {
+    "cond": "NO_SELF",
+    "measure": "mean_banked MWU",
+    "p": 0.23974625151515594,
+    "holm": 1.0
+   }
+  ],
+  "reference": [
+   {
+    "cond": "OPEN",
+    "measure": "survived",
+    "p": 7.474167756759006e-27,
+    "holm": 2.242250327027702e-26
+   },
+   {
+    "cond": "NO_MEMORY",
+    "measure": "survived",
+    "p": 6.921801770871374e-25,
+    "holm": 1.3843603541742747e-24
+   },
+   {
+    "cond": "NO_ENERGY_SENSE",
+    "measure": "survived",
+    "p": 0.00010852688307985984,
+    "holm": 0.00010852688307985984
+   }
+  ]
+ },
+ "B": {
+  "conditions": {
+   "FULL": {
+    "n": 240,
+    "surv": 28,
+    "thr": 88,
+    "comfort": 0.47584125,
+    "builds": 24.229166666666668,
+    "deposits": 7.9625,
+    "withdrawals": 1.5875,
+    "on_shelter": 0.013747916666666667,
+    "banked": 0.3804233333333333,
+    "life": 645.6333333333333,
+    "by_individual": {
+     "1": 12,
+     "2": 8,
+     "3": 8
+    }
+   },
+   "NO_PREDICT": {
+    "n": 240,
+    "surv": 36,
+    "thr": 95,
+    "comfort": 0.49488458333333335,
+    "builds": 25.433333333333334,
+    "deposits": 8.366666666666667,
+    "withdrawals": 1.5,
+    "on_shelter": 0.013575833333333334,
+    "banked": 0.3778475,
+    "life": 667.35,
+    "by_individual": {
+     "1": 13,
+     "2": 12,
+     "3": 11
+    }
+   },
+   "NO_SELF": {
+    "n": 240,
+    "surv": 22,
+    "thr": 99,
+    "comfort": 0.42284416666666663,
+    "builds": 25.754166666666666,
+    "deposits": 71.45833333333333,
+    "withdrawals": 13.0375,
+    "on_shelter": 0.07766625,
+    "banked": 1.4164695833333336,
+    "life": 551.925,
+    "by_individual": {
+     "1": 4,
+     "2": 5,
+     "3": 13
+    }
+   },
+   "NO_FEEL": {
+    "n": 240,
+    "surv": 26,
+    "thr": 100,
+    "comfort": 0.4657579166666667,
+    "builds": 22.5625,
+    "deposits": 5.0875,
+    "withdrawals": 1.3625,
+    "on_shelter": 0.010099583333333332,
+    "banked": 0.3086116666666667,
+    "life": 632.9666666666667,
+    "by_individual": {
+     "1": 7,
+     "2": 13,
+     "3": 6
+    }
+   },
+   "NO_DAMAGE_SENSE": {
+    "n": 240,
+    "surv": 40,
+    "thr": 96,
+    "comfort": 0.4762016666666667,
+    "builds": 26.9,
+    "deposits": 10.475,
+    "withdrawals": 1.9583333333333333,
+    "on_shelter": 0.020077083333333336,
+    "banked": 0.44528500000000004,
+    "life": 667.275,
+    "by_individual": {
+     "1": 16,
+     "2": 11,
+     "3": 13
+    }
+   },
+   "FULL_NOBUILD": {
+    "n": 240,
+    "surv": 37,
+    "thr": 108,
+    "comfort": 0.5120620833333334,
+    "builds": 0.0,
+    "deposits": 0.0,
+    "withdrawals": 0.0,
+    "on_shelter": 0.0,
+    "banked": 0.0,
+    "life": 689.45,
+    "by_individual": {
+     "1": 14,
+     "2": 15,
+     "3": 8
+    }
+   },
+   "OPEN": {
+    "n": 240,
+    "surv": 1,
+    "thr": 8,
+    "comfort": 0.15449458333333332,
+    "builds": 3.6333333333333333,
+    "deposits": 1.2375,
+    "withdrawals": 0.37916666666666665,
+    "on_shelter": 0.015718333333333334,
+    "banked": 0.09953666666666666,
+    "life": 223.72083333333333,
+    "by_individual": {
+     "1": 0,
+     "2": 0,
+     "3": 1
+    }
+   },
+   "NO_MEMORY": {
+    "n": 240,
+    "surv": 0,
+    "thr": 0,
+    "comfort": 0.05990125,
+    "builds": 1.2666666666666666,
+    "deposits": 0.6083333333333333,
+    "withdrawals": 0.06666666666666667,
+    "on_shelter": 0.007345,
+    "banked": 0.05611416666666667,
+    "life": 101.4875,
+    "by_individual": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "NO_ENERGY_SENSE": {
+    "n": 240,
+    "surv": 0,
+    "thr": 0,
+    "comfort": 0.015253333333333337,
+    "builds": 0.5791666666666667,
+    "deposits": 0.25416666666666665,
+    "withdrawals": 0.0,
+    "on_shelter": 9.25e-05,
+    "banked": 0.023728750000000003,
+    "life": 43.71666666666667,
+    "by_individual": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   }
+  },
+  "primary": [
+   {
+    "cond": "NO_PREDICT",
+    "measure": "survived",
+    "p": 0.3473362224272124,
+    "holm": 1.0,
+    "ablation_minus_full_pts": 3.3333333333333326,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_PREDICT",
+    "measure": "thriving",
+    "p": 0.5729098477185004,
+    "holm": 1.0,
+    "ablation_minus_full_pts": 2.9166666666666674,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_SELF",
+    "measure": "survived",
+    "p": 0.455298187409687,
+    "holm": 1.0,
+    "ablation_minus_full_pts": -2.500000000000001,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_SELF",
+    "measure": "thriving",
+    "p": 0.3492981699516507,
+    "holm": 1.0,
+    "ablation_minus_full_pts": 4.583333333333334,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_FEEL",
+    "measure": "survived",
+    "p": 0.8852851027550879,
+    "holm": 1.0,
+    "ablation_minus_full_pts": -0.8333333333333331,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_FEEL",
+    "measure": "thriving",
+    "p": 0.30366735450641563,
+    "holm": 1.0,
+    "ablation_minus_full_pts": 5.000000000000004,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_DAMAGE_SENSE",
+    "measure": "survived",
+    "p": 0.14952520906992223,
+    "holm": 1.0,
+    "ablation_minus_full_pts": 4.999999999999999,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "NO_DAMAGE_SENSE",
+    "measure": "thriving",
+    "p": 0.5111377760063631,
+    "holm": 1.0,
+    "ablation_minus_full_pts": 3.3333333333333384,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "FULL_NOBUILD",
+    "measure": "survived",
+    "p": 0.2858463278610151,
+    "holm": 1.0,
+    "ablation_minus_full_pts": 3.7500000000000004,
+    "verdict": "replicated (both n.s.)"
+   },
+   {
+    "cond": "FULL_NOBUILD",
+    "measure": "thriving",
+    "p": 0.07754804449532204,
+    "holm": 0.7754804449532204,
+    "ablation_minus_full_pts": 8.333333333333337,
+    "verdict": "replicated (both n.s.)"
+   }
+  ],
+  "secondary": [
+   {
+    "cond": "NO_PREDICT",
+    "measure": "comfort_frac MWU",
+    "p": 0.5476862187273178,
+    "holm": 1.0
+   },
+   {
+    "cond": "NO_SELF",
+    "measure": "comfort_frac MWU",
+    "p": 0.3887225718053663,
+    "holm": 1.0
+   },
+   {
+    "cond": "NO_FEEL",
+    "measure": "comfort_frac MWU",
+    "p": 0.7264707979712455,
+    "holm": 1.0
+   },
+   {
+    "cond": "NO_DAMAGE_SENSE",
+    "measure": "comfort_frac MWU",
+    "p": 0.8285688998361378,
+    "holm": 1.0
+   },
+   {
+    "cond": "FULL_NOBUILD",
+    "measure": "comfort_frac MWU",
+    "p": 0.21400929314988426,
+    "holm": 1.0
+   },
+   {
+    "cond": "NO_PREDICT",
+    "measure": "invest_acts MWU",
+    "p": 0.7590287671052848,
+    "holm": 1.0
+   },
+   {
+    "cond": "NO_PREDICT",
+    "measure": "mean_banked MWU",
+    "p": 0.7670182246130856,
+    "holm": 1.0
+   },
+   {
+    "cond": "NO_SELF",
+    "measure": "invest_acts MWU",
+    "p": 8.059717028851734e-12,
+    "holm": 7.25374532596656e-11
+   },
+   {
+    "cond": "NO_SELF",
+    "measure": "mean_banked MWU",
+    "p": 1.5468530475728223e-06,
+    "holm": 1.2374824380582579e-05
+   }
+  ],
+  "reference": [
+   {
+    "cond": "OPEN",
+    "measure": "survived",
+    "p": 5.1248006144642025e-08,
+    "holm": 5.1248006144642025e-08
+   },
+   {
+    "cond": "NO_MEMORY",
+    "measure": "survived",
+    "p": 3.229796260091774e-09,
+    "holm": 9.689388780275322e-09
+   },
+   {
+    "cond": "NO_ENERGY_SENSE",
+    "measure": "survived",
+    "p": 3.229796260091774e-09,
+    "holm": 9.689388780275322e-09
+   }
+  ]
+ }
+}

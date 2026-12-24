@@ -1,0 +1,48 @@
+TEST 34 PILOT 1 - PILOT / EXPLORATORY - pilot seeds 34101-34103, 15 generations x 8 creatures per lineage
+
+== base_curio: survival 187/360 = 0.519 (Wilson 0.468-0.571); deaths battery 171, damage 0, temperature 2
+   per-seed survival [0.492, 0.575, 0.492]; gens 0-4 0.525, gens 5-14 0.517
+   per creature-life: pickups 1.18, drops 0.68, pushes 13.13, pick_rock 0.16, pick_stick 0.47, pick_nut 0.55, carry_steps 101.91, carry_rock_steps 8.77, blocked_by_stack 1.26, climbs 1.91, stack3_by_creature 2.41, end_stacks_h3plus 0.74, sheltered_steps 4.01, creature_cracks 0.25, natural_cracks 0.06
+   raid totals: eats_cracked 2, strikes 0, food_stolen 0, cracked_stolen 0, object_hits_on_raiders 0, object_hits_on_raiders_by_creature 0, raiders_driven_off_by_objects 0, raid_hidden_steps 0, raid_creature_steps 0, raid_covered_steps 0, raid_moves 0, raid_toward 0, raid_away 0, imitations 1626
+   action mix overall: N 0.166, E 0.185, S 0.167, W 0.183, REST 0.078, EAT 0.210, LOOK 0.011
+   curiosity mean gen0 0.0372 -> gens 12-14 0.0091; discoverers/life 0.000
+
+== base_nocurio: survival 189/360 = 0.525 (Wilson 0.473-0.576); deaths battery 169, damage 0, temperature 2
+   per-seed survival [0.392, 0.675, 0.508]; gens 0-4 0.542, gens 5-14 0.517
+   per creature-life: pickups 1.26, drops 0.80, pushes 13.52, pick_rock 0.12, pick_stick 0.50, pick_nut 0.63, carry_steps 103.22, carry_rock_steps 7.98, blocked_by_stack 1.54, climbs 1.88, stack3_by_creature 2.53, end_stacks_h3plus 0.75, sheltered_steps 5.00, creature_cracks 0.26, natural_cracks 0.06
+   raid totals: eats_cracked 1, strikes 0, food_stolen 0, cracked_stolen 0, object_hits_on_raiders 0, object_hits_on_raiders_by_creature 0, raiders_driven_off_by_objects 0, raid_hidden_steps 0, raid_creature_steps 0, raid_covered_steps 0, raid_moves 0, raid_toward 0, raid_away 0, imitations 1767
+   action mix overall: N 0.165, E 0.186, S 0.165, W 0.184, REST 0.073, EAT 0.214, LOOK 0.012
+   curiosity mean gen0 0.0000 -> gens 12-14 0.0000; discoverers/life 0.003
+
+== raid_curio: survival 128/360 = 0.356 (Wilson 0.308-0.406); deaths battery 176, damage 56, temperature 0
+   per-seed survival [0.233, 0.425, 0.408]; gens 0-4 0.342, gens 5-14 0.362
+   per creature-life: pickups 1.03, drops 0.58, pushes 12.11, pick_rock 0.09, pick_stick 0.39, pick_nut 0.54, carry_steps 85.34, carry_rock_steps 6.18, blocked_by_stack 1.12, climbs 1.57, stack3_by_creature 2.42, end_stacks_h3plus 0.78, sheltered_steps 4.41, creature_cracks 0.25, natural_cracks 0.07
+   raid totals: eats_cracked 6, strikes 724, food_stolen 179, cracked_stolen 8, object_hits_on_raiders 29, object_hits_on_raiders_by_creature 21, raiders_driven_off_by_objects 0, raid_hidden_steps 2437, raid_creature_steps 20465, raid_covered_steps 4004, raid_moves 13670, raid_toward 6389, raid_away 7037, imitations 1631
+   during raids: hidden from all raiders 0.119 of creature-steps; near cover 0.196; moves toward raider 0.467, away 0.515
+   action mix overall: N 0.152, E 0.173, S 0.151, W 0.170, REST 0.148, EAT 0.195, LOOK 0.011 | during raids: N 0.161, E 0.177, S 0.154, W 0.176, REST 0.219, EAT 0.101, LOOK 0.012
+   curiosity mean gen0 0.0372 -> gens 12-14 0.0183; discoverers/life 0.003
+
+== raid_nocurio: survival 108/360 = 0.300 (Wilson 0.255-0.349); deaths battery 184, damage 68, temperature 0
+   per-seed survival [0.25, 0.45, 0.2]; gens 0-4 0.275, gens 5-14 0.312
+   per creature-life: pickups 1.05, drops 0.57, pushes 11.81, pick_rock 0.10, pick_stick 0.39, pick_nut 0.56, carry_steps 75.74, carry_rock_steps 5.02, blocked_by_stack 1.26, climbs 1.70, stack3_by_creature 2.45, end_stacks_h3plus 0.78, sheltered_steps 3.75, creature_cracks 0.26, natural_cracks 0.07
+   raid totals: eats_cracked 3, strikes 762, food_stolen 163, cracked_stolen 9, object_hits_on_raiders 18, object_hits_on_raiders_by_creature 11, raiders_driven_off_by_objects 0, raid_hidden_steps 2017, raid_creature_steps 19408, raid_covered_steps 3556, raid_moves 12905, raid_toward 5972, raid_away 6727, imitations 1560
+   during raids: hidden from all raiders 0.104 of creature-steps; near cover 0.183; moves toward raider 0.463, away 0.521
+   action mix overall: N 0.154, E 0.173, S 0.153, W 0.170, REST 0.146, EAT 0.192, LOOK 0.012 | during raids: N 0.160, E 0.172, S 0.156, W 0.178, REST 0.219, EAT 0.103, LOOK 0.013
+   curiosity mean gen0 0.0000 -> gens 12-14 0.0000; discoverers/life 0.000
+
+Rough Fisher exact tests (pilot, uncorrected guides only):
+   survival base_curio 0.519 vs raid_curio 0.356: Fisher p = 1.26e-05
+   survival base_nocurio 0.525 vs raid_nocurio 0.300: Fisher p = 1.164e-09
+   survival base_curio 0.519 vs base_nocurio 0.525: Fisher p = 0.9405
+   survival raid_curio 0.356 vs raid_nocurio 0.300: Fisher p = 0.1313
+
+   raid_curio: survival when pick_rock>0: 0.419 (n=31) vs pick_rock==0: 0.350 (n=329)
+   raid_curio: survival when pushes>0: 0.356 (n=360) vs pushes==0: 0.000 (n=0)
+   raid_curio: survival when carry_rock_steps>0: 0.419 (n=31) vs carry_rock_steps==0: 0.350 (n=329)
+   raid_curio: survival when raid_covered>0: 0.446 (n=287) vs raid_covered==0: 0.000 (n=73)
+   raid_curio: deaths by cause {'survived': 128, 'damage': 56, 'battery': 176}; creatures struck >=1: 215/360; mean strikes among struck 3.37
+   raid_nocurio: survival when pick_rock>0: 0.250 (n=32) vs pick_rock==0: 0.305 (n=328)
+   raid_nocurio: survival when pushes>0: 0.300 (n=360) vs pushes==0: 0.000 (n=0)
+   raid_nocurio: survival when carry_rock_steps>0: 0.250 (n=32) vs carry_rock_steps==0: 0.305 (n=328)
+   raid_nocurio: survival when raid_covered>0: 0.370 (n=292) vs raid_covered==0: 0.000 (n=68)
+   raid_nocurio: deaths by cause {'survived': 108, 'damage': 68, 'battery': 184}; creatures struck >=1: 219/360; mean strikes among struck 3.48

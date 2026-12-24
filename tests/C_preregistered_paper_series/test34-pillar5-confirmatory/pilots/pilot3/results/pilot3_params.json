@@ -1,0 +1,138 @@
+{
+ "ARMS": {
+  "base_curio": {
+   "raiders": false,
+   "curiosity": true
+  },
+  "base_nocurio": {
+   "raiders": false,
+   "curiosity": false
+  },
+  "raid_curio": {
+   "raiders": true,
+   "curiosity": true
+  },
+  "raid_nocurio": {
+   "raiders": true,
+   "curiosity": false
+  },
+  "p5_off": {
+   "raiders": true,
+   "curiosity": true,
+   "memory": "off"
+  },
+  "p5_on": {
+   "raiders": true,
+   "curiosity": true,
+   "memory": "on"
+  },
+  "p5_placebo": {
+   "raiders": true,
+   "curiosity": true,
+   "memory": "placebo"
+  }
+ },
+ "B": "<module 't33_base' from '/workspace/thesis-paper/test34-pillar5-pilot3/code/t33_base.py'>",
+ "CARRY_DRAIN": 0.003,
+ "CARRY_STRENGTH": 3.0,
+ "CLIMB_COST": 0.012,
+ "CLIMB_FREE": 1,
+ "COLD": 3,
+ "CREATURE_HIT": 0.5,
+ "EMPTY": 0,
+ "FOOD": 1,
+ "HAZARD": 4,
+ "HEAT": 2,
+ "HIT_K": 0.25,
+ "L": "<module 'living_loop_t17' from '/workspace/thesis-paper/test34-pillar5-pilot3/code/living_loop_t17.py'>",
+ "MAT": {
+  "rock": {
+   "mass": 3.0,
+   "vol": 2,
+   "hardness": 1.0,
+   "toughness": 99.0,
+   "porosity": 0.15,
+   "opacity": 1.0
+  },
+  "stick": {
+   "mass": 1.0,
+   "vol": 1,
+   "hardness": 0.4,
+   "toughness": 99.0,
+   "porosity": 0.6,
+   "opacity": 0.35
+  },
+  "nut": {
+   "mass": 0.5,
+   "vol": 1,
+   "hardness": 0.3,
+   "toughness": 2.0,
+   "porosity": 0.9,
+   "opacity": 0.1
+  },
+  "cracked": {
+   "mass": 0.5,
+   "vol": 1,
+   "hardness": 0.3,
+   "toughness": 99.0,
+   "porosity": 0.9,
+   "opacity": 0.1
+  }
+ },
+ "MAX_CLIMB": 2,
+ "N_RAIDERS": 1,
+ "OPAQUE_AT": 1.0,
+ "PUSH_STRENGTH": 3.0,
+ "RAIDER_DMG": 0.25,
+ "RAIDER_HP": 1.0,
+ "RAIDER_SIGHT": 6,
+ "RAIDER_STEP_EVERY": 1,
+ "RAID_LEN": 24,
+ "RAID_STARTS": [
+  60,
+  150,
+  240,
+  330
+ ],
+ "SIZE": 12,
+ "STACK_CAP": 6,
+ "STRIKE_COOLDOWN": 3,
+ "WALL": 5,
+ "CREATURE_SIGHT": 6,
+ "THREAT_RANGE": 8,
+ "WINDOW": 10,
+ "SEQ_LEN": 3,
+ "K_RECALL": 7,
+ "GAIN_THREAT": 1.5,
+ "GAIN_FORAGE": 0.6,
+ "BIAS_CLIP": 1.5,
+ "SEQ_BONUS_THREAT": 1.0,
+ "SEQ_BONUS_FORAGE": 0.5,
+ "MIN_MATCH": 3,
+ "RECENT_STRUCK": 12,
+ "BUF_CAP": 400,
+ "MATCH_MAX_DIST": 0.4,
+ "NF_PRED": 6,
+ "NF_CTX": 19,
+ "CURIO_K": 3.0,
+ "GEN_STEPS": 400,
+ "GROUP": 8,
+ "WIND_DRAIN": 0.03,
+ "N_ROCK": 6,
+ "N_STICK": 24,
+ "N_FOOD": 10,
+ "seeds": [
+  34301,
+  34302,
+  34303
+ ],
+ "gens": 25,
+ "arms": [
+  "p5_off",
+  "p5_on",
+  "p5_placebo"
+ ],
+ "wall_seconds": 101.4,
+ "label": "PILOT / EXPLORATORY",
+ "base_t34_world_sha256": "67c7d4bb5a307bd026713ffc718e0ec4504918ffb6087e48ffc1f99e6eb7e649"
+}

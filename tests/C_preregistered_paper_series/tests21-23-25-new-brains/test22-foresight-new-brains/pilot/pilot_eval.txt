@@ -1,0 +1,4 @@
+A None FULL surv 12/40 thrive 23/40 builds 83.7 dep 9.2 wd 15.8 on_shelter 0.379 life 749
+A None FULL_NOBUILD surv 12/40 thrive 22/40 builds 0.0 dep 0.0 wd 0.0 on_shelter 0.000 life 758
+B None FULL surv 5/40 thrive 18/40 builds 33.7 dep 5.0 wd 2.1 on_shelter 0.021 life 703
+B None FULL_NOBUILD surv 6/40 thrive 17/40 builds 0.0 dep 0.0 wd 0.0 on_shelter 0.000 life 697

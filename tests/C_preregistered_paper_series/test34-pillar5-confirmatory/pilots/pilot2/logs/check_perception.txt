@@ -1,0 +1,1 @@
+{'raider_tiles_WALL': 96, 'raider_tiles_HAZARD': 0, 'raider_tiles_other': 0, 'checks': 96}

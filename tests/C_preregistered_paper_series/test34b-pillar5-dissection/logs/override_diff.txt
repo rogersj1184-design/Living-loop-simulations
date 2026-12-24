@@ -1,0 +1,16 @@
+===== _close_episodes
+--- original
++++ derived
+@@ -44,3 +44,3 @@
+             dlist.append(n)
+-            if self.mem_mode == "placebo" and len(dlist) > 1:
++            if self.scram[dom] and len(dlist) > 1:
+                 j = int(c.p3rng.integers(0, len(dlist)))
+===== _recall_bias
+--- original
++++ derived
+@@ -18,3 +18,3 @@
+     sel_dist = dist[top_local]
+-    if self.mem_mode == "placebo":
++    if self.scram[dom]:
+         outs = c.ep_plac_out[sel]
