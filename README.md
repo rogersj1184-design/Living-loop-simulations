@@ -97,7 +97,7 @@ They are separate experiments. Always read the series folder as well as the numb
 
 ### Manuscript (`manuscripts/`)
 
-`Living_Loop_Thesis_Manuscript_v7.md`, `.docx`, and `.pdf` (Version 7, December 26, 2026) are the current thesis draft. Manuscript v7 adds Section 5.21, the Test 37 Pilot v1 and v2 boundary findings, and keeps every Test 1-36 result from v6. `Living_Loop_Thesis_Manuscript_v6.md`, `.docx`, and `.pdf` are kept unchanged as the previous version. Earlier manuscript versions (v5 and before) are not in this repository. The manuscript is by James Earl Rogers IV, with Nori (AI research partner).
+`Living_Loop_Thesis_Manuscript_v7.md`, `.docx`, and `.pdf` (Version 7, December 26, 2026) are the current thesis manuscript, with the internal review change-log block removed from page 1 for submission. Manuscript v7 adds Section 5.21, the Test 37 Pilot v1 and v2 boundary findings, and keeps every Test 1-36 result from v6. `Living_Loop_Thesis_Manuscript_v6.md`, `.docx`, and `.pdf` are kept unchanged as the previous version. Earlier manuscript versions (v5 and before) are not in this repository. The manuscript is by James Earl Rogers IV, with Nori (AI research partner).
 
 ### Test 37: boundary test of predictive foresight and internal low-energy warnings (Dec 26, 2026)
 
