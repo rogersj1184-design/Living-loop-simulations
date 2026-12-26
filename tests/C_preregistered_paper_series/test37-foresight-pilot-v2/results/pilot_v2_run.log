@@ -1,0 +1,19 @@
+[done] arm=p5_on seed=37201 gens=6 wall=161.7s
+[done] arm=p5_on seed=37205 gens=6 wall=165.8s
+[done] arm=p5_on seed=37202 gens=6 wall=166.0s
+[done] arm=p5_foresight_placebo seed=37201 gens=6 wall=167.6s
+[done] arm=p5_on seed=37204 gens=6 wall=169.1s
+[done] arm=p5_on seed=37203 gens=6 wall=169.2s
+[done] arm=p5_foresight_placebo seed=37202 gens=6 wall=171.6s
+[done] arm=p5_on seed=37206 gens=6 wall=173.3s
+[done] arm=p5_foresight seed=37201 gens=6 wall=159.8s
+[done] arm=p5_foresight_placebo seed=37203 gens=6 wall=168.0s
+[done] arm=p5_foresight_placebo seed=37204 gens=6 wall=168.7s
+[done] arm=p5_foresight_placebo seed=37205 gens=6 wall=170.0s
+[done] arm=p5_foresight seed=37202 gens=6 wall=168.3s
+[done] arm=p5_foresight_placebo seed=37206 gens=6 wall=174.7s
+[done] arm=p5_foresight seed=37203 gens=6 wall=173.3s
+[done] arm=p5_foresight seed=37204 gens=6 wall=180.6s
+[done] arm=p5_foresight seed=37205 gens=6 wall=156.5s
+[done] arm=p5_foresight seed=37206 gens=6 wall=159.8s
+ALL DONE: 18 pilot_v2 lineages x 6 generations in 489.6s wall

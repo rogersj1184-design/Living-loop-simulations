@@ -20,12 +20,12 @@ living-loop-repo/
 └── tests/
     ├── A_creature_series/            creature tests 00-15 (Nov 29 - Dec 2, 2026)
     ├── B_chemical_loop_series/       chemical-loop series, numbered 16-22 in its own files (Dec 1-2, 2026)
-    └── C_preregistered_paper_series/ pre-registered paper tests: Study 2, tests 16-36, loop meter (Nov 30 - Dec 24, 2026)
+    └── C_preregistered_paper_series/ pre-registered paper tests: Study 2, tests 16-37, loop meter (Nov 30 - Dec 26, 2026)
 ```
 
 **Numbering note.** Two different sets of tests use the numbers 16-22:
 - `B_chemical_loop_series/16_…` to `22_…` is the **chemical-loop series** (protocells and reaction networks). Its folder names start with the number and contain `Chem`.
-- `C_preregistered_paper_series/test16-17_…` to `test36_…` is the **pre-registered paper series** (creatures). Its folder names start with `test`.
+- `C_preregistered_paper_series/test16-17_…` to `test37_…` is the **pre-registered paper series** (creatures). Its folder names start with `test`.
 
 They are separate experiments. Always read the series folder as well as the number.
 
@@ -92,10 +92,57 @@ They are separate experiments. Always read the series folder as well as the numb
 | `test34b-pillar5-dissection/` | Dec 23, 2026: 2x2 split of whole-life memory into foraging memory and threat memory |
 | `test36-multivillage-pilot/` | Dec 24, 2026: locked Test 36 Pilot in the multi-village world with a Central Bounty Oasis; whole-life memory WIN on 6 fresh seeds |
 | `test36-confirmatory/` | Dec 24, 2026: Confirmatory Test 36, 12 fresh seeds, 17,280 creature-lives, zero parameter drift; CONFIRMED WIN, 4/4 Holm-corrected endpoints |
+| `test37-foresight-pilot/` | Dec 26, 2026: locked Test 37 Pilot v1, internal low-energy warning plus local 3-hop episodic lookahead, 6 fresh seeds, 8,640 creature-lives; MIXED, 1/4 primary endpoints |
+| `test37-foresight-pilot-v2/` | Dec 26, 2026: locked Test 37 Pilot v2, internal low-energy warning plus global self-recall homing, 6 fresh seeds, 8,640 creature-lives; FAIL / NULL, 0/4 primary endpoints; pre-registered NO-GO for Confirmatory Test 37 |
 
 ### Manuscript (`manuscripts/`)
 
-Added Dec 26, 2026. `Living_Loop_Thesis_Manuscript_v6.md`, `.docx`, and `.pdf` are the current thesis draft. Earlier manuscript versions (v5 and before) are not in this repository; v6 was added without overwriting any earlier file. Manuscript v6 reports the Test 36 Pilot and Confirmatory Test 36 results prepared by Nori (AI research partner).
+`Living_Loop_Thesis_Manuscript_v7.md`, `.docx`, and `.pdf` (Version 7, December 26, 2026) are the current thesis draft. Manuscript v7 adds Section 5.21, the Test 37 Pilot v1 and v2 boundary findings, and keeps every Test 1-36 result from v6. `Living_Loop_Thesis_Manuscript_v6.md`, `.docx`, and `.pdf` are kept unchanged as the previous version. Earlier manuscript versions (v5 and before) are not in this repository. The manuscript is by James Earl Rogers IV, with Nori (AI research partner).
+
+### Test 37: boundary test of predictive foresight and internal low-energy warnings (Dec 26, 2026)
+
+Test 37 asked whether an internal low-energy warning ("stomach growl"), computed only from a creature's own battery and its own recent drain, plus foresight over the creature's own lived episodes, could lower the battery deaths that stayed near one third of lives in Confirmatory Test 36. Both pilots ran on the locked Test 36 five-village world (`code/t36_world.py` `3b101adb5f9717e92defa808c91d6168ffefc5a9b5362f503d4744101491b507`, byte-for-byte the Test 36 file). Each pilot used 3 arms (`p5_on` baseline, `p5_foresight_placebo` matched-compute scrambled placebo, `p5_foresight` treatment), 6 fresh seeds, and 8,640 creature-lives (2,880 per arm). The primary family was four two-sided Fisher exact tests with Holm correction; an endpoint passed only in the predicted direction, with Holm p < 0.05 and wins in at least 4 of 6 seeds.
+
+| Pilot | Arm | Survival | Battery deaths | Damage deaths | Mean life steps |
+|---|---|---:|---:|---:|---:|
+| v1 (`37101–37106`) | `p5_on` | 43.65% | 33.58% | 22.36% | 291.24 |
+| v1 | `p5_foresight_placebo` | 42.71% | 36.18% | 20.66% | 290.47 |
+| v1 | `p5_foresight` | 44.83% | 32.36% | 22.33% | 293.71 |
+| v2 (`37201–37206`) | `p5_on` | 43.33% | 33.40% | 22.81% | 288.21 |
+| v2 | `p5_foresight_placebo` | 40.10% | 37.22% | 22.12% | 285.94 |
+| v2 | `p5_foresight` | 41.53% | 34.58% | 23.12% | 287.76 |
+
+| Pilot | Endpoint | Difference | Holm p | Seeds W/L/T | Result |
+|---|---|---:|---:|---|---|
+| v1 | P1a battery deaths: foresight vs `p5_on` | −1.22 pp | 0.6812 | 4/2/0 | Fail |
+| v1 | P1b battery deaths: foresight vs placebo | −3.82 pp | 0.00989 | 5/1/0 | **Pass** |
+| v1 | P2a survival: foresight vs `p5_on` | +1.18 pp | 0.6812 | 3/2/1 | Fail |
+| v1 | P2b survival: foresight vs placebo | +2.12 pp | 0.3331 | 5/1/0 | Fail |
+| v2 | P1a battery deaths: foresight vs `p5_on` | +1.18 pp (worse) | 0.5671 | 2/4/0 | Fail |
+| v2 | P1b battery deaths: foresight vs placebo | −2.64 pp | 0.1575 | 4/2/0 | Fail |
+| v2 | P2a survival: foresight vs `p5_on` | −1.81 pp (worse) | 0.5218 | 1/4/1 | Fail |
+| v2 | P2b survival: foresight vs placebo | +1.42 pp | 0.5671 | 4/2/0 | Fail |
+
+**Pilot v1: MIXED (1/4).** Real local 3-hop foresight beat the scrambled placebo on battery deaths, so the creature's own episodes carried real predictive content, but it did not beat `p5_on`. Its 9-tile local lookup changed only 2.71 actions per 500-step life.
+
+**Pilot v2: FAIL / NULL (0/4).** Removing the 9-tile cap for global self-recall homing was nominally worse than `p5_on` on both survival and battery deaths. Because P1a failed, the pre-registered NO-GO gate applied and Confirmatory Test 37 was not run.
+
+**Boundary finding.** Across the 17,280 pilot creature-lives, `p5_on` replicated the Confirmatory Test 36 baseline. 55.4% of `p5_on` battery deaths in Pilot v2 (533 of 962) occurred before step 100, and 44.0% of foresight creatures that died of an empty battery died with zero homing steps. The controller already steers to the nearest remembered food tile (`_remembered(FOOD)`); overriding it with an older, distant high-payoff episode raised late-life battery deaths (step 250 or later) from 169 to 223. The evidence points to early-life crowding, patch depletion and cooldown, and unsheltered wind drain (`WIND_DRAIN = 0.020` per step) as the conditions holding the battery-death level near one third.
+
+Pre-run and post-run SHA-256 records are identical in both pilots:
+
+| Pilot | Locked file | Pre-run = post-run SHA-256 |
+|---|---|---|
+| v1 | `PLAN.md` | `b48a9d459327769583707fcccca6affa96bb2a54620f3afa1bbca826928ba51e` |
+| v1 | `code/t37_world.py` | `506073c83003a38e571a9405cb303eb78b8abc9b8762c8bed2756af58b6df901` |
+| v1 | `code/t36_world.py` | `3b101adb5f9717e92defa808c91d6168ffefc5a9b5362f503d4744101491b507` |
+| v1 | `code/t37_run.py` | `812bac63bcff1a76f2ec39237f2ae82e09e18691d01347bcdc86d11156a7ecff` |
+| v2 | `PLAN.md` | `27f641a34f74de2764380a11647007324b2c51c91aa9a7a923baf206ac9d5d52` |
+| v2 | `code/t37_v2_world.py` | `8ed360db9afb417aa3345c89b34611e1afa37640b3496a5a9247490e67a51caa` |
+| v2 | `code/t36_world.py` | `3b101adb5f9717e92defa808c91d6168ffefc5a9b5362f503d4744101491b507` |
+| v2 | `code/t37_v2_run.py` | `c62ddee354bb5aab319c74bf05e8e0c30f6f8785175e37690127c865a2cbfad7` |
+
+Each Test 37 folder holds `PLAN.md`, `REPORT.md`, `PRE_RUN_SHA256.txt`, `POST_RUN_SHA256.txt`, the frozen `code/` (including the dependency modules), and `results/` (analysis JSON, per-creature and per-generation CSVs, run parameters, run log). The per-lineage `results/per_seed/` files are omitted because they are the same rows split by lineage and arm; the combined CSVs contain all of them.
 
 **Confirmatory Test 36 confirmed win.** On 12 fresh seeds (`36201–36212`, 17,280 creature-lives) with zero parameter drift from the locked Test 36 Pilot world, whole-life Pillar 5 memory passed all 4/4 Holm-corrected primary endpoints. Locked plan hashes: Test 36 Pilot `PLAN.md` `6c2dec50e6eb5ae251e591e35a234cee7604cab0f386300593a026f5ce3ec998`; Confirmatory Test 36 `PLAN.md` `988259f2597597f07fcf0b7829400ddc7d5411199b7731c25f544d241a7bceb0`; shared `code/t36_world.py` `3b101adb5f9717e92defa808c91d6168ffefc5a9b5362f503d4744101491b507`.
 
@@ -148,6 +195,8 @@ python verify_hashes.py
 | `loop-meter` | `PLAN.md` | `bb76c91f660ef0d36da540af2a42d1fc1c4be8200a2323893300aa85b74c5233` |
 | `test36-multivillage-pilot` | `PLAN.md` | `6c2dec50e6eb5ae251e591e35a234cee7604cab0f386300593a026f5ce3ec998` |
 | `test36-confirmatory` | `PLAN.md` | `988259f2597597f07fcf0b7829400ddc7d5411199b7731c25f544d241a7bceb0` |
+| `test37-foresight-pilot` | `PLAN.md` | `b48a9d459327769583707fcccca6affa96bb2a54620f3afa1bbca826928ba51e` |
+| `test37-foresight-pilot-v2` | `PLAN.md` | `27f641a34f74de2764380a11647007324b2c51c91aa9a7a923baf206ac9d5d52` |
 
 The statistics used throughout are Wilson 95% confidence intervals and two-sided Fisher exact tests with Holm correction for multiple comparisons. Later tests also use pilot runs for calibration and power analyses, both labeled in their folders.
 
@@ -155,7 +204,7 @@ The statistics used throughout are Wilson 95% confidence intervals and two-sided
 
 - Python virtual environments (`venv/`) and `__pycache__/` folders.
 - `.tar.gz` archives of code and data that were made for uploading. Every file inside them is already present, unchanged, as a normal file in this repository.
-- Manuscript versions earlier than v6, cover letters, and essays. Manuscript v6 is in `manuscripts/`.
+- Manuscript versions earlier than v6, cover letters, and essays. Manuscripts v6 and v7 are in `manuscripts/`.
 
 ## License
 

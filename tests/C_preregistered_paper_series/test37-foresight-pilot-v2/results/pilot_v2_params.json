@@ -1,0 +1,102 @@
+{
+ "DRAIN_INIT": 0.02,
+ "DRAIN_EMA_ALPHA": 0.15,
+ "DRAIN_FLOOR": 0.005,
+ "WARN_BAT_MAX": 0.6,
+ "WARN_BAT_MIN": 0.35,
+ "WARN_TTE": 22.0,
+ "URGENCY_FLOOR": 0.35,
+ "MIN_EP_OUT": 0.25,
+ "DIST_DECAY": 0.12,
+ "ARRIVE_RADIUS": 1.5,
+ "STALE_CLUSTER_R": 2.5,
+ "HOME_MAX_STEPS": 25,
+ "HOME_GAIN": 1.6,
+ "HOME_CLIP": 1.8,
+ "N_VILLAGES": 5,
+ "PER_VILLAGE": 16,
+ "CENTER": [
+  24,
+  24
+ ],
+ "VILLAGE_RING_R": 17.0,
+ "VILLAGE_CENTERS": [
+  [
+   41,
+   24
+  ],
+  [
+   29,
+   40
+  ],
+  [
+   10,
+   34
+  ],
+  [
+   10,
+   14
+  ],
+  [
+   29,
+   8
+  ]
+ ],
+ "VILLAGE_RADIUS": 6.5,
+ "BOUNTY_RADIUS": 6.5,
+ "HOME_FOOD_PER_VILLAGE": 55,
+ "BOUNTY_FOOD": 95,
+ "WILD_FOOD": 70,
+ "CREATURE_SIGHT": 6,
+ "SOCIAL_RANGE": 2,
+ "WINDOW": 10,
+ "SEQ_LEN": 3,
+ "K_RECALL": 7,
+ "GAIN_SOCIAL": 1.5,
+ "GAIN_FORAGE": 0.6,
+ "BIAS_CLIP": 1.5,
+ "SEQ_BONUS_SOCIAL": 1.0,
+ "SEQ_BONUS_FORAGE": 0.5,
+ "MIN_MATCH": 3,
+ "RECENT_STRUCK": 12,
+ "BUF_CAP": 500,
+ "MATCH_MAX_DIST": 0.4,
+ "NF_OTHER": 8,
+ "NF_CTX": 20,
+ "FOOD_CHARGES": 5,
+ "FOOD_COOLDOWN": 2,
+ "CONTACT_DMG": 0.025,
+ "CONTACT_COST": 0.002,
+ "CURIO_K": 3.0,
+ "GEN_STEPS": 500,
+ "GROUP": 80,
+ "WIND_DRAIN": 0.02,
+ "N_ROCK": 50,
+ "N_STICK": 150,
+ "N_FOOD": 440,
+ "N_NUT_P3": 100,
+ "N_HEAT": 12,
+ "N_COLD": 12,
+ "N_SLOPE": 60,
+ "LEAN_FOOD_TILES": 440,
+ "SIZE": 50,
+ "seeds": [
+  37201,
+  37202,
+  37203,
+  37204,
+  37205,
+  37206
+ ],
+ "gens": 6,
+ "arms": [
+  "p5_on",
+  "p5_foresight_placebo",
+  "p5_foresight"
+ ],
+ "wall_seconds": 489.6,
+ "prefix": "pilot_v2",
+ "raiders": false,
+ "t36_world_sha256": "3b101adb5f9717e92defa808c91d6168ffefc5a9b5362f503d4744101491b507",
+ "t37_v2_world_sha256": "8ed360db9afb417aa3345c89b34611e1afa37640b3496a5a9247490e67a51caa"
+}
