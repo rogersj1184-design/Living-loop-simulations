@@ -1,0 +1,8 @@
+PLAN.md: OK
+PLAN.md: OK
+code/t36_world.py: OK
+code/t36_run.py: OK
+code/t36_analyze.py: OK
+code/t33_base.py: OK
+code/living_loop_t17.py: OK
+code/t26_brains.py: OK
