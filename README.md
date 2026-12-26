@@ -3,7 +3,7 @@
 Code, pre-registered plans, raw data, and results for the **Living Loop** simulations: small software creatures (and, in one series, chemical reaction networks) built to test the thesis that **life is a loop, not a part**. Each creature keeps itself going through a closed cycle of sense, predict, feel, act, and update. The tests switch parts of that loop off, change the world, add offspring, villages, caring, building, and new kinds of brains, and measure what happens to survival.
 
 **Author:** James Earl Rogers IV, Jamestown, California
-**Simulations developed with:** Nori, his AI research partner
+**Simulations developed with:** Nori (AI research partner)
 
 Earlier paper on the idea: [Designing Consciousness: A Framework for an Artificial Living System (PhilArchive)](https://philarchive.org/rec/ROGDCA-3).
 
@@ -15,15 +15,17 @@ living-loop-repo/
 ├── LICENSE                   MIT License
 ├── requirements.txt          numpy, scipy, matplotlib
 ├── verify_hashes.py          checks every pre-registration and frozen-code hash
+├── BUNDLE_MANIFEST.txt       SHA-256 manifest of the Dec 26, 2026 Manuscript v6 + Test 36 hand-off bundle
+├── manuscripts/              Living Loop thesis manuscript versions (v6 added Dec 26, 2026)
 └── tests/
     ├── A_creature_series/            creature tests 00-15 (Nov 29 - Dec 2, 2026)
     ├── B_chemical_loop_series/       chemical-loop series, numbered 16-22 in its own files (Dec 1-2, 2026)
-    └── C_preregistered_paper_series/ pre-registered paper tests: Study 2, tests 16-29, loop meter (Nov 30, Dec 10, 2026)
+    └── C_preregistered_paper_series/ pre-registered paper tests: Study 2, tests 16-36, loop meter (Nov 30 - Dec 24, 2026)
 ```
 
 **Numbering note.** Two different sets of tests use the numbers 16-22:
 - `B_chemical_loop_series/16_…` to `22_…` is the **chemical-loop series** (protocells and reaction networks). Its folder names start with the number and contain `Chem`.
-- `C_preregistered_paper_series/test16-17_…` to `test29_…` is the **pre-registered paper series** (creatures). Its folder names start with `test`.
+- `C_preregistered_paper_series/test16-17_…` to `test36_…` is the **pre-registered paper series** (creatures). Its folder names start with `test`.
 
 They are separate experiments. Always read the series folder as well as the number.
 
@@ -88,6 +90,14 @@ They are separate experiments. Always read the series folder as well as the numb
 | `tests21-23-25-new-brains/` | Dec 23, 2026: Tests 21, 22, 23 and 25 rerun with the new brains (summary, plans, lock hashes, code, data, results) |
 | `test34-pillar5-confirmatory/` | Dec 23, 2026: whole-life Pillar 5 memory, 12-seed confirmatory run; `pilots/` holds Pilots 1-3 |
 | `test34b-pillar5-dissection/` | Dec 23, 2026: 2x2 split of whole-life memory into foraging memory and threat memory |
+| `test36-multivillage-pilot/` | Dec 24, 2026: locked Test 36 Pilot in the multi-village world with a Central Bounty Oasis; whole-life memory WIN on 6 fresh seeds |
+| `test36-confirmatory/` | Dec 24, 2026: Confirmatory Test 36, 12 fresh seeds, 17,280 creature-lives, zero parameter drift; CONFIRMED WIN, 4/4 Holm-corrected endpoints |
+
+### Manuscript (`manuscripts/`)
+
+Added Dec 26, 2026. `Living_Loop_Thesis_Manuscript_v6.md`, `.docx`, and `.pdf` are the current thesis draft. Earlier manuscript versions (v5 and before) are not in this repository; v6 was added without overwriting any earlier file. Manuscript v6 reports the Test 36 Pilot and Confirmatory Test 36 results prepared by Nori (AI research partner).
+
+**Confirmatory Test 36 confirmed win.** On 12 fresh seeds (`36201–36212`, 17,280 creature-lives) with zero parameter drift from the locked Test 36 Pilot world, whole-life Pillar 5 memory passed all 4/4 Holm-corrected primary endpoints. Locked plan hashes: Test 36 Pilot `PLAN.md` `6c2dec50e6eb5ae251e591e35a234cee7604cab0f386300593a026f5ce3ec998`; Confirmatory Test 36 `PLAN.md` `988259f2597597f07fcf0b7829400ddc7d5411199b7731c25f544d241a7bceb0`; shared `code/t36_world.py` `3b101adb5f9717e92defa808c91d6168ffefc5a9b5362f503d4744101491b507`.
 
 ### Starter kit (`starter-kit/`)
 
@@ -136,6 +146,8 @@ python verify_hashes.py
 | `test28-parent-infant-new-brains` | `PLAN.md` | `0cebebf8f0b7429399b3fdc2b335432c5b6f3b6d1f60a97b5ea504dde50034c9` |
 | `test29-evolution-of-care-new-brains` | `PLAN.md` | `034ae8254d26b4edae0cfa2d52fc83acc05529482a19cf275f03725d9bd9e888` |
 | `loop-meter` | `PLAN.md` | `bb76c91f660ef0d36da540af2a42d1fc1c4be8200a2323893300aa85b74c5233` |
+| `test36-multivillage-pilot` | `PLAN.md` | `6c2dec50e6eb5ae251e591e35a234cee7604cab0f386300593a026f5ce3ec998` |
+| `test36-confirmatory` | `PLAN.md` | `988259f2597597f07fcf0b7829400ddc7d5411199b7731c25f544d241a7bceb0` |
 
 The statistics used throughout are Wilson 95% confidence intervals and two-sided Fisher exact tests with Holm correction for multiple comparisons. Later tests also use pilot runs for calibration and power analyses, both labeled in their folders.
 
@@ -143,7 +155,7 @@ The statistics used throughout are Wilson 95% confidence intervals and two-sided
 
 - Python virtual environments (`venv/`) and `__pycache__/` folders.
 - `.tar.gz` archives of code and data that were made for uploading. Every file inside them is already present, unchanged, as a normal file in this repository.
-- Manuscript drafts, cover letters, and essays. This repository holds the simulations only.
+- Manuscript versions earlier than v6, cover letters, and essays. Manuscript v6 is in `manuscripts/`.
 
 ## License
 

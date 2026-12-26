@@ -1,0 +1,92 @@
+BUNDLE_MANIFEST.txt
+Living Loop Manuscript v6 + Test 36 Pilot + Confirmatory Test 36, prepared 26 December 2026 (PT) by Nori (AI research partner) for James Earl Rogers IV.
+
+Purpose: hand-off bundle for pushing Manuscript v6 and the locked Test 36 Pilot and Confirmatory Test 36 files to GitHub (rogersj1184-design/Living-loop-simulations). Nothing in this bundle has been pushed to GitHub or uploaded to PhilArchive.
+
+Layout:
+- Living_Loop_Thesis_Manuscript_v6.md / .docx / .pdf at the bundle root
+- test36-multivillage-pilot/: locked PLAN.md, PLAN.sha256, LOCK_SHA256.txt, LOCK_TIME.txt, REPORT.md, code/, results/ (including the per-creature CSV), logs/, calibration/
+- test36-confirmatory/: locked PLAN.md, PLAN.sha256, LOCK_SHA256.txt, LOCK_TIME.txt, REPORT.md, code/, results/ (including the per-creature CSV), logs/
+- Excluded: __pycache__/ directories and the pre-existing *-artifacts.zip archives (their contents are included unpacked).
+
+Locked hashes (verified with sha256sum on 26 December 2026):
+- test36-multivillage-pilot/PLAN.md  6c2dec50e6eb5ae251e591e35a234cee7604cab0f386300593a026f5ce3ec998
+- test36-multivillage-pilot/code/t36_world.py  3b101adb5f9717e92defa808c91d6168ffefc5a9b5362f503d4744101491b507
+- test36-confirmatory/PLAN.md  988259f2597597f07fcf0b7829400ddc7d5411199b7731c25f544d241a7bceb0
+- test36-confirmatory/code/t36_world.py  3b101adb5f9717e92defa808c91d6168ffefc5a9b5362f503d4744101491b507 (byte-for-byte identical to the pilot)
+
+Note: the Test 36 Pilot REPORT.md lists three death counts one higher than results/pilot_creatures.csv (p5_off battery 950 vs 949; p5_off damage 1,129 vs 1,128; p5_placebo damage 758 vs 757). Manuscript v6 uses the CSV counts.
+
+Files (70), SHA-256  bytes  path:
+577e06eddea8cd6f520d488b593b3faab8988f55559148665a1491df59138ee6  1835403  Living_Loop_Thesis_Manuscript_v6.docx
+651b4b46ab7a6d63f3194939b75d01e5bf5bcf6fff27dfcea375fb38ee008108  175490  Living_Loop_Thesis_Manuscript_v6.md
+a2fec10da174047f2b84a73ec09e47d7cb298240c418a5294ba3e0cfcd0aea8c  1501609  Living_Loop_Thesis_Manuscript_v6.pdf
+71e54199f67f254d648432396ba274ea0a8e3bba87053a431ce9b55f028014fd  663  test36-confirmatory/LOCK_SHA256.txt
+6b5cf6c4668174a8440b7fd140fb7f86795393ae0069171a773bd8176e29d254  32  test36-confirmatory/LOCK_TIME.txt
+988259f2597597f07fcf0b7829400ddc7d5411199b7731c25f544d241a7bceb0  7026  test36-confirmatory/PLAN.md
+1f7a0381fbd1c2761889b1e6d4a749b7ab2f093cd89a85cc9a9b1eb934a0b812  74  test36-confirmatory/PLAN.sha256
+b212100873899fcab898a51d0ef3bd832529a5d5e3715b55ec67aad4087bbdd6  11249  test36-confirmatory/REPORT.md
+cae0aa552eea3e358580e5ab08aea6c2c16a7bba4584e51e489c79f1703954bb  1280  test36-confirmatory/code/B_1.npy
+7862b466029105bc76ddce1660868997f2e4c9fead47e4035c1c53056fc7d863  2030  test36-confirmatory/code/fits_common.py
+d05371688b4b2ec908f4344798ed14af6bde93fe7bc4106cf0ba689b7a9f5b61  95355  test36-confirmatory/code/living_loop_t17.py
+434b8145ff415db0f8f8c1fa22822247ef2271dc18d2ff06680dbb8426a183f7  8319  test36-confirmatory/code/self_model.py
+458385942acde4cfab182c8ecf8262dbe582992e0c563d2e8e28101b07d365c5  491  test36-confirmatory/code/statsmodels_free.py
+4d3c31b02ebf9030096c125df49b2830621980fc8ed2d758f6749f49dc32b59d  18026  test36-confirmatory/code/t26_brains.py
+cfc02601911f30c8461bf03d580e544be47474ba5f4554aea49c466534cf3365  23784  test36-confirmatory/code/t30b_family.py
+74d1a09631af6872636cad04d1dbe35a1c14d50f46c0961027f2c6ab708a3d10  14622  test36-confirmatory/code/t31_family.py
+dce2beaa673fab1401c6df430d51485edcc83d1ce716844fa0c028515864fc92  57746  test36-confirmatory/code/t33_base.py
+67c7d4bb5a307bd026713ffc718e0ec4504918ffb6087e48ffc1f99e6eb7e649  33041  test36-confirmatory/code/t34_world.py
+109a10191e8ad811aeaf0b66556b240682971ea67e94790f82f123eebcfab629  19390  test36-confirmatory/code/t36_analyze.py
+122beb813f8027ca34dbc62d321b20a389b13ed65e817118f7a74e6d117e425f  2836  test36-confirmatory/code/t36_run.py
+3b101adb5f9717e92defa808c91d6168ffefc5a9b5362f503d4744101491b507  50013  test36-confirmatory/code/t36_world.py
+596389ccc7edb4c524d36c6b84e6a4f3e7e522fbe384d56f0ad9284087b0982b  3518  test36-confirmatory/logs/confirmatory_analysis_stdout.txt
+e5d4c0f4e53ab8a4f3c6494f00d670f30cfaa597185e0cfda40506d83bbc8bb3  57  test36-confirmatory/logs/confirmatory_run.log
+25cff1176a51dc69f1269a7a03eccc8073df0f7328748246d7bcac34c50ee493  179  test36-confirmatory/logs/post_run_sha256_check.txt
+25cff1176a51dc69f1269a7a03eccc8073df0f7328748246d7bcac34c50ee493  179  test36-confirmatory/logs/pre_run_sha256_check.txt
+70aef481e7c474dfb2c1922f04c8e9f6dedda6e53a5857815ed9e27f6613b22f  12638  test36-confirmatory/results/confirmatory_analysis.json
+70b7d08f618b17af67d9f2e02957564d6da1344e954332e1ed104736a10a0a4e  3517  test36-confirmatory/results/confirmatory_analysis.txt
+b836fe5d0f46f9a918509bc3dc467351b0ab06446b5060d13e5dbf781cbf4204  5286779  test36-confirmatory/results/confirmatory_creatures.csv
+f09304b3edd33eb86f4fc6df643792c78ff63bd6250f689206f3c229717f8838  52823  test36-confirmatory/results/confirmatory_generations.csv
+565f635280bb0a88ca7980b15c7d7f0aa03b46bc33f909925e7b0ae39caab7b6  1458  test36-confirmatory/results/confirmatory_params.json
+477325cd06ff9216b36f38552f1e9ee42a9e391ff82a7f9cc6796085144a6bab  584  test36-multivillage-pilot/LOCK_SHA256.txt
+65889daf4d9b10a3c8ce4732f5a2e1ea178d9b81d7f7f7915402b765bc3aa10d  26  test36-multivillage-pilot/LOCK_TIME.txt
+6c2dec50e6eb5ae251e591e35a234cee7604cab0f386300593a026f5ce3ec998  7916  test36-multivillage-pilot/PLAN.md
+ff8d2dcc60719584a808b53ac4c6c27d8f89ce85af9edf7c96df95f39622b421  74  test36-multivillage-pilot/PLAN.sha256
+2c9de16584a44ddd14a2801229c67f1f627cb8f2a82b14bc6a63fbaf12d92e56  11976  test36-multivillage-pilot/REPORT.md
+3b039a832cd7a8fa90df866a9be27f92ffdf5aeb343f87ceb82063d2952e6a5a  3305  test36-multivillage-pilot/calibration/calib_99903.py
+16c94dcf22371663114ef648bede3736b7674aa1645d5f22c85dddf7a0b69eec  3952  test36-multivillage-pilot/calibration/calib_round2.py
+7723522cb612d002ef23ef6ec9dd3da0de3511309c9e85bded0105fa83971b02  3951  test36-multivillage-pilot/calibration/calib_round3.py
+3e779df8b8f58d3aa6fb5f7ac8cc4ec058a1759591e346fab03919176ecb2a2e  4123  test36-multivillage-pilot/calibration/calib_round4.py
+6f92cb971a907adc07082c86517efed427e12953e9c818586a01f1c036ea67c0  9390  test36-multivillage-pilot/calibration/dryrun_99903/pilot_analysis.json
+b0cc51b97f468cfbfe330b5fcd50bf49c7e7e04e9897f0ec3a1ea59e44e0abf7  3021  test36-multivillage-pilot/calibration/dryrun_99903/pilot_analysis.txt
+78529be50c173c501e4045def32c6f5fa34afd36002ecb75168c1a60c886fc7c  76522  test36-multivillage-pilot/calibration/dryrun_99903/pilot_creatures.csv
+af8bdfb46cfb3ef52c77c2f9c2dbb5b08f4b4de505b1ed5d072da127127f24b9  1598  test36-multivillage-pilot/calibration/dryrun_99903/pilot_generations.csv
+514ab5454d61790594af7c493352f541eca798a954fd6a89c892829a032cbc9d  1365  test36-multivillage-pilot/calibration/dryrun_99903/pilot_params.json
+c12664038bbfd813a52ef5841734d20132a0dbb5125031ef85686baecf6bff91  3085  test36-multivillage-pilot/calibration/patch_base.py
+3a53e614de969e2e2470f2fed43b785606d09bb64a6af81163a0d535b5fa48c6  1858  test36-multivillage-pilot/calibration/round2.json
+9ff454d5b7e582944a098a161cfe7855836fc97ba13ec140bfffdaf91a6cc42f  1842  test36-multivillage-pilot/calibration/round3.json
+84230e2cbd69a741166fda05a4b5d8f08d1eaf917dc1e11911f943fd23eb8415  1865  test36-multivillage-pilot/calibration/round4.json
+cae0aa552eea3e358580e5ab08aea6c2c16a7bba4584e51e489c79f1703954bb  1280  test36-multivillage-pilot/code/B_1.npy
+7862b466029105bc76ddce1660868997f2e4c9fead47e4035c1c53056fc7d863  2030  test36-multivillage-pilot/code/fits_common.py
+d05371688b4b2ec908f4344798ed14af6bde93fe7bc4106cf0ba689b7a9f5b61  95355  test36-multivillage-pilot/code/living_loop_t17.py
+434b8145ff415db0f8f8c1fa22822247ef2271dc18d2ff06680dbb8426a183f7  8319  test36-multivillage-pilot/code/self_model.py
+458385942acde4cfab182c8ecf8262dbe582992e0c563d2e8e28101b07d365c5  491  test36-multivillage-pilot/code/statsmodels_free.py
+4d3c31b02ebf9030096c125df49b2830621980fc8ed2d758f6749f49dc32b59d  18026  test36-multivillage-pilot/code/t26_brains.py
+cfc02601911f30c8461bf03d580e544be47474ba5f4554aea49c466534cf3365  23784  test36-multivillage-pilot/code/t30b_family.py
+74d1a09631af6872636cad04d1dbe35a1c14d50f46c0961027f2c6ab708a3d10  14622  test36-multivillage-pilot/code/t31_family.py
+dce2beaa673fab1401c6df430d51485edcc83d1ce716844fa0c028515864fc92  57746  test36-multivillage-pilot/code/t33_base.py
+67c7d4bb5a307bd026713ffc718e0ec4504918ffb6087e48ffc1f99e6eb7e649  33041  test36-multivillage-pilot/code/t34_world.py
+f7a476a35a10ef06cb326e61d3aa484c49a0f810bdf61e17e145d2e114f5ab34  18438  test36-multivillage-pilot/code/t36_analyze.py
+a0f9597e753179e98db45e7169afc9548979808f7e92b606cc9255a7539d0be6  2815  test36-multivillage-pilot/code/t36_run.py
+3b101adb5f9717e92defa808c91d6168ffefc5a9b5362f503d4744101491b507  50013  test36-multivillage-pilot/code/t36_world.py
+dbfdea80c6c8ea349f39213bbc2d0d74a2eb21510e08c34cd6a401464d3afb77  3065  test36-multivillage-pilot/logs/pilot_analysis_stdout.txt
+c15864ab93d3f51a028e54c6d0e35f9983cd4683bf4fb88634035ce976b3bd39  50  test36-multivillage-pilot/logs/pilot_run.log
+be268728787b576929fb366bfbb03f99893a3fdd9ae15a349d2fb6344d31f668  162  test36-multivillage-pilot/logs/post_run_sha256_check.txt
+be268728787b576929fb366bfbb03f99893a3fdd9ae15a349d2fb6344d31f668  162  test36-multivillage-pilot/logs/pre_run_sha256_check.txt
+b761cd3c906efca564b52d80eeab9b257c67c58da325227fe664838713794434  10356  test36-multivillage-pilot/results/pilot_analysis.json
+7e7407f271a9249b40cea701329c8af47dfea2c622b71d4b8b30893c5f650d82  3064  test36-multivillage-pilot/results/pilot_analysis.txt
+d267df1deb52599b057e9740fd1c211eb7c0355528e39fc941e0302e6ea897fc  2642142  test36-multivillage-pilot/results/pilot_creatures.csv
+6f44d5807b3af7e49a05953c235ad6cda37094a083012979125970d504b79279  26792  test36-multivillage-pilot/results/pilot_generations.csv
+fe7d3005d4f9fcd8bc2e59138ed456dc2fbf1fcdb407c83c178d88f2a02bfd70  1411  test36-multivillage-pilot/results/pilot_params.json
+
+BUNDLE_MANIFEST.txt itself is not hashed here, because its own hash cannot be listed inside itself.

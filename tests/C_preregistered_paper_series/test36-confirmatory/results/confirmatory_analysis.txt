@@ -1,0 +1,37 @@
+=== LIVING LOOP CONFIRMATORY TEST 36 ANALYSIS ===
+Verdict (pre-registered survival rule): CONFIRMED WIN (pass_P1a=True, pass_P1b=True)
+
+ARM-BY-ARM SURVIVAL & DEATHS:
+  p5_off    : surv=28.99% (1670/5760, CI 27.84-30.18%) | life=242.6 | bat=33.4% dmg=37.2% tmp= 0.3% oth=0
+  p5_placebo: surv=38.73% (2231/5760, CI 37.48-40.0%) | life=277.3 | bat=35.3% dmg=25.5% tmp= 0.5% oth=0
+  p5_on     : surv=43.37% (2498/5760, CI 42.09-44.65%) | life=289.5 | bat=33.4% dmg=22.6% tmp= 0.7% oth=0
+
+PRIMARY HOLM-CORRECTED COMPARISONS:
+  P1a_surv_on_vs_off      : diff=+14.37 pts [+12.64, +16.11] | Fisher p=3.825e-58 | Holm p=1.148e-57 | seeds W/L/T=[12, 0, 0] | perm p=0.0007 | wilcox p=0.00049
+  P1b_surv_on_vs_placebo  : diff= +4.64 pts [+2.84, +6.43] | Fisher p=4.680e-07 | Holm p=9.360e-07 | seeds W/L/T=[11, 1, 0] | perm p=0.0038 | wilcox p=0.00293
+  P2a_dmg_on_vs_off       : diff=-14.62 pts [-16.27, -12.97] | Fisher p=3.876e-66 | Holm p=1.551e-65 | seeds W/L/T=[12, 0, 0] | perm p=0.0007 | wilcox p=0.00049
+  P2b_dmg_on_vs_placebo   : diff= -2.93 pts [-4.49, -1.37] | Fisher p=2.502e-04 | Holm p=2.502e-04 | seeds W/L/T=[8, 4, 0] | perm p=0.07179 | wilcox p=0.06396
+
+SECONDARY DECOMPOSITION (LOOP-BREAKING: p5_placebo vs p5_off):
+  placebo_vs_off_surv     : diff= +9.74 pts [+8.02, +11.46] | Fisher p=2.474e-28 | seeds W/L/T=[12, 0, 0] | perm p=0.0007 | wilcox p=0.00049
+  placebo_vs_off_dmg      : diff=-11.68 pts [-13.37, -10.00] | Fisher p=1.162e-41 | seeds W/L/T=[12, 0, 0] | perm p=0.0007 | wilcox p=0.00049
+
+CENTRAL BOUNTY:
+  p5_off    : vis=22.81% (1st t=132.2) | visitor surv=62.94% vs non-vis=18.96% (p=2.37e-194) | food: bounty=10.29% home=30.67% wild=30.49% otherV=28.55%
+  p5_placebo: vis=27.34% (1st t=156.2) | visitor surv=75.24% vs non-vis=24.99% (p=3.85e-267) | food: bounty=12.77% home=31.72% wild=27.17% otherV=28.34%
+  p5_on     : vis=29.44% (1st t=146.4) | visitor surv=75.24% vs non-vis=30.07% (p=1.74e-222) | food: bounty=13.03% home=30.33% wild=26.71% otherV=29.94%
+
+FIRST CONTACT (VILLAGER vs OUTSIDER & LOW-TAG vs HIGH-TAG):
+  p5_off    : outsider_sight=47.68% | away(V/O)=43.77%/48.51% (p=0.00e+00) | away(lowTag/highTag)=44.87%/47.17% (p=3.72e-97) | contacts/100sight(V/O)=28.43/15.56 | kills(V/O)=1408/786 | bounty_contacts_outsider=70.62%
+  p5_placebo: outsider_sight=49.68% | away(V/O)=46.14%/51.27% (p=0.00e+00) | away(lowTag/highTag)=47.74%/49.55% (p=6.35e-73) | contacts/100sight(V/O)=24.49/11.78 | kills(V/O)=1153/428 | bounty_contacts_outsider=73.78%
+  p5_on     : outsider_sight=51.81% | away(V/O)=47.72%/53.31% (p=0.00e+00) | away(lowTag/highTag)=49.1%/51.88% (p=9.96e-179) | contacts/100sight(V/O)=22.73/10.18 | kills(V/O)=1033/368 | bounty_contacts_outsider=69.78%
+
+VILLAGE MIXING & TAG STRUCTURE:
+  p5_off    : mixed=72.15% | end_home=52.73% | vis_otherV=40.71% | tag_diff(within/between) gen0=0.0012/0.6247 -> genLast=0.1957/0.3346
+  p5_placebo: mixed=72.24% | end_home=51.01% | vis_otherV=42.64% | tag_diff(within/between) gen0=0.0012/0.6247 -> genLast=0.2236/0.3199
+  p5_on     : mixed=72.74% | end_home=49.51% | vis_otherV=45.89% | tag_diff(within/between) gen0=0.0012/0.6247 -> genLast=0.2768/0.3971
+
+PILLAR 5 MEMORY BALANCE:
+  p5_off    : ep(F/S)=112.53/127.43 (F=46.9%) | recall(F/S)=0.0/0.0 (F=0.0%) | changed=0.0 | seq_replays=0.0
+  p5_placebo: ep(F/S)=123.91/149.94 (F=45.25%) | recall(F/S)=117.75/137.09 (F=46.21%) | changed=54.09 | seq_replays=44.61
+  p5_on     : ep(F/S)=135.78/149.85 (F=47.54%) | recall(F/S)=129.67/137.13 (F=48.6%) | changed=52.04 | seq_replays=42.58
